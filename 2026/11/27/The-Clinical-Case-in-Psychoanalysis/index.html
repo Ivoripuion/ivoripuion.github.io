@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>The Clinical Case in Psychoanalysis - A Lacanian Perspective | 米惜</title>
+  <meta name="description" content="安全工程师的个人博客，记录网络安全、二进制分析、精神分析与哲学阅读随笔">
+  <meta name="keywords" content="网络安全,二进制安全,漏洞分析,精神分析,拉康,哲学,博客">
+  <meta name="author" content="Ivoripuion">
+  <link rel="icon" href="/img/me.jpg">
+  <link rel="canonical" href="https://ivoripuion.github.io/2026/11/27/The-Clinical-Case-in-Psychoanalysis/">
+  <script>
+    (function(){
+      var saved = localStorage.getItem('ds_theme');
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+      if (localStorage.getItem('ds_ring0') === '1') {
+        document.documentElement.setAttribute('data-ring0', '1');
+      }
+    })();
+  </script>
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/(music_data|lrc|vendor|wasm|live2dw|search\\..*|sw\\.js)*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+  <link rel="stylesheet" href="/vendor/APlayer.min.css">
+  <link rel="stylesheet" href="/css/dasein.css">
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body>
+  <div class="ds-bg-grid" aria-hidden="true"></div>
+  <canvas id="ds-shader" aria-hidden="true"></canvas>
+  <div class="ds-aurora" aria-hidden="true"></div>
+  <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-scanline" aria-hidden="true"></div>
+  <div id="ds-progress" aria-hidden="true"></div>
+  <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
+
+  
+<aside class="ds-rail" aria-label="Primary Navigation">
+  <a class="ds-rail-brand" href="/" title="米惜 // 首页">
+    $<span>0x00</span>
+  </a>
+
+  <nav class="ds-rail-nav">
+    <a class="ds-rail-item " href="/" title="首页">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>INDEX</span>
+    </a>
+    <a class="ds-rail-item " href="/archives/" title="文章隧道">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+      <span>LOGS</span>
+    </a>
+    <a class="ds-rail-item " href="/categories/" title="三界与分类">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><circle cx="8.5" cy="15" r="4.5"/><circle cx="15.5" cy="15" r="4.5"/></svg>
+      <span>REALMS</span>
+    </a>
+    <a class="ds-rail-item " href="/essay/" title="闲言碎语">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>ESSAY</span>
+    </a>
+    <a class="ds-rail-item " href="/music/" title="音乐馆">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>AUDIO</span>
+    </a>
+    <a class="ds-rail-item " href="/about/" title="主体档案">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+      <span>SUBJECT</span>
+    </a>
+    <a class="ds-rail-item " href="/link/" title="友人帐">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>PEERS</span>
+    </a>
+  </nav>
+
+  <div class="ds-rail-tools">
+    <button type="button" class="ds-tool-btn" data-open-search title="WASM 全文检索 (⌘K 或 /)">/</button>
+    <button type="button" class="ds-tool-btn btn-cli" data-open-cli title="Dasein 终端 & CrackMe (快捷键 `)">&gt;_</button>
+    <button type="button" class="ds-tool-btn" data-toggle-sfx title="开关 Web Audio 合成交互音效">SFX</button>
+    <button type="button" class="ds-tool-btn" data-toggle-theme title="切换 深渊/手稿 模式">◐</button>
+  </div>
+</aside>
+
+<header class="ds-mobile-bar">
+  <a href="/" style="font-family:var(--ds-mono);font-weight:800;letter-spacing:.1em;display:flex;align-items:center;gap:6px;">
+    <span style="color:var(--ds-real)">[ $ ]</span><span>米惜</span>
+  </a>
+  <div class="ds-mobile-links">
+    <a href="/archives/">LOGS</a>
+    <a href="/essay/">ESSAY</a>
+    <a href="/music/">AUDIO</a>
+    <a href="/about/">ABOUT</a>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-open-search>/</button>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-toggle-theme>◐</button>
+  </div>
+</header>
+
+
+  <div class="ds-main">
+    <main class="ds-container">
+      
+<div class="ds-post-layout ">
+  <article class="ds-article">
+    <a class="ds-post-back" href="/">← BACK TO ARCHIVE</a>
+
+    <header class="ds-post-header">
+      <div class="ds-badges">
+        <span class="ds-hex">0x1460</span>
+        <span class="ds-badge psy">[PSY] 精神分析</span>
+      </div>
+      <h1 class="ds-post-title">The Clinical Case in Psychoanalysis - A Lacanian Perspective</h1>
+      <div class="ds-post-meta">
+        <span>DATE: 2026-11-27</span>
+        <span>LENGTH: 5.0w chars</span>
+        <span>READ: ~120 min</span>
+        
+      </div>
+      
+        <div class="ds-post-tags">
+          
+            <a class="ds-tag-chip" href="/tags/%E7%AC%94%E8%AE%B0/"># 笔记</a>
+          
+            <a class="ds-tag-chip" href="/tags/%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90/"># 精神分析</a>
+          
+        </div>
+      
+    </header>
+
+    <div class="ds-prose" id="ds-prose">
+      <h1 id="副扉页"><a href="#副扉页" class="headerlink" title="副扉页"></a>副扉页</h1><p>The Clinical Case in Psychoanalysis explores the question of what makes a “case” in psychoanalysis, more than a century after Freud invented analytic treatment.</p>
+<p>《精神分析中的临床案例》探讨了这样一个问题：在弗洛伊德发明分析治疗一个多世纪之后，精神分析中究竟是什么构成了一个“个案”。</p>
+<p>Luis Izcovich brings a Lacanian perspective to this important issue, asking under what conditions we can affirm that a case is a case of the psychoanalytic clinic. Izcovich examines the evolution of clinical vignettes in contemporary psychoanalysis, critically assessing how analysts present their own clinical experiences. Through rigorous analysis, he questions established psychoanalytic practices, demonstrating the profound clinical effects of analytic interpretation and the transformative impact of the psychoanalytic experience. Drawing extensively on Lacan’s teachings, this book reveals why understanding clinical structure as just one dimension of a case represents a crucial advancement in psychoanalytic thought.</p>
+<p>Luis Izcovich 从拉康派视角切入这一重要问题：在什么条件下，我们才能断言一个个案属于精神分析临床的个案？Izcovich 考察了当代精神分析中临床小案例的演变，并批判性地评估分析家如何呈现自己的临床经验。通过严谨分析，他质疑既有的精神分析实践，展示了分析性解释所具有的深刻临床效果，以及精神分析经验的转化性影响。本书大量援引拉康的教学，揭示出：把临床结构理解为个案的一个维度，为何是精神分析思想中的一项关键推进。</p>
+<p><em>The Clinical Case in Psychoanalysis</em> will be essential reading for clinicians and scholars seeking to deepen their understanding of psychoanalytic case formulation and therapeutic efficacy.</p>
+<p>《精神分析中的临床个案》对于希望加深理解精神分析个案建构与治疗效力的临床工作者和学者来说，将是一部必读之作。</p>
+<p><strong>Luis Izcovich</strong> is a psychiatrist and psychoanalyst based in Paris. He is a founding member of the EPFCL (École de Psychanalyse des Forums du Champ Lacanien). He also serves as the Director of Editions Stilus and teaches psychoanalysis at the Clinical College of Psychoanalysis in Paris. His extensive scholarly work includes numerous books published in multiple languages including English, French, Spanish, Italian, and Portuguese.</p>
+<p><strong>Luis Izcovich</strong> 是常驻巴黎的精神科医生和精神分析家。他是 EPFCL（拉康领域论坛精神分析学院）的创始成员，同时担任 Stilus 出版社的负责人，并在巴黎精神分析临床学院教授精神分析。他的学术成果丰硕，包括多部著作，这些著作以英语、法语、西班牙语、意大利语和葡萄牙语等多种语言出版。</p>
+<h1 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h1><p>More than a century after Freud invented the mechanism of the analytical treatment, there still is a question: what is exactly a case in psychoanalysis?</p>
+<p>弗洛伊德发明分析治疗的机制已过一个多世纪，仍然有一个问题：精神分析里的个案到底是什么？</p>
+<p>This question arises all the more so, since Lacan himself never made use of this appellation of case to refer to a hospital presentation of patients, and nowadays the most frequent use to communicate the analytical clinic is that of clinical vignette. Besides, and widely spread almost everywhere, when someone pretends to transmit the analysis experience, there exists for analysts a practice aiming to present several cases issued from their own clinical experience, in order to comment on how phenomena appear in analytical clinic and subsequently what the analyst may answer.</p>
+<p>这个问题的提出就更不可避免，因为拉康本人从未用“个案”这个称呼来指医院里的病人展示；而如今，用来传达分析临床的最常见说法是“临床小案例”。此外，几乎到处都普遍流行着分析家的一种做法：当有人想要传递分析经验时，就会呈现若干出自其自身临床经验的个案，以便评论现象在分析临床中如何出现，以及分析家随后可能如何回应。</p>
+<p>From this a relevant fundamental question arises: how can we assert that a case is a case based on psychoanalytic clinic?</p>
+<p>由此引出一个相关的基本问题：我们如何能基于精神分析临床，断言一个个案成其为个案？</p>
+<p>As we know, the presentation of patients and cases finds its source in medicine, and Freud – as well as Lacan – was involved in this history.</p>
+<p>众所周知，病人和个案的呈现源于医学，而弗洛伊德——以及拉康——也介入了这段历史。</p>
+<p>It becomes essential to know how for psychoanalysis they made use of it, and since then, to focus on what has changed in order to draw out the consequences for the analytical clinic and its transmission today.</p>
+<p>关键是要知道：对精神分析来说，他们是如何使用它的；并且从那时起，要关注发生了什么变化，从而得出这些变化对当今分析临床及其传递的后果。</p>
+<p>Initially, Freud chose narration as a method of transmission of the clinic. A few years and a day-to-day development of the analytical mechanism were necessary to move from short case narrative – as attested by his first hysterical patients – towards what he calls with Dora’s case, a “snippet of a clinical history”.1 It is the beginning of a process meant to deliver a history turning over his patient’s symptoms. The aim had always intended to demonstrate the sexual trauma coming about during infancy, and how this trauma exercised its effect through symptoms, and the efficiency of analytical interpretation under transference. He carried on this method but not exclusively, out of his analytical practice. Thus, he mentions writers, historical annals of the religion, like “Une névrose démoniaque au XVIIe siècle” [A 17th Century Demonic Neurosis], or a lawyer’s memoirs as in the “Schreber case”. Nevertheless, the essentials of his transmission came through his own practice, and his choice of German Romanticism as a layout was sustained by the context of his times.</p>
+<p>起初，弗洛伊德选择叙述作为传递临床的方法。经过几年时间，以及分析机制日复一日的发展，他才从简短的个案叙述——他最早的癔症患者已为此作证——转向他在 Dora 个案中所说的“临床史片段”。<a href="%E5%BC%97%E6%B4%9B%E4%BC%8A%E5%BE%B7%EF%BC%8CS.%EF%BC%8C%E3%80%8A%E4%B8%80%E4%B8%AA%E7%99%94%E7%97%87%E5%88%86%E6%9E%90%E7%9A%84%E7%89%87%E6%AE%B5%EF%BC%88Dora%EF%BC%89%E3%80%8B%EF%BC%8C%E8%BD%BD%E3%80%8A%E4%BA%94%E7%AF%87%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90%E3%80%8B%EF%BC%8C%E5%B7%B4%E9%BB%8E%EF%BC%8CPUF%EF%BC%8C2006%E5%B9%B4%E3%80%82">^1_1</a> 这是一个过程的开始，该过程旨在交出一段围绕病人症状展开的病史。目标始终在于展示幼年期发生的性创伤、这一创伤如何通过症状发挥作用，以及分析性解释在转移中的效力。他在自己的分析实践中沿用这种方法，但并不只限于自己的分析实践。因此，他会提到作家、宗教史编年，比如《17世纪的一例恶魔神经症》，或像“Schreber 个案”中的律师回忆录。不过，他传递的核心内容仍来自自己的实践；而他选择德国浪漫主义作为布景，也受到当时语境的支撑。</p>
+<p>Thus, gradually one may assist to Freud’s attempt to transmit the most thorough clinic, without loss, even incorporating his own notes as in “The Rat Man, Some Remarks on a Case of Obsessive-Compulsive Neurosis”, and drafting at night after each session out of what he had retained from his patient. We perceive Freud’s dual choices, one being inspired by the literature of his time, the other resulting from his scientific training.</p>
+<p>于是，我们逐渐可以见证弗洛伊德的尝试：他要毫无遗漏地传递最完整的临床，甚至像《鼠人：一例强迫性神经症的若干说明》那样把自己的笔记也纳入其中，并在每次会谈之后的夜里，根据自己从病人那里记住的内容写草稿。我们由此看到弗洛伊德的双重选择：一个受他那个时代文学的启发，另一个则源于他的科学训练。</p>
+<p>Undoubtedly, Freud made use of a narrative mode for the transmission of a case. Several so-called post-Freudian analysts followed the same path, but Lacan never did. Others abandoned narration for description. Just observe how Melanie Klein and her students were emphatic on the details about someone’s appearance, corporeality, and apparel. However, to be able to prove the existence of the unconscious and its potential effects through verbal communication in analysis, Freud often addressed to an Other among the scientific community.</p>
+<p>毫无疑问，弗洛伊德曾用叙事模式来传递一个个案。若干所谓的后弗洛伊德派分析家也走了同一条路，但拉康从未如此。另一些人则放弃叙述，转向描述。只要看看 Melanie Klein 及其学生如何强调某人的外貌、身体性和衣着细节，就明白了。然而，为了能够通过分析中的言语交流来证明无意识的存在及其可能效应，弗洛伊德常常向科学共同体中的大他者言说。</p>
+<p>With Lacan, you notice the same worry, but this time addressed to somebody else. The epoch had changed and it was no longer necessary to obtain an acknowledgement from science. The Unconscious had already gained the right to exist. Nevertheless, Lacan never ceased to demonstrate what may be called an analytical effect. To be true, if Lacan switches interlocutors, he does not modify his goal: the transmission of what is exactly an analysis, in order to diffuse the analytic discourse. His appeal to the clinical transmission is no longer the grand Historial, that it had been previously for Freud. It is the reason why, most often, Lacan is opposed to Freud because of his choice to operate an extreme reduction of transmission. This opposition seems legitimate.</p>
+<p>到了拉康这里，你会注意到同样的关切，只是这次发言的对象换了人。时代已经变了，不再需要获得科学的承认。无意识已经取得了存在的权利。然而，拉康从未停止展示可被称为分析效果的东西。说实话，拉康虽然换了对话者，却没有改变目标：传递分析究竟是什么，以传播分析话语。他对临床传递的呼吁，已不再是弗洛伊德先前那种宏大的历史（Historial）。这就是为什么，拉康往往因自己选择对传递进行极端缩减而与弗洛伊德相对立。这种对立看起来是正当的。</p>
+<p>It’s a fact that Lacan introduced strict limits in his commentaries of cases, to the point that they could be explained in a single sentence. One has to relate to two cases only by the end of their analysis, as discussed in “Proposition of 9 October 1967 on the Psychoanalyst of the School”. Each one is synthesized as a means to focus onto what became the subject’s relationship to “object a”, cause of desire: the voice for one, the gaze for the other.</p>
+<p>事实上，拉康在对个案的评注中引入了严格的限定，严格到这些个案可以用一句话说清楚。正如《1967年10月9日关于学派精神分析家的提案》所讨论的，只需到两个个案的分析结束时才涉及它们。对每个个案的概括，都是为了聚焦于主体与欲望之因——“对象a”——的关系最终变成了什么：对其中一个来说，这关系落在声音上；对另一个来说，则落在凝视上。</p>
+<p>Regarding the first case, Lacan formulated it like that: “Thus from him who received the key to the world in the split of the pre-pubescent, the psychoanalyst has no longer to expect a look, but sees himself become a voice”. And, for the second one, he poses:</p>
+<blockquote>
+<p>And this other who as a child found ideational representative in its irruption across the unfolded newspaper behind which the sewage farm of his progenitor’s thoughts shelter, refers the effect of anxiety where he see-saws in his own dejection to the psychoanalyst.</p>
+</blockquote>
+<p>关于第一个个案，拉康是这样表述的：“于是，对于那个在青春期前的分裂中获得了世界之钥的人，精神分析家不再期待他投来目光，而是看到自己变成了一个声音。”[^1_2] 至于第二个个案，他提出：</p>
+<blockquote>
+<p>而这个他者，小时候在它闯入并越过摊开的报纸时找到了表象代表——那张报纸背后，藏着他父辈思想的污水场——如今，他把那种让他在自身消沉中来回摇摆的焦虑效果，转给了精神分析家。[^1_3]</p>
+</blockquote>
+<p>It is precisely at that time that Lacan’s choice of the method to figure out the case by the end of an analysis involves the analyst’s outcome. This is an unprecedented move for the analytical clinic.</p>
+<p>恰恰是在那个时候，拉康选择在分析结束时厘清个案的方法，这一选择涉及分析家自身的结果。对分析临床而言，这是一个前所未有的举动。</p>
+<p>Since Freud, the analyst has often been involved in the case narrative, but differently. Hence in Dora’s case, Freud afterwards realized that the treatment turned up a dead-end, because of his own biases. Rapidly, out of his own experience, Freud understood that the analyst’s feelings, ideas, and even knowledge, can hamper a treatment. Since Freud, some analytic movements have implicated the analyst in the record of a case, from the theorization of counter-transference.</p>
+<p>自弗洛伊德以来，分析家常常被卷入个案叙述，只是方式不同。比如在 Dora 的个案中，弗洛伊德后来意识到，治疗之所以走进死胡同，是因为他自己的偏见。弗洛伊德很快从自身经验中明白，分析家的感受、想法，甚至知识，都可能妨碍治疗。自弗洛伊德以来，一些分析运动借助反转移的理论化，把分析家也纳入了个案记录之中。</p>
+<p>Sometimes even the narrative of an ending treatment included the analyst’s involvements. If Lacan’s case narrative insofar is unprecedented, it’s because the analyst is involved in the analysand’s perspective. In other words, what’s essential is the way the case is formulated and how it articulates itself out of the connection between the analysand’s traumatic scenes, and for the analysand what becomes of the analyst at the end of the treatment. Among others, it’s the aim we intend to demonstrate in this book.</p>
+<p>有时，甚至对治疗结束的叙述也会包含分析家的卷入。如果说拉康的个案叙述就此而言是前所未有的，那是因为分析家卷入了分析者的视角。换言之，关键的是个案如何被表述，以及它如何从分析者那些创伤场景之间的联结中自我接合出来；同时，对分析者而言，治疗结束时分析家会变成什么。这也是我们打算在本书中展示的目标之一。</p>
+<p>It is noteworthy that when we emphasize the contrast between Freud and Lacan, we operate an all too massive opposition. Actually, after his 1918 French publication of the Wolf Man’s case, and until the end, Freud never again published a single case aimed at reporting the wholeness of a story. After that date, Freud’s references to the clinic are not missing, yet his style is different. Henceforth, he made use of short examples to demonstrate a point of theory, even if it was to distinguish between two clinical forms. That’s how, for the young homosexual, he does not disclose any details about her infantile history. It’s also patent in his text “Some Neurotic Mechanisms in Jealousy, Homosexuality, and Paranoia”, where Freud in a very condensed form, relies on the subject’s relationship to the father to distinguish neurosis and psychosis. In other words, Freud abandons the method aiming to express the most accurate narrative. It is not fortuitous that Freud’s modality of transmission changed from the years coinciding in 1920 with the decline of analytical interpretation. The golden age of the discovery of the unconscious was behind him. Freud realized that psychoanalysis could move on, so long as it focused on what was said about analysis. It’s probably the beginning for analysis of what Lacan posed as, “the ethic of the well-spoken”. Thus, he answered to a question posed to the analyst: “what must I do?”: “for me […] the reply is simple. Deriving from my practice the ethic of the well-spoken”. This was to demonstrate that the essential is not what’s being said, but in the discourse how the “spoken words” [les dits] are structured, then he adds: “an ethic is relative to a discourse”. Thereby, while for his cases Freud had or had not looked for personal details of infantile neurosis, he abandons this approach for the young homosexual. He essentially made use of this case to demonstrate that the unconscious is able to lie. Obviously out of this case, multiple other teachings are to be drawn out. Among them Lacan finds the passage to the act [passage à l’acte] conjuncture. Nevertheless, we can notice the exit of the grand narration.</p>
+<p>值得注意的是，当我们强调弗洛伊德与拉康之间的对照时，我们制造了一个过于巨大的对立。实际上，自1918年《狼人》个案以法文出版之后，直到最后，弗洛伊德再也没有发表过一个旨在报告故事全貌的个案。这个日期之后，弗洛伊德对临床的引用并没有消失，但他的风格不同了。此后，他用简短例子来证明某个理论点，哪怕是为了区分两种临床形式。比如，对于那个年轻女同性恋者，他没有披露她婴儿期历史的任何细节。这在《嫉妒、同性恋和偏执狂中的一些神经症机制》一文中也很明显：弗洛伊德以非常浓缩的形式，依靠主体与父亲的关系来区分神经症和精神病。换句话说，弗洛伊德放弃了那种旨在表达最准确叙述的方法。弗洛伊德的传递方式从1920年前后开始改变，而这一时期正与分析解释的衰退重合，这并非偶然。发现无意识的黄金时代已经过去。弗洛伊德意识到，精神分析可以继续走下去，只要它聚焦于人们关于分析所说的话。这或许就是分析的开端，也就是拉康所提出的“好好言说”的伦理。因此，他回答了一个向分析家提出的问题：“我该做什么？”——“对我来说[…]回答很简单：从我的实践中引出‘好好言说’的伦理。”[^1_4] 这是要表明，要紧的不是正在说出的内容，而是在话语中“被说出的话”[les dits]如何被结构化；随后他补充说：“一种伦理是相对于一种话语的。”[^1_5] 因此，尽管弗洛伊德在自己的个案中有时会寻找、有时不会寻找婴儿神经症的个人细节，但在这个年轻女同性恋者身上，他放弃了这种做法。他实质上利用这个个案来证明无意识能够说谎。显然，从这个个案中还能引出许多别的教益。其中，拉康找到了行动化（passage à l’acte）的契机。尽管如此，我们可以注意到宏大叙事的退场。</p>
+<p>Therefore it should be noted that, between 1918 and 1938, Freud is not the same clinician he had been before and it’s a fact that his analysis lengthened in time. Another shift can be perceived. Freud no longer reported his involvements, nor the subject’s improvements towards transference. It’s true that Lacan, unlike Freud at his beginnings, does not have recourse to clinical narrations, but we cannot assert that Lacan’s method is very divergent from Freud’s method over its last 20 years.</p>
+<p>因此应当注意，1918年到1938年间，弗洛伊德已经不是他此前那个临床家；而且事实上，他的分析时程延长了。还能看出另一个转变。弗洛伊德不再报告自己的介入，也不再报告主体在转移方面的改善。诚然，与早年的弗洛伊德不同，拉康并不借助临床叙事；但我们不能断言，拉康的方法与弗洛伊德最后二十年的方法有很大分歧。</p>
+<p>Lacan’s example, to illustrate the end of an analysis for an obsessive subject, demonstrates it, and this from the effects of a dream onto this analysand, as related by his female partner.6</p>
+<p>拉康举了一个例子来说明一个强迫症主体的分析如何结束，这个例子证明了这一点；具体来说，这是从梦对这位被分析者产生的效果来看的，而梦是由他的女性伴侣转述的。[^1_6]</p>
+<p>This case narrative organizes itself, according to the method Freud is making use of during the second part of his practice. Actually, it informs about the clinic of obsessive neurosis, but it fails to figure out the case singularity. To be exact, that is for Lacan the ultimate reference authorizing him to situate the details of a case in his practice. Here and again, it is a demonstration of the way Lacan focuses the clinic of this period over the clinical structure. Yet, it is something else to talk about the case-based clinic as a clinic of singularity. That’s the second goal we’ll demonstrate throughout this book.</p>
+<p>这个个案叙事按照弗洛伊德在其实践后半段所使用的方法自行组织起来。实际上，它让人了解强迫性神经症的临床，却未能把握个案的独一性。确切地说，对拉康而言，这正是最终参照，使他能够在自己的实践中定位一个个案的细节。这里再一次表明，拉康如何把这一时期的临床放在临床结构之上。然而，把以个案为基础的临床谈作一种独一性的临床，则是另一回事。这就是我们将在本书中贯穿展示的第二个目标。</p>
+<p>You must above all realize that Lacan’s method remains essentially Freudian, in the sense that his reference to the clinic aims to demonstrate the manifestations of the unconscious, their link to language, the way they pass across the subject, and the combinations the unconscious creates in terms of desire.</p>
+<p>首先你必须认识到，拉康的方法本质上仍然是弗洛伊德式的：他诉诸临床，是为了展示无意识的各种显现、它们与语言的联系、它们穿越主体的方式，以及无意识在欲望维度上所形成的组合。</p>
+<p>On the other hand, Lacan does not abandon the Freudian’s narrations. Instead, he aims to extract out of one case how to demonstrate a set. First, he attempts to figure out the case specificity, then to demonstrate its structure. Thus, he makes use of a case to extract what sets it apart, and at the same time what it shares with similar ones.</p>
+<p>另一方面，拉康并没有放弃弗洛伊德式的叙述。相反，他想从一个个案中提取出如何展示一个集合。首先，他试着弄清个案的独特性，然后再展示它的结构。因此，他借助一个个案，既提取出使它区别于其他个案的东西，也提取出它与类似个案共有的东西。</p>
+<p>That’s the axis of our teaching practices, the relationship between the case and the structure of the clinic. Generally, if we take the whole of Lacan’s teaching since Freud, a historical step has taken place. We’ve moved in the clinic from an inquiry based on the case history, to what constitutes its substance. Thus, we switch from particularity to singularity. Does it mean that Freud exposed the particularity of an analysis and Lacan its singularity? I propose to demonstrate that this would constitute an unfair opposition.</p>
+<p>这就是我们教学实践的核心轴线：个案与临床结构之间的关系。总体而言，如果从弗洛伊德以来拉康的全部教学来看，已经发生了一个历史性的转折。在临床中，我们从基于个案史的探究，转向了对构成其实质之物的探究。于是，我们从特殊性转向了独一性。这是否意味着，弗洛伊德揭示的是一次分析的特殊性，而拉康揭示的是它的独一性？我将论证，这样的对立并不公平。</p>
+<p>It’s true to say that Lacan went beyond the practice of commenting on cases, which for Freud had been a reference. He tried to isolate what could for each case be elevated to the category of paradigm. We may in this series insert his commentaries about cases related through post-Freudian movements. Each time, Lacan tried to highlight what a case demonstrates as a progress for the psychoanalysis practice, but also as hindrances and dead-ends, so one may make use of a case to enlighten oneself about other cases.</p>
+<p>确实可以说，拉康超越了评论个案的做法——对弗洛伊德来说，这种评论曾是一种参照。他试图分离出在每个个案里什么东西可以被提升为范式。在这个系列中，我们可以插入拉康对若干个案所作的评论，这些个案经由后弗洛伊德运动而联系起来。每一次，拉康都试图突出一个个案所展示的东西：它既是精神分析实践的一种进展，也是阻碍和死胡同；因此，人们可以利用一个个案来照亮自己对其他个案的理解。</p>
+<p>It must be mentioned that the practice which defines the essence of a case with a minimum of signifiers comes from Freud, in his attempt to name the subject’s symptom in its most original version. Maybe it’s with The Rat Man that Freud got the closest. He clears what makes the symptom in the case structure, what constitutes his fundamental symptom, and what was the leading fantasy of the subject’s existence, but more fundamentally, Freud clears the name of the symptom, the signifier which gives the subject’s identity, thereby establishing a relation of exception to the jouissance. It’s what justifies its title to The Rat Man. One which makes exception. From this case, Freud moved from particular to singular. He not only names a case to recognize it. Here, the name is of service to figure out the horror of an enigmatic jouissance lurking in the subject’s economy, and constitutes the case specificity.</p>
+<p>必须提到的是，用最少的能指来界定一个个案本质的这种实践，来自弗洛伊德：他试图以最原初的版本命名主体的症状。也许正是在《鼠人》中，弗洛伊德最接近这一点。他澄清了在个案结构中是什么使症状得以形成，什么构成他的根本症状，什么曾是主体存在的主导幻想；但更根本的是，弗洛伊德澄清了症状之名，也就是那个赋予主体身份的能指，从而建立起一种相对于享乐的例外关系。正是这一点使《鼠人》这个标题得以成立：一个制造例外的“太一”。从这个个案出发，弗洛伊德从特殊走向了独一。他不只是为了辨认一个个案而给它命名。在这里，名字有助于捕捉潜伏在主体经济中的谜样享乐之恐怖，并构成个案的特异性。</p>
+<p>Yet, Lacan went further and didn’t stick to demonstrating how a case shares common features with other ones. It meant handling the clinical structure.</p>
+<p>然而，拉康走得更远，他并没有停留在证明某个个案如何与其他个案共享共同特征上。这意味着要处理的是临床结构。</p>
+<p>It’s one of the reasons which justifies this book. It would be a deviation from the psychoanalytical option if, when one refers to a case in psychoanalysis, one restricts to a diagnostic of structure. Nevertheless, to figure out the clinical structure, one sometimes restricts the scope of the preliminary interviews, and even the debates about cases by the end of analysis.</p>
+<p>这是本书得以成立的理由之一。如果在精神分析中谈到一个个案时，只把它限制在结构诊断上，那就会偏离精神分析的取向。然而，为了厘清临床结构，人们有时会限制初谈的范围，甚至限制分析结束时关于个案的讨论。</p>
+<p>It is rather about following Lacan’s course of action. He always tried to prove what he retained as convincing about the analytical clinic, namely how a signifying articulation reduced to its minimal utterance can nevertheless say something about desire. Hence, Lacan’s reference to the term of paradigm.</p>
+<p>这更关乎跟随拉康的做法。他一直想证明，在分析临床中他认为有说服力的东西，也就是：一个能指接合即便被缩减到最小的言说，仍然能说出关于欲望的某种东西。因此，拉康才参照“范式”这个术语。</p>
+<p>Thus, in the last part of his teaching, surprisingly, he goes back to Freud the analyst, in The Interpretation of Dreams, and makes use of the Witty Butcher’s Wife’s case, to call it a paradigmatic one.</p>
+<p>因此，令人意外的是，在他教学的最后阶段，他又回到作为分析家的弗洛伊德，在《梦的解析》中借用了“机敏的屠夫妻子”的个案，并把它称为一个范式性的个案。</p>
+<p>Actually, in “The Direction of the Treatment and the Principles of its Power”, Lacan proposes to slide this case under “the microscope” in order to highlight the subject’s genuine and unconscious desire. It brings out an unnoticed and unknown dimension, going a step further than Freud’s case interpretation. Precisely what Lacan demonstrates, is how Freud with his case interpretation resolved the pre-conscious desire. Lacan adds the unconscious dimension of desire linked to the subject’s identification to the phallus. A microscopic detail sheds light on the case. It’s striking. This is a case stemming from Freud’s outset upon which he does not forge even a fragmentary history. He gives no detail of the infantile neurosis, even biographical. There is no feature telling what happened in the former generation. In other words, Freud neglects to transmit an anamnesis.</p>
+<p>在《治疗的方向及其力量的原则》中，拉康提议把这个个案放到“显微镜”下，以突出主体真正的、无意识的欲望。它揭示出一个未被注意、未被认识的维度，比弗洛伊德的个案解释更进一步。拉康恰恰要说明的是，弗洛伊德如何借助其对个案的阐释，化解了前意识欲望。拉康则补上了欲望的无意识维度，这一维度与主体对菲勒斯的认同相联系。一个显微镜式的细节照亮了这个个案。这一点很醒目。这是弗洛伊德早期的一个个案，而他甚至没有为它构造出片段式的历史。他没有给出婴儿期神经症的细节，甚至连传记性细节也没有。没有任何特征说明上一代发生了什么。换言之，弗洛伊德没有去传递一份病史。</p>
+<p>There is only a dream, its associations, the immediate context preceding the dream, and a few components linking the patient to his husband, and to a very close friend. But it was enough for Lacan to consider this case as paradigmatic. There lies a question about the method of transmission. It highlights desire in hysteria, as beyond its demand, linked to the phallus, whose end is to remain unsatisfied. It is the paradigm of desire in a clinical structure.</p>
+<p>这里只有一个梦、它的联想、梦之前的直接语境，以及少数几个把病人同其丈夫、同一位非常亲密的朋友联系起来的成分。但这就足以让拉康把这个个案看作典范性的。这里有一个关于传递方法的问题。它突显了癔症中的欲望：这种欲望在要求之外，与菲勒斯相联，而其终点就是保持不满足。这是某一临床结构中欲望的典范。</p>
+<p>The case-based clinic pertains to another level. The case does not establish the universal, but much more how the exception enables to seize what makes the essence of the analytical clinic. The case therefore is not deprived of the structure, but goes beyond it. That beyond of the structure reveals, when it’s possible, on the one hand the distance between the approach of a clinical case based on the scientific perspective to which belong psychology and psychiatry, and on the other the approach of the Lacanian guideline of psychoanalysis. That is our aim in this book.</p>
+<p>以个案为基础的临床属于另一个层面。个案并不确立普遍性，而更在于揭示：例外如何让人把握分析临床的本质。因此，个案并非没有结构，而是超出了结构。这种对结构的超出，在可能的情况下，会揭示出两方面之间的距离：一方面是心理学和精神病学所属的科学视角下的临床个案进路，另一方面是拉康派精神分析的取向。这就是本书的目的。</p>
+<p>[^1_2]: 拉康，J.，《1967年10月9日关于学派的精神分析家的提案》，载《其他文集》，巴黎：瑟伊出版社，2001年，第254页。（《1967年10月9日关于学派的精神分析家的提案》，R. Grigg译，第10–13页。）<br>[^1_3]: 拉康，J.，《1967年10月9日关于学派精神分析家的提案》，载《其他文集》，巴黎：瑟伊出版社，2001年，第255页。（《1967年10月9日关于学派精神分析家的提案》，R. Grigg 译，第10–13页。）<br>[^1_4]: 拉康，J.，《电视》，载《其他文集》，巴黎，瑟伊出版社，第541页。（《电视：对精神分析建制的挑战》，J. Mehlman 译，纽约、伦敦，W. W. Norton，1990，第47–154页。）<br>[^1_5]: 拉康，J.，《电视》，载于《其他文集》，巴黎：瑟伊出版社，第541页。（《电视：对精神分析建制的挑战》，J. Mehlman 译，纽约、伦敦：W. W. Norton，1990年，第65–154页。）<br>[^1_6]: 拉康，J.，《治疗的方向及其力量的原则》，载《文集》，巴黎：瑟伊出版社，1966年，第632–633页。（英文版：<em>The Direction of the Treatment and the Principles of its Power</em>。B. Fink 译，H. Fink 与 R. Grigg 协作，纽约、伦敦：W. W. Norton and Company，2002年，第630–631页。）</p>
+<h1 id="一种与众不同的临床"><a href="#一种与众不同的临床" class="headerlink" title="一种与众不同的临床"></a>一种与众不同的临床</h1><h2 id="一种闲聊实践"><a href="#一种闲聊实践" class="headerlink" title="一种闲聊实践"></a>一种闲聊实践</h2><p>Psychoanalysis takes root in the emergence of a scientific discourse. Freud often chose a scientist as interlocutor, however he never concluded that psychoanalysis was a science. Lacan, who tried to display how science banishes any subjective dimension, concludes that there exists an analytical clinic, but it is a practice. He nevertheless kept up with the scientific advancements of his time, even asking himself what a science including psychoanalysis would look like. To pose it as a non-science introduces immediately the idea that the analytical clinic differs in its approach from the medical and psychiatric clinics, even if it is based upon both of them.</p>
+<p>精神分析扎根于一种科学话语的兴起。弗洛伊德常常选择科学家作为对话者，但他从未断定精神分析是一门科学。拉康试图表明科学如何驱逐任何主体维度，他得出结论：存在一种分析临床，但它是一种实践。尽管如此，他仍紧跟同时代的科学进展，甚至自问：一门把精神分析也包括在内的科学会是什么样子。把精神分析说成非科学，立刻就引出一个想法：分析临床在进路上不同于医学临床和精神病学临床，尽管它建立在两者之上。</p>
+<p>Even more, the scientific perspective makes use of academic discourse, and therefore relies on the most exact transmission with the minimal possible loss. It is the model followed by Freud in The Wolfman, when he tried to figure out the date of the traumatic scene, regarding the intercourse intervened between his parents that Sergueï Pankejeff – Freud’s patient – would have attended.</p>
+<p>更进一步说，科学视角使用的是学术话语，因此它依赖一种尽可能精确、损失尽可能小的传递。这正是弗洛伊德在《狼人》中遵循的模型：他试图确定那个创伤场景的日期，也就是Sergueï Pankejeff——弗洛伊德的病人——可能目击到的、发生在其父母之间的性交。</p>
+<p>If psychoanalysis is not a science, however, it would be appropriate to seize the driving pattern out of which it finds its way to transmit its discourse. In this book, my purpose will be to demonstrate that this pattern is the paradigm.</p>
+<p>如果精神分析不是一门科学，那么我们就应当把握住那个驱动性的模式——精神分析正是从它出发，找到传递自身话语的路径。在本书中，我的目的就是要证明，这一模式就是范式。</p>
+<p>Indeed, in Lacan’s outlined program for psychoanalysis, the paradigm takes place simultaneously to figure out what a case addresses about its clinic efficacy, and its value as transmission. This program is deducible as soon as Lacan poses singularity as an axis for psychoanalysis. Actually, in psychoanalysis we pose the case as the beyond of the clinical structure. The case is the transition from particular to singular.</p>
+<p>的确，在拉康为精神分析勾勒的纲领中，范式同时展开，以弄清个案就自身的临床效力而言究竟涉及什么，以及它作为传递的价值。一旦拉康把独一性设为精神分析的轴心，这个纲领便可以被推导出来。实际上，在精神分析中，我们把个案设定为临床结构之外的东西。个案是从特殊到独一的过渡。</p>
+<p>Psychoanalysis stands on the fact that the clinic operates on the edge of a bed, wherefrom emerges the analytical clinic which operates on a couch. But the main thing is not there. Nowadays, the fact is that many analytical sessions take place face-to-face, for lying on a couch is not a guarantee for an analytical process. In his last seminar “Time to Conclude”, once again Lacan considers psychoanalysis as a non-science. This time, what’s interesting is how Lacan justifies the pertinence of psychoanalysis, since he adds that it is “a chatter practice” using the etymology of bavardage [chatter] and a witticism [the verb “baver”], he even adds “postillonner” [splutter].</p>
+<p>精神分析立足于这样一个事实：临床在床沿运作，分析临床由此浮现，并在躺椅上运作。但关键不在这里。如今的事实是，许多分析会谈以面对面方式进行，因为躺在躺椅上并不保证有分析过程。在他最后一个研讨班《结论的时刻》中，拉康再次把精神分析视为非科学。这一次有趣的是，拉康如何为精神分析的贴切性辩护：他补充说它是一种“闲聊实践”，用了 bavardage［闲聊］的词源，还玩了一个文字游戏［动词“baver”］，甚至加上“postillonner”［喷唾沫星子］。</p>
+<p>It properly demonstrates how the speaker – the analysand – must be led to address his demand. In other words, the analysis does not mean a banal speech uttered by anyone. “Chatter” implies the whole phonatory apparatus, and therefore the body. It was not the first usage of this word. It was not innocent either, that Lacan long before had made use of it when he introduced an ethics specific to psychoanalysis.</p>
+<p>它恰当地表明，说话者——也就是被分析者——必须如何被引导去言说自己的要求。换句话说，分析并不等于任何人都能随口说出的平庸言说。“闲聊”牵涉整个发音装置，因此也牵涉身体。这不是“闲聊”这个词第一次被使用。拉康早先引入精神分析特有的伦理学时就已经用过它，这同样不是没有用意的。</p>
+<p>Hence, he argued: “An ethics arises, converted to silence, not by way of fear, but of desire; and the question is how analysis’ pathway of chatter leads to it”.</p>
+<p>因此，他主张：“一种伦理学浮现出来，并转向沉默——不是经由恐惧，而是经由欲望；问题在于，分析中那条闲聊的道路如何通向它。”</p>
+<p>Therefore, being a practice of speech does not mean blabbering. It is why immediately after having stated that “chatter” is a practice, Lacan formulated: “it must lead to consequences” [elle doit porter à conséquence].</p>
+<p>因此，作为言说的实践，并不是说胡扯一通。正因如此，拉康在指出“闲聊”也是一种实践之后，紧接着就写道：“它必须产生后果” [elle doit porter à conséquence]。</p>
+<p>Indeed, “chatter” is the only approach to seize the inadequacy between words and things, between what one wants to say, the intention, and what one is really saying. It is the attempt to bring the word up to the status of the thing, and as such, chatter constitutes a demanding practice wherein the analyst argues with his analysand about the importance to speak with his gut, and to be able to grab whatever stands at the very boundary between what’s possible and impossible to say.</p>
+<p>的确，“闲聊”是唯一能把握词与物之间、想说的东西（意图）与真正说出的东西之间那种不充分性的途径。它要把词抬到物的位置；因此，闲聊是一种要求很高的实践：分析家在其中与他的被分析者争论，为什么要凭本能说话，要能够抓住恰好位于可说与不可说之边界上的东西。</p>
+<p>Therefore, Lacan poses chatter in its link to desire, to the speech and its effectiveness for anyone who commits oneself in this experience of speaking, and involves oneself in one’s “spoken-words” [dits]. Even more, as said before, chatter articulates itself onto the analyst’s silence, and is led by what founds the analytic ethics, namely that speaking may have an effect on desire. It is only on this path that there is a chance to seize what a case-based clinic is.</p>
+<p>因此，拉康把闲谈放到它与欲望、与言语及其效力的关联中来定位——对那些投身于言说经验、并卷入自己“说出的词”（dits）的人来说就是如此。更进一步，如前所说，闲谈衔接在分析家的沉默之上，并受奠定分析伦理之物的引导，也就是：言说可能对欲望产生效果。只有沿着这条路，我们才有机会把握什么是基于个案的临床。</p>
+<p>I resume: psychoanalysis is a case-based clinic in that it strives for the singular. Clinic of the particular and clinic of the singular must be differentiated. In a set, the particular is the common element. When by the end of his teachings, Lacan reverts to the symptom, he poses: “there is consistency between the symptom and the unconscious. Except for the fact that the symptom cannot be defined otherwise than by the way in which each one enjoys the unconscious in so far as the unconscious determines it”.</p>
+<p>我重述一下：精神分析是以个案为基础的临床，因为它力求独一性。<strong>特殊性的临床与独一性的临床必须区分开来</strong>。<strong>在一个集合中，特殊项是共同要素</strong>。拉康在其教学末期重新回到症状时提出：“症状与无意识之间具有一致性。只不过，症状只能以每个人享乐无意识的方式被定义，就无意识决定它而言”。</p>
+<p>The everyone is meant as a reference which perforce involves the wholeness. Everyone has a symptom and it makes everyone suffer his own way. That leads to something no less momentous:</p>
+<blockquote>
+<p>in every case, of his unconscious and the way in which he enjoys it, the symptom remains at the same place that Marx put it, but it takes on a different meaning. It is not a social symptom, it is a particular symptom. No doubt, these particular symptoms have types, and the symptom of the obsessional is not the symptom of the hysteric.</p>
+</blockquote>
+<p>所谓“每个人”被当作一个参照，而这个参照必然牵涉整体性。每个人都有一个症状，并因此以各自的方式受苦。这引出一个同样重大的要点：</p>
+<blockquote>
+<p>在每一个个案中，就其无意识以及他如何享乐自己的无意识而言，症状仍然处在马克思把它安置的那个位置上，但获得了不同的意义。它不是社会症状，而是个别症状。毫无疑问，这些个别症状是有类型的：强迫症者的症状并不是癔症者的症状。</p>
+</blockquote>
+<p>note：马克思的位置，也就是必然返回的裂隙。</p>
+<p>Here, it is explicit, the symptom is particular in the sense that it connects to a clinical structure. Singularity is something else. It is determined by the marks of infantile jouissance; they are always off-standard. And the analysis is precisely what sets up an expertise with this exception. In this sense, in a psychoanalysis, one switches from hidden singularity because of the subject’s identifications, to an unveiled singularity. Here, one is at the level of the paradigmatic singularity and in psychoanalysis it is exactly what is involved in the case-based clinic.</p>
+<p>在这里，这一点是明确的：症状之所以特殊，是因为它连接到某个临床结构。独一性则是另一回事。它由婴儿期享乐的标记所决定；这些标记总是偏离标准。而分析恰恰是针对这一例外建立一套专门知识。在这个意义上，在一次精神分析中，人会从因主体认同而被遮蔽的独一性，转向被揭开的独一性。这里，人处在范例性独一性的层面；而在精神分析中，以个案为基础的临床所涉及的，恰恰就是这一点。</p>
+<p>In Lacan’s teaching, from very early on, singularity is active through another bias. Already in The Ethics of Psychoanalysis and “The Direction of the Treatment and the Principles of its Power”, Lacan refers to a singular judgement coming out of the analysand, but also necessary to the analyst’s position. This judgement cannot proceed from a norm, but concerns somebody’s intimate choice.</p>
+<p>在拉康的教学中，很早就已经通过另一种偏斜让独一性发挥作用。在《精神分析伦理学》以及《治疗的方向及其力量的原则》中，拉康已经谈到一种出自分析者的独一判断，而它对分析家的位置同样是必要的。这一判断不能从某种规范推演出来，而关乎某个人最私密的选择。</p>
+<p>note：独一判断：穿越幻想，有了自己的圣状。</p>
+<p>A year after The Ethics of Psychoanalysis, Lacan emphasizes it in “The Identification”, when he formulates that what’s at stake is not so much virtues of the norm than virtues of its exception.</p>
+<p>在《精神分析伦理学》之后一年，拉康在《认同》中强调了这一点；他当时提出，关键与其说在于规范的美德，不如说在于其例外所具有的美德。</p>
+<p>A norm is deduced from a universal rule and the exception does not prove it, but rather it is what makes objection. Therefrom, Lacan objects to Kant’s idea of unity and introduces the notion of The One [L’Un], The One [L’Un] who incarnates oneself, playing with the French homophony of these two words “Un” and “Incarne”. It is interesting to notice the latter etymology. Incarnate [Incarner] means to enter into the body, the flesh. Italian or Spanish is clearer, for flesh is carne. In other words, to obtain The One of singularity, there must be some signifier which penetrates into the body.</p>
+<p>规范是从一条普遍规则中推出来的；例外并不证明规范，反而正是例外构成了异议。由此，拉康反对康德的统一观念，并提出太一（The One [L’Un]）这个概念：太一自己肉身化，拉康在这里玩了“Un”和“Incarne”这两个法语词的谐音。值得注意的是后一个词的词源。Incarnate [Incarner] 的意思是进入身体、进入血肉。意大利语或西班牙语更清楚，因为血肉就是 carne。换句话说，要得到独一性的太一，就必须有某个能指穿透身体。</p>
+<p>Actually, Lacan takes the step with his “Logic of fantasy”, when he poses the Other, not as the Holy Spirit but as a signifier which incarnates into the body.</p>
+<p>实际上，拉康正是通过他的“幻想的逻辑”迈出了这一步：他把大他者设定为并非圣灵，而是一个<strong>化身于身体之中的能指</strong>。</p>
+<p>It demonstrates the existence of a necessity which is to appropriate some signifier, to make the signifier take shape. With The incarnating One [L’Un], we stand at the level of singularity. At the same time in “The Identification”, Lacan, about desire, introduces the notion of a necessary difference, becoming later in The Four Fundamental Concepts of Psychoanalysis, the analyst’s proper desire, that is to obtain the absolute difference. One notices that what is considered as capital is to seize singularity, the relationship between desire and body. Indeed, the desire requires that a signifier incarnates into the body.</p>
+<p>这显示出一种必要性的存在：要去占有某个能指，让这个能指成形。借助肉身化的太一（L’Un），我们处在独一性的层面上。与此同时，在《认同》中，拉康围绕欲望引入了“必要差异”的概念；后来在《精神分析四个基本概念》中，这一概念变成了分析家自身的欲望，也就是去获得绝对差异。人们会注意到，被视为要害的是把握独一性，即欲望与身体之间的关系。的确，欲望要求某个能指化入身体。</p>
+<p>The interest of referring to The One which incarnates, enables us to indicate that a gap between two signifiers is insufficient to enliven a desire, but that desire still needs what operates as a remainder, as a cause. On this point The Four Fundamental Concepts of Psychoanalysis provides the articulation between the original desire, and the absolute difference. Difference is indeed absolute if there has been a production of singularity. Therefrom, Lacan’s conclusive remark in this seminar, which poses as a program to evaluate an analysis, is the way a subject lives the drive once they have traversed the fundamental fantasy.</p>
+<p>指涉那个具身化的太一之所以有意义，是因为它让我们能够指出：两个能指之间的裂隙并不足以激活欲望；欲望仍然需要某种作为剩余、作为原因而运作的东西。在这一点上，《精神分析的四个基本概念》给出了原初欲望与绝对差异之间的接合。差异确实是绝对的，只要已经生产出独异性。由此，拉康在这个研讨班结尾的评述——它被当作评估一次分析的纲领——就是：主体在穿越基本幻想之后，如何活出冲动。</p>
+<p>Fantasy is everyone’s and is an answer to the Other’s desire. In that sense fantasy falls under the particular. It operates as a substrate to the subject. It is the particular of a desire vis-a-vis the universal.</p>
+<p>幻想是每个人都有的，并且是对大他者欲望的一种回答。在这个意义上，幻想属于特殊的层面。它充当主体的基底。它是相对于普遍而言的欲望的特殊性。</p>
+<p>What’s striking in “The Identification”, is Lacan referring to the particular and the universal in Kant; but he also seizes another dimension. Actually, beyond particular and universal judgements, Kant poses the existence of a singular one. According to his terms, Lacan demonstrates that Kant had left the singular judgement operating as a toothing-stone. One may notice, that the distinction between the particular and the singular was already existing.</p>
+<p>在《认同》中引人注意的是，拉康谈到了康德那里的特称与全称；但他同时把握住了另一个维度。实际上，在特称判断和全称判断之外，康德还提出了单称判断的存在。按照康德的术语，拉康表明，康德把单称判断留作一块“待接石”来运作。人们可以注意到，特称与单称之间的区分早已存在。</p>
+<p>The question is about the use of particular and singular in the experience of an analysis, and how the analysts translate it in the implementation of the proceedings of transmission. We may notice that in the cases’ commentaries which are implemented in teaching structures, the particular concerns the clinic of subject. It aims to seize the signifiers a subject makes use of to be represented, and hence to situate himself in his existence. It is true that to be able to grab these signifiers, we have to understand how a subject organizes them within his own history. It raises a risk while conveying the transmission of a case, which is to stumble into a family romance. In psychoanalysis the case is not the subject’s history being supplemented by some former generations’ history. The romance founds itself in the myth. It’s something else to bring out what a subject is possessing as most real. We’ll come to it.</p>
+<p>问题在于分析经验中“特殊”与“独一”的运用，以及分析家们如何在传递程序的实施中翻译它们。我们可以注意到，在教学结构中进行的个案评注里，特殊涉及主体临床。它旨在捕捉主体为了让自己被代表而使用的能指，并由此在自己的存在中定位自身。确实，要能够抓住这些能指，我们必须理解一个主体如何在自己的历史中组织它们。在传递一个个案时，这会带来一种风险，即落入家庭罗曼史。在精神分析中，个案并不是用某些前代人的历史去补充主体的历史。家庭罗曼史自身奠基于神话之中。要揭示主体所拥有的最实在之物，则是另一回事。我们后面会谈到这一点。</p>
+<p>note：家庭罗曼史：主体围绕父母欲望、家族秘密与父之名所编织的一整套有连贯性的历史叙事。</p>
+<p>Before seizing the exception, let’s discuss what would be the analytical norm. This one is noticeable in some post-Freudian options. For example, by establishing technical rules. Indeed, after Freud, the analysts tried to define some constants enabling them to fix the course of an analytical treatment. Hence, to be able to fix the conditions in which an analysis must be conducted, they have introduced several terms: setting, situation, pact, or analytical framework. Then, that notion widened to other technical requirements leading to the creation of analytical standards. A normative practice was born, deducible from Freud, but without any recommendation on his part.</p>
+<p>在抓住例外之前，我们先讨论一下：什么是分析性规范。这一点在一些后弗洛伊德派的选项里很明显。比如，通过确立技术规则。确实，弗洛伊德之后，分析家们试图定义一些恒定要素，好让他们能确定分析治疗的进程。于是，为了能够确定分析必须在什么条件下进行，他们引入了几个术语：设置、情境、契约或分析框架。随后，这一观念又扩展到其他技术要求，促成了分析标准的创立。一种规范性实践就这样诞生了；它可以从弗洛伊德那里推演出来，但弗洛伊德本人并没有作过任何推荐。</p>
+<p>But norm is not exclusively about technique. More fundamentally, the risk with norm is to standardize what can be expected from an analysis.</p>
+<p>但规范并不只关乎技术。更根本地说，规范的风险在于把人们能从一场分析中期待的东西标准化。</p>
+<p>It is appropriate to follow the debate regarding an option of the analysis based on a norm, whose regulation and protocol would be elaborated by the Other, and Lacan’s option which demonstrates the virtues of exception, the only guarantee to the analyst’s act, and therefore to figure out what makes an identity for each one.</p>
+<p>有必要跟进这样一场争论：一方是基于规范的分析选项，其规则和程序由大他者来制定；另一方是拉康的选项，它显示了例外的价值——例外是分析家行动的唯一保证，也因此能让我们弄清，对每个人来说，是什么构成了他的身份。</p>
+<p>Therefore, our purpose will be to seize what is meant by a case-based clinic, which aims to figure out what makes exception and more fundamentally, how it differs from the narrative of a clinical history.</p>
+<p>因此，要弄清是什么构成了每一个的身份。所以，我们的目的是把握所谓“以个案为基础的临床”究竟指什么：它旨在弄清是什么构成了例外，更根本地说，是弄清它如何区别于临床病史的叙述。</p>
+<p>note：也就是一方面摆脱规范化流程带来的大他者影响，另一方摆脱家庭罗曼史，其实这二者都是陷入了一种错误的解释，就是分析家在大他者的位置给出了所指维度的解释，强化了意义。</p>
+<p>In psychoanalysis, a clinical case must be able to demonstrate the virtues of exception. Not only how the symptom is dissident regarding the norm, but also how the analyst’s act is dissident regarding a knowledge filed in orthodoxy. In this sense, we understand that psychoanalysis is a practice to reinvent endlessly, but which requires that we may demonstrate how a practice, which includes the unconscious, conveys some effects onto the desire. It is what we call an analytical effect.</p>
+<p>在精神分析中，一个临床个案必须能够展现例外的价值。不只是症状如何偏离规范，也在于分析家的行动如何与正统中被归档的知识相异。在这个意义上，我们明白：精神分析是一种要不断重新发明的实践，但它要求我们能够展示，一种包含无意识的实践，如何在欲望上产生某些效果。这就是我们所说的分析效果。</p>
+<p>Let’s take Lacan’s proposition about Little Hans’ case. In From an Other to the other, Lacan underlines the fact that Little Hans would have spontaneously healed of his phobia, without Freud’s or his father’s interventions and during the same period of time.</p>
+<p>我们来看拉康关于小汉斯个案的提法。在《从大他者到小他者》中，拉康强调了一个事实：小汉斯本来会在同一段时间里自行从恐惧症中痊愈，既不需要弗洛伊德的干预，也不需要他父亲的干预。</p>
+<p>Precisely there, Lacan mentions “it goes well beyond the case” to underline that a case has to be seized beyond its signifying logic. For psychoanalysis, it is a real issue. Can one spontaneously heal one’s symptom without an analysis? Sometimes analysands ask that question: “Is there any proof that healing is an effect of analysis and not only an effect of time?”</p>
+<p>正是在那里，拉康提到“它远远超出个案”，以强调必须在能指逻辑之外把握个案。对精神分析来说，这是一个真正的问题。人能否不经分析就自行痊愈自己的症状？有时被分析者会问：“有没有证据表明，痊愈是分析的效果，而不只是时间的效果？”</p>
+<p>Undoubtedly, infantile neurosis as Little Hans’ may spontaneously resolve itself, leaving a scar. Infantile neurosis solved without analysis should be set apart from neurosis which later on reactivates, and on the contrary always worsens over time. If Lacan evokes this, it is to make clear that the essential is not only that question of healing, but the relationship a subject is having “beyond the case”, that is to say beyond the signifier, with “object a”. So “beyond the case”, means beyond the symbolic. The clinic of symbolic is that of subject. It finds its way from the position a subject is adopting within language, and of his relationship, to lack. The diagnostic tracking, limited to this perspective, often takes place with the handling of language: handling of language assorted to a certain elaboration suggests neurosis, while handling with a limited elaboration raises suspicion towards psychosis. We rapidly realize the limits of this approach. When Lacan asserts the “beyond the case”, it clearly supposes that the connection to language is fundamental, but in this “beyond”, what is worth is the subject’s connection to lack of a signifier. How with regard to this lack does he take a stand? Therefrom springs up the importance given by Lacan to what is inside that the signifiers breach, the unspeakable, which appears as affects of real, particularly through anxiety. For it is by seizing the gap between the signifiers that there is a chance to bring out the desire.</p>
+<p>无疑，像小汉斯那样的幼儿神经症可能会自行消解，只留下一个疤痕。未经分析而解决的幼儿神经症，应区别于后来会重新激活、并且相反会随时间不断恶化的神经症。拉康提到这一点，是要说明：关键不只是治愈的问题，而是主体在“超出个案”之处——也就是超出能指之处——与“对象a”的关系。所以“超出个案”意味着超出象征界。象征界的临床，就是主体的临床。它的路径来自主体在语言中采取的位置，以及他与缺失的关系。局限于这一视角的诊断追踪，常常围绕对语言的处理展开：对语言的处理如果伴随一定程度的加工，就提示神经症；如果加工有限，则会让人怀疑精神病。我们很快就能意识到这种进路的局限。当拉康提出“超出个案”时，这显然预设了与语言的联系是根本的；但在这个“超出”中，真正有价值的是主体与能指缺失的联系。面对这一缺失，他如何采取立场？由此才凸显出拉康对能指所撕开的裂口内部之物的重视，也就是对不可言说之物的重视——它作为实在界的情感出现，尤其通过焦虑。因为只有抓住能指之间的裂隙，才有可能让欲望显露出来。</p>
+<p>For the subject, there is still the option to suffer from his symptoms, or otherwise to go through a demand for analysis.</p>
+<p>对主体来说，仍然可以选择为自己的症状所苦，或者反过来，经历对分析的要求。</p>
+<p>In his “Introduction to a first volume of the Écrits”, Lacan resumes the distinction between particular and singular, when he asserts:</p>
+<blockquote>
+<p>By which I indicate that what arises from the same structure, does not necessarily have the same meaning. This is why there is only analysis of the particular: it is not at all that a same structure proceeds from a single meaning and above all not when the structure attains to discourse.</p>
+</blockquote>
+<p>在《〈文集〉第一卷导言》中，拉康重新接续了“特殊”与“独一”的区分，他断言：</p>
+<blockquote>
+<p>“我以此指出：从同一结构中产生的东西，并不必然具有同一意义。正因如此，只有对特殊者的分析：这完全不是说，同一结构只源于一种意义，尤其不是当结构抵达话语的时候。”</p>
+</blockquote>
+<p>This statement compels one to consider the three registers: real, symbolic, and imaginary, to resume the debate between universal and singular. Lacan operates an articulation which does not exclude either of them. The expression of structure which Lacan refers to, might be considered through two perspectives. Firstly, as being the structure of language. Indeed, all speaking beings are traversed by language (it’s a universal), and yet the meaning is always specific to each one (it’s the particular). However, Lacan adds up: “it is not at all that a same structure proceeds from a single meaning and above all not when the structure attains to discourse”.</p>
+<p>这一陈述迫使我们去考虑实在界、象征界和想象界这三个界，以重新展开普遍性与独一性之间的辩论。拉康做了一种接合，并不把二者中的任何一方排除在外。拉康所说的结构表达，可以从两个视角来看。首先，把它看作语言的结构。的确，所有言说存在都被语言贯穿（这是普遍性），然而意义总是每个言说存在所特有的（这是特殊性）。不过，拉康补充说：“根本不是同一个结构会出自单一的意义，尤其当结构抵达话语时，就更不是这样。”</p>
+<p>One may consider the second perspective; the reference to the structure as a clinical structure. Since the particular indicates the subject within a set, here this set is the clinical structure.</p>
+<p>可以考虑第二种视角：把结构指认为临床结构。因为特殊项标示的是集合中的主体，而这里的集合就是临床结构。</p>
+<p>When he formulates that “structure […] attains to discourse”, the implicit reference is the hysterical structure. That’s indeed the only one which attains to the discourse insofar as Lacan posed the obsessional structure, and not the obsessional discourse. To reach the discourse, and step in analysis, the obsessive does it, but also through the hysterical discourse.</p>
+<p>当他提出“结构[…]抵达话语”时，隐含的参照是癔症结构。这确实是唯一抵达话语的结构，因为拉康提出的是强迫症结构，而不是强迫症话语。强迫症者要抵达话语并进入分析，也要借助癔症话语才能做到。</p>
+<p>Let’s come to the singular. It is the quantification of the unconscious jouissance which constitutes the singular, and stands it apart from the clinical structure which is a ranking mode of subjects in topics, with the illusion to share a common meaning.</p>
+<p>我们来看看独一性。正是对无意识享乐的量化构成了独一性，并把它同临床结构区分开来；临床结构是在地形学中对主体进行排序的模式，还带着一种共享共同意义的幻觉。</p>
+<p>Here should be recalled the nominalist point of view. It corresponds to that of the singularity, which goes against every kind of ranking system; for rankings are a signifying organization, which like any signifying organization is a system of semblances. That being said, structures exist. Structures are not semblance.</p>
+<p>这里应当回顾唯名论的观点。它对应的是独一性的视角：独一性与所有等级系统相抵触；因为等级排序是一种能指组织，而它和任何能指组织一样，都是假相系统。话虽如此，结构是存在的。结构不是假相。</p>
+<p>One should indeed consider the debate between nominalism and realism. Nominalism is case-by-case. It does not rule out the universal. Nominalism poses that there is nothing else than what a person perceives. One should refer to William of Ockham quoted by Pierre Alferi: “Singularity is the absolute as such, only heart of things, every being’s (étant) coincidence with himself”.10 Thus, is delineated the essence of an objection to the universal.</p>
+<p>确实应当考虑唯名论与实在论之间的争论。唯名论是逐案处理的，它并不排除普遍性。唯名论主张：除了一个人所感知到的东西之外，别无他物。可以参照 Pierre Alferi 所引用的 William of Ockham 的话：“独一性就是作为如此的绝对，是事物唯一的核心，是每个存在者（étant）与自身的重合。”由此，对普遍性的一种反对，其本质便被勾勒出来。</p>
+<p>I resume Lacan’s text “Introduction to a first volume of the Écrits” where he poses the paradigm of desire:</p>
+<blockquote>
+<p>There is no common meaning of the hysteric, and the role played for them (eux ou elles) by identification is structure, and not meaning, as is clearly read in the fact that it bears on desire, on lack taken as an object, not on the cause of the lack. (Cf. the dream of the beautiful butcher’s wife – in the Traumdeutung – become exemplary thanks to me. I am not 13prodigal in my examples, but when I involve myself with them, I carry them to the paradigm.)</p>
+</blockquote>
+<p>我重新回到拉康的文本《〈文集〉第一卷导论》<br>，他在其中提出了欲望的范式：</p>
+<blockquote>
+<p>癔症并没有一个共通的意义；对癔症者（他们或她们）来说，认同所扮演的角色是结构，而不是意义——这一点清楚可见于：认同关涉的是欲望，关涉的是被当作对象的缺失，而不是缺失的成因。（参见《梦的解析》中美丽屠夫妻子的梦——多亏我，它成了范例。我在举例上并不铺张；但当我亲自介入这些例子时，我会把它们提升为范式。）</p>
+</blockquote>
+<p>Lacan is insistent to indicate, as in the former paragraph: “not the same meaning” or “not a unique meaning”. Here, he reiterates again, stating: “no common meaning”. It sends back to the understanding. Firstly, it tells us that what we know about a subject doesn’t fit to another one, and secondly that a same phenomenon according to the subjects may have a different meaning. Finally, and objecting to the common meaning of hysteria, Lacan on this matter brings forward a decisive formulation.</p>
+<p>拉康坚持指出，正如上一段所说：“不是同一个意义”，或者说“不是唯一的意义”。这里，他再次重申，说：“没有共同意义”。这又把我们带回到理解的问题上。首先，它告诉我们，<strong>我们对一个主体所知道的东西，并不适用于另一个主体；其次，同一个现象在不同主体那里，可能有不同的意义</strong>。最后，拉康反对癔症的通常含义，并就此提出了一个决定性的表述。</p>
+<p>He goes back to Freud’s example, namely The Witty Butcher’s Wife, and goes a step further. The Witty Butcher’s Wife’s dream is at length commented by Lacan in his “The Direction of the Treatment and the Principles of Its Power”, from the subject’s relationship to signifiers based on the need-demand-desire triad.</p>
+<p>他又回到弗洛伊德的例子，即“机智的屠夫妻子”，并更推进一步。拉康在《治疗的方向及其力量的原则》中，依据需要—要求—欲望三元组，从主体与能指的关系出发，对“机智的屠夫妻子”的梦作了详尽评论。</p>
+<p>Lacan extracts out of Freud’s case what is worth for the hysterical structure, and also for the structure of desire. Desire takes root in the Other’s desire. In that sense, it is essential to keep to the fundamental part played in hysteria by identification. That is what Lacan brings forward until “Introduction…”: the hysterical desires by proxy. That is also what founds the definition of hysteria as being a desire of an unsatisfied desire.</p>
+<p>拉康从弗洛伊德的个案中提取出对癔症结构、也对欲望结构有价值的东西。欲望扎根于大他者的欲望。在这个意义上，必须把握住认同在癔症中所起的根本作用。这正是拉康一直推进到“导论……”时所提出的：癔症式的代理欲望。这也奠定了癔症的定义：癔症就是对一个未被满足的欲望的欲望。</p>
+<p>Yet, what is new here is the adjustment he operates to what’s above, with his formulation “identification is structure, and not the fact that it bears on desire, on lack taken as an object, not on the cause of the lack”.</p>
+<p>不过，这里的新意在于，他通过如下提法对上述观点作出了调整：“认同就是结构，而非这样一种事实——即认同指向欲望，指向被当作对象的缺失，而非指向缺失的原因。”</p>
+<p>note：认同就是一个拓扑结构，而不是对欲望的阐释的各种概念。</p>
+<p>To identify with the cause of lack has already been posed by Freud with the hysterical identification. The case mentioned by Freud about a young girl in a convent, bursting into tears after having read the letter sent by her lover, and the similar effect produced on the other girls watching her, bears witness to this. It is as if each one had told herself, “If I had received such a letter, I would have responded the same way”. The subject identifies to what is the cause of his misfortune. On the contrary, the formulation “on lack taken as an object” implies another level. It is not a transient identification as in the latter example, and neither an identification to the phallus, “even a somewhat skinny one”, as Lacan makes it clear, taking one step further with regard to Freud.</p>
+<p>“认同于缺失的原因”这一点，弗洛伊德已经通过癔症性认同提出来了。弗洛伊德提到过一个个案：修道院里有个年轻女孩，读了情人寄来的信后泪流满面，而在一旁看着她的其他女孩也产生了类似反应；这见证了一点。就好像每个女孩都对自己说：“如果我收到这样一封信，我也会这样反应。”主体认同于自身不幸的原因。相反，“把缺失当作对象”这一提法意味着另一个层面。它不是像刚才那个例子那样的短暂认同，也不是对菲勒斯的认同——拉康说得很清楚，哪怕是一个“有点瘦的”菲勒斯；在这一点上，拉康相对于弗洛伊德又往前走了一步。</p>
+<blockquote>
+<p>“To identify to the lack taken as an object” indicates a modality of relationship to desire which in its essence implies that the object has to be missing. The hysteric worships the lack, it is her object. Lacan had already worded it as “The devotion of the hysteric, her passion for identifying with every sentimental drama”.</p>
+</blockquote>
+<blockquote>
+<p>“认同于被当作对象的缺失”这一说法，标示出与欲望建立关系的一种方式；从本质上说，这种方式意味着对象必须是缺失的。癔症者崇拜缺失，缺失就是她的对象。拉康早已这样表述：“癔症者的虔诚，她那认同于每一出感伤戏剧的激情。”</p>
+</blockquote>
+<p>In this text I find that proposition consistent, which extends Lacan’s new thesis about interpretation as it had been put forward the previous year, when he asserts that, in analysis, interpretation must be relevant to the cause of desire.</p>
+<p>在这篇文本中，我认为这个命题是成立的；它延伸了拉康前一年提出的关于解释的新论点——当时他主张，在分析中，解释必须与欲望的原因相关。</p>
+<p>This return to a case, out of Freud’s early practice, doesn’t imply the abandonment of the conception of the hysterical structure operating as desire of unsatisfied desire, but introduces another crucial level regarding what one may expect out of the analysis of hysteria, namely a renunciation to a sloppy love for lost causes.</p>
+<p>回到弗洛伊德早期实践中的一个个案，并不意味着要放弃这样一个观念：癔症结构是作为对未满足欲望的欲望而运作的；它反而引入了另一个关键层面，关乎人们能从癔症分析中期待什么——也就是放弃对无望事业的那种滥情之爱。</p>
+<h3 id="独特性和独一性"><a href="#独特性和独一性" class="headerlink" title="独特性和独一性"></a>独特性和独一性</h3><p>A case in psychoanalysis makes objection to any pre-established knowledge, and by a twofold manner. On the subject’s side, its work in progress is unique. On the analyst’s side, there is objection if the interpretation makes a hole [fait trou] in the subject’s knowledge. It is defining an interpretation in analysis and inserts something new. Following that meaning, the case in psychoanalysis varies from its initial coordinates. It’s verified when the new, an effect resulting from the interpretation, is by the end of the treatment brought up to produce the exception.</p>
+<p>在精神分析中，个案会对一切既定知识提出异议，而且是从两个方面。在主体这一侧，个案进行中的工作是独特的。在分析家这一侧，如果解释在主体的知识中打出一个洞（fait trou），就构成异议。这就是在分析中界定解释，并插入某种新东西。按照这个含义，精神分析中的个案会偏离其原初坐标。它的验证在于：由解释产生的新，在治疗结束时被推至产生例外。</p>
+<p>What Lacan brought forward about the unconscious and the symptom could be applied to a case. The analyst indeed is part of the concept of the unconscious, to the subject he is also a symptom partner and is embodied in the clinical case. Likewise, according to the unconscious and the symptom, the analyst completes the case. In other words, in analysis there is no case without the analyst’s saying [le dire de l’analyste]. It highlights what makes a case in analysis, namely the exception, and the analyst is a part of it. It should be noticed that the exception remains an outlaw. In that sense, it is a real. Hence, the case-based clinic is a clinic of real, which is something else than developing elucubrations out of a case.</p>
+<p>拉康就无意识和症状提出的东西，可以应用到一个个案上。分析家确实是无意识概念的一部分；对主体来说，分析家也是症状的搭档，并体现在临床个案中。同样，依据无意识和症状，分析家使个案得以完成。换句话说，在分析中，没有分析家的言说（le dire de l’analyste），就没有个案。这一点凸显出：在分析中构成个案的东西，就是例外，而分析家也是其中一部分。要注意，例外始终是法外之物。在这个意义上，它是实在界的东西。因此，以个案为基础的临床，是实在界的临床；这和从个案中炮制出一堆臆想完全不是一回事。</p>
+<p>What it’s about, is to grab on the subject’s side what is non-compliant to the norm, plus in his acting the analyst’s non-compliance. Still remains the question: who decides that what is said of a case is not a pure elucubration? There would be a response. It would be the consensus. But as this term suggests, one reaches consensus through a shared commitment. It is the principle of the meaning. It should be noticed that it is possible to obtain the other’s commitment through suggestion. It is the reason why one moves away from elucubration as one seeks to demonstrate.</p>
+<p>关键在于，要从主体这一侧抓住那些不合规范的东西，还要抓住分析家在其行动中的不合规。问题仍然存在：谁来决定，对一个案所说的话不是纯粹的臆造？也许会有一个回答：那就是共识。但正如这个词所暗示的，人们是通过共同承诺来达成共识的。这就是意义的原则。应当注意，通过暗示也可能获得他人的承诺。正因如此，当人们力求论证时，就会远离臆造。</p>
+<p>In other words, what is at odds with elucubration is the coherence. Nevertheless, if the coherence of transmission is what brings us closer to a clinic of real, to me it seems insufficient to sustain oneself in coherence. Coherence characterizes the academic discourse. This discourse, as we have said about scientific discourse with which it has affinities, is meant to aim at a transmission without loss.</p>
+<p>换句话说，与臆造相冲突的，是连贯性。然而，如果说传递的连贯性让我们更接近实在界的临床，那么在我看来，仅靠让自己维持在连贯性中似乎还不够。连贯性是学术话语的特征。这种话语，正如我们谈到与它有亲缘性的科学话语时所说，旨在追求一种无损失的传递。</p>
+<p>Let’s come to what seems to be the paradigm of a clinical transmission in psychoanalysis. It is about a case being transmitted through the procedure of the pass. In this clinic of the pass are considered the effects of analysis, up to their ultimate consequences onto desire. Let’s develop this point.</p>
+<p>让我们来看一个看似堪称精神分析中临床传递之范式的东西。这里说的是，一个个案如何通过“通过”（pass）程序被传递出来。在“通过”的临床中，所考察的是分析的效果，直到这些效果在欲望层面产生最终后果。我们来展开这一点。</p>
+<p>From the signifying logic, Lacan ordains the treatment with two notions which possess commonalities, one is formatting the symptom, the other is the symptom’s formal envelop. These two notions help to indicate the constitution and the future of analytical symptom.</p>
+<p>从能指逻辑出发，拉康用两个有共性的概念来规定治疗：一个是症状的格式化，另一个是症状的形式包裹。这两个概念有助于指出分析性症状的构成及其未来。</p>
+<p>note：症状的格式化：把主体最初混沌、杂乱、纯粹表现为身体痛苦或情绪折磨的“原始症状”，放进分析室的言语框架中，转化为可被言说、具有能指结构、带有“为什么”的疑问。症状的形式包裹：症状去掉具体的情感内容后，所呈现出的纯粹逻辑结构、语法特征或能指外壳（例如重复出现的特定词汇、句式、时间节点、身体部位的象征性关联）。</p>
+<p>In both cases, what matters is to ordain the clinic, according to the subject’s position facing the insistence of repetition produced by infantile trauma. With both notions, Lacan tries to demonstrate how signifiers revolve around a nucleus. The signifying logic tries to capture the way a case organizes itself in regard of this center of gravity, to which Lacan at first gives the name of “object a”, then of real.</p>
+<p>在这两种情况下，重要的是依照主体面对婴儿期创伤所产生的重复之坚持时所处的位置，来为临床定向。借助这两个概念，拉康试图表明能指如何围绕一个核旋转。能指逻辑则试图捕捉一个个案如何围绕这个重心组织自身；拉康起初把这个重心称为“对象a”，后来称为“实在界”。</p>
+<p>To identify the signifying logic of course is of interest. But the signifying logic is not the whole logic of case. What the signifying logic does not capture, as we have said, is the gap between the particular and the singular. You grab the singular, if you grab what is heterogeneous to the signifying. What is heterogeneous is the subject’s opaque jouissance.</p>
+<p>当然，识别能指逻辑是有意思的。但能指逻辑并不是个案的全部逻辑。如我们所说，能指逻辑捕捉不到的，是特殊与独一之间的裂隙。如果你抓住了与能指异质的东西，你就抓住了独一。这种异质的东西，就是主体那不透明的享乐。</p>
+<p>note：异质性往往是实在的，它伴随着享乐&#x2F;冲动，甚至可能带来圣状。</p>
+<p>It is moreover in this direction that Lacan introduced a modality of interpretation, which he qualified as intrusive. Indeed, it means that to define a case you must access inside the subject what operates radically as an insubordination to the Other, and how the analysis modifies the subject’s relationship to this insubordination. The insubordination to the Other implies two dimensions. The first one is the signifying register. Indeed, it is from an assumed no to the Other, that one assumes one’s own thought, but insubordination concerns a beyond. It falls under a jouissance which resists its symbolic grip.</p>
+<p>也正是在这个方向上，拉康引入了一种解释的模态，他把它称为侵入式的。其实，这意味着：要界定一个个案，就必须进入主体内部，触及那个以彻底不服从大他者的方式运作的东西，并且看看分析如何改变主体与这种不服从的关系。对大他者的不服从包含两个维度。第一个是能指维度。确实，人正是从对大他者承担起一个“不”出发，才承担自己的思想；但不服从还涉及一个更远的地方。它落入一种享乐，而这种享乐抵抗象征界的掌控。</p>
+<p>In fact, one may argue that for psychoanalysis a case is a case, if one captures the subject’s saying as an effect of the analyst’s saying. Of course, the saying is captured by the end. Thence, the case template would be the saying that you extract out of the testimony of the pass. It is what Lacan highlights in the following phrasing:</p>
+<blockquote>
+<p>When one recognizes the sort of surplus enjoyment (plus-de-jouir) that makes one say “this (ça) is someone,” one will be on the path of a dialectical material maybe more active than the flesh dedicated to a Party, being employed as the history’s baby-sitter [in English]. This path, the psychoanalyst could light it with his pass.</p>
+</blockquote>
+<p>事实上，可以这样说：对精神分析而言，个案就是个案，只要我们把主体的“说”把握为分析家“说”所产生的效果。当然，这个“说”最终会被捕获。因此，个案的模板就会是你从通过（pass）的证词中提取出来的那个“说”。拉康下面这句话强调的正是这一点：</p>
+<blockquote>
+<p>当人们辨认出那种剩余享乐（plus-de-jouir）——它让人说“这（ça）是某人”——人们就会走上一条辩证质料的道路；这条道路也许比那献给党、被雇来给历史当保姆的肉身更有活力。这条路，精神分析家可以用他的通过（pass）来照亮。</p>
+</blockquote>
+<p>To be someone presumes a distinctive feature, a feature which constitutes a difference, therefore which is not common to everyone. That feature linked to surplus-jouissance [plus-de-jouir] indicates a specific modality of jouissance, spotted in the pass. For this one, this modality constitutes one’s being [l’être de ce quelqu’un]. It is what’s aimed at in the case-based clinic. That is something else than ideally to erase oneself for the best interest of the Party, which here is the Communist Party. Hence, the case would constitute one’s being [l’être de quelqu’un]. If Lacan refers to the pass, it is because it eminently constitutes the mechanism enabling to highlight what a case is.</p>
+<p>成为“某人”，预设了一个区分性的特征，一个构成差异的特征，因此它不是人人共有的。与剩余享乐[plus-de-jouir]相连的那个特征，标示出一种特定的享乐模态，它是在“通过”（pass）中被识别出来的。对这个人来说，这一模态构成了“某人”的存在[l’être de ce quelqu’un]。这正是基于个案的临床所瞄准的东西。这不同于为了党的最高利益而理想化地抹除自身，而这里的党指的是共产党。因此，个案会构成某个人的存在[l’être de quelqu’un]。如果拉康提到“通过”，那是因为它卓越地构成了能够突显个案之所是的机制。</p>
+<h3 id="实在界的临床"><a href="#实在界的临床" class="headerlink" title="实在界的临床"></a>实在界的临床</h3><p>In his interpretation of Freud’s cases, Lacan handles them as a value of transmission of the clinic. A method holds a prominent position in the analysts’ training; the reference to clinical cases. Hence, one tries to display pertinence of concepts or efficacy of analysis. It is what was identified as the method for elaboration of cases.</p>
+<p>拉康在解读弗洛伊德的个案时，把这些个案当作临床传递的价值来处理。在分析家的训练中，有一种方法占据突出位置，即参照临床个案。因此，人们试图展示概念是否切题，或分析是否有效。这就是人们所说的个案加工的方法。</p>
+
+    </div>
+
+    <nav class="ds-post-nav" aria-label="Post Navigation">
+      
+        <a class="ds-nav-card" href="/2026/12/14/%E8%AE%B8%E6%84%BF%E6%9C%BA%E5%90%8E%E7%9A%84%E8%8D%92%E6%BC%A0/">
+          <div class="ds-nav-dir">← NEWER ENTRY</div>
+          <div class="ds-nav-title">许愿机后的荒漠</div>
+        </a>
+      
+
+      
+        <a class="ds-nav-card" href="/2026/10/20/what-is-sex/" style="text-align:right;">
+          <div class="ds-nav-dir">OLDER ENTRY →</div>
+          <div class="ds-nav-title">What Is Sex? —— Alenka Zupančič</div>
+        </a>
+      
+    </nav>
+  </article>
+
+  
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
+      <div class="ds-toc-title">OUTLINE // TOC</div>
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%AF%E6%89%89%E9%A1%B5"><span class="toc-text">副扉页</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8D"><span class="toc-text">介绍</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E7%A7%8D%E4%B8%8E%E4%BC%97%E4%B8%8D%E5%90%8C%E7%9A%84%E4%B8%B4%E5%BA%8A"><span class="toc-text">一种与众不同的临床</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E7%A7%8D%E9%97%B2%E8%81%8A%E5%AE%9E%E8%B7%B5"><span class="toc-text">一种闲聊实践</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%8B%AC%E7%89%B9%E6%80%A7%E5%92%8C%E7%8B%AC%E4%B8%80%E6%80%A7"><span class="toc-text">独特性和独一性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9E%E5%9C%A8%E7%95%8C%E7%9A%84%E4%B8%B4%E5%BA%8A"><span class="toc-text">实在界的临床</span></a></li></ol></li></ol></li></ol>
+    </aside>
+  
+</div>
+
+    </main>
+
+    <footer class="ds-footer">
+      <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
+    </footer>
+  </div>
+
+  <!-- Raycast-Grade Local Search Command Palette (⌘K or /) -->
+<div class="ds-modal-backdrop" id="ds-search-modal" role="dialog" aria-modal="true" aria-label="Full-Text Search">
+  <div class="ds-modal">
+    <div class="ds-search-head">
+      <span style="font-family:var(--ds-mono);color:var(--ds-sym);font-size:.82rem;">SEARCH://</span>
+      <input type="text" class="ds-search-input" id="ds-search-input" autocomplete="off" spellcheck="false" placeholder="全文检索 149 篇文章（标题、正文、标签）… 支持 ↑↓ 选择 / Enter 跳转">
+      <button type="button" class="ds-tool-btn" style="width:auto;height:26px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-search-results" id="ds-search-results">
+      <div style="padding:1.4rem;text-align:center;font-family:var(--ds-mono);font-size:.76rem;color:var(--ds-muted);">
+        输入关键词开始检索（如：拉康 / 漏洞 / eBPF / 存在主义 / Fuzz）
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dasein Interactive Terminal Overlay (Press `) -->
+<div class="ds-modal-backdrop" id="ds-cli-modal" role="dialog" aria-modal="true" aria-label="Dasein Terminal">
+  <div class="ds-modal">
+    <div class="ds-search-head" style="justify-content:space-between;padding:.65rem 1.1rem;">
+      <span style="font-family:var(--ds-mono);font-size:.74rem;color:#8f96a6;">
+        <span style="color:var(--ds-real)">●</span> dasein-sh — tty0 — ivoripuion.github.io
+      </span>
+      <button type="button" class="ds-tool-btn" style="width:auto;height:24px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-cli-out" id="ds-cli-out"></div>
+    <div class="ds-cli-in">
+      <span style="color:var(--ds-real)">cars<span style="color:var(--ds-sym)">@dasein</span>:~$</span>
+      <input type="text" class="ds-search-input" style="font-size:.84rem;" id="ds-cli-input" autocomplete="off" spellcheck="false" placeholder="输入 help 查看命令，如 search 拉康 / oracle / fx off / theme">
+    </div>
+  </div>
+</div>
+
+
+  <!-- Floating Cyber-Glass Mini Audio Dock -->
+  <div id="ds-music-dock" aria-label="Music Player">
+    <button type="button" id="ds-music-toggle" title="展开/收起音乐播放器">♪</button>
+    <div id="ds-global-aplayer"></div>
+  </div>
+
+  <script>
+    window.__DS_CONFIG__ = {
+      searchPath: "/search.xml",
+      searchBin: "/search.bin",
+      wasmUrl: "/wasm/dasein_core.wasm",
+      workerUrl: "/js/search-worker.js",
+      swUrl: "/sw.js",
+      musicJson: "/json/music.json",
+      postCount: 149,
+      root: "/"
+    };
+  </script>
+  <script defer src="/vendor/APlayer.min.js"></script>
+  <script defer src="/js/dasein.js"></script>
+  
+  
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?855d9db99474dd0e98e385c4b629eeee";
+      hm.async = true;
+      document.head.appendChild(hm);
+    })();
+  </script>
+  
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"right","width":190,"height":360},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body>
+</html>
