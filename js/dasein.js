@@ -45,6 +45,29 @@
   let histPtr = -1;
 
   const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeDecode = s => { try { return decodeURIComponent(String(s || "")); } catch (_) { return String(s || ""); } };
+
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   // --------------------------------------------------------------------------
   // 0. Service Worker Offline Cache Registration (GitHub Pages HTTPS & localhost)
@@ -325,7 +348,7 @@
       mx = e.clientX; my = e.clientY;
       dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
       document.body.classList.add("ds-cur-on");
-      const hit = e.target && e.target.closest("a, button, .ds-card, .ds-realm-card, .ds-min-quote, .ds-holo-open, input");
+      const hit = e.target && e.target.closest("a, button, .ds-card, .ds-realm-card, .ds-ed-quote, .ds-coda-inner, .redacted, .ds-holo-open, #ds-prose img, #ds-graph-canvas, input");
       document.body.classList.toggle("ds-cur-hover", !!hit);
     }, { passive: true });
 
@@ -644,13 +667,13 @@
     btn.type = "button";
     btn.className = "ds-copy-btn";
     btn.textContent = "COPY";
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       SFX.tick(1800);
       const code = fig.querySelector(".code pre")?.innerText || "";
-      navigator.clipboard?.writeText(code).then(() => {
+      if (await copyToClipboard(code)) {
         btn.textContent = "COPIED ✓";
         setTimeout(() => { btn.textContent = "COPY"; }, 1600);
-      });
+      }
     });
     fig.appendChild(btn);
   });
@@ -668,7 +691,7 @@
 
   if (tocEl && proseEl) {
     const tocLinks = [...tocEl.querySelectorAll("a[href^='#']")];
-    const headings = tocLinks.map(a => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
+    const headings = tocLinks.map(a => document.getElementById(safeDecode(a.getAttribute("href").slice(1)))).filter(Boolean);
     if (headings.length) {
       const spy = () => {
         let cur = headings[0];
@@ -676,15 +699,15 @@
           if (h.getBoundingClientRect().top <= 110) cur = h;
         }
         const id = cur ? cur.id : "";
-        tocLinks.forEach(a => a.classList.toggle("active", decodeURIComponent(a.getAttribute("href").slice(1)) === id));
+        tocLinks.forEach(a => a.classList.toggle("active", safeDecode(a.getAttribute("href").slice(1)) === id));
       };
       window.addEventListener("scroll", spy, { passive: true });
       spy();
     }
   }
 
-  // Interactive Redacted / Repression Reveal (Hover + Click Toggle + Cipher SFX)
-  document.querySelectorAll(".redacted").forEach(el => {
+  // Interactive Redacted / Repression Reveal (Plain static fallback only; WASM-encrypted handled by initWasmRedact)
+  document.querySelectorAll(".redacted:not(.is-wasm-enc)").forEach(el => {
     el.addEventListener("pointerenter", () => SFX.cipher());
     el.addEventListener("click", () => {
       el.classList.toggle("revealed");
@@ -724,11 +747,16 @@
       worker = new Worker(CFG.workerUrl || "/js/search-worker.js");
       worker.onmessage = e => {
         const msg = e.data || {};
-        const resolver = rpcPending.get(msg.id);
-        if (resolver) {
+        const entry = rpcPending.get(msg.id);
+        if (entry) {
           rpcPending.delete(msg.id);
-          resolver(msg);
+          entry.resolve(msg);
         }
+      };
+      worker.onerror = err => {
+        rpcPending.forEach(entry => entry.reject(err || new Error("Worker failed")));
+        rpcPending.clear();
+        worker = null;
       };
     }
     return worker;
@@ -739,11 +767,12 @@
       const w = getWasmWorker();
       if (!w) return reject(new Error("Web Worker / WASM unavailable"));
       const id = ++rpcSeq;
-      rpcPending.set(id, resolve);
+      rpcPending.set(id, { resolve, reject });
       w.postMessage({
         id,
         wasmUrl: CFG.wasmUrl || "/wasm/dasein_core.wasm",
         indexUrl: CFG.searchBin || "/search.bin",
+        vectorsUrl: CFG.vectorsBin || "/vectors.bin",
         ...payload
       });
     });
@@ -756,13 +785,12 @@
   let xmlFallbackDb = null;
 
   function highlightText(str, terms) {
-    let out = esc(str);
-    terms.forEach(t => {
-      if (!t) return;
-      const re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
-      out = out.replace(re, "<mark>$1</mark>");
-    });
-    return out;
+    const safe = esc(str);
+    const uniq = [...new Set((terms || []).map(t => String(t || "").trim()).filter(Boolean))]
+      .sort((a, b) => b.length - a.length);
+    if (!uniq.length) return safe;
+    const pattern = uniq.map(t => esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    return safe.replace(new RegExp("(" + pattern + ")", "gi"), "<mark>$1</mark>");
   }
 
   async function fallbackXmlSearch(q) {
@@ -796,10 +824,13 @@
     return { hits: hits.slice(0, 30), total: hits.length, elapsedMs: +(performance.now() - t0).toFixed(2), engine: "JS-XML" };
   }
 
+  let searchToken = 0;
+
   async function performSearch(raw) {
+    const myTok = ++searchToken;
     const q = raw.trim();
     if (!q) {
-      searchResults.innerHTML = `<div style="padding:1.4rem;text-align:center;font-family:var(--ds-mono);font-size:.76rem;color:var(--ds-muted);">WASM + WORKER READY // 检索全站 ${CFG.postCount} 篇文章</div>`;
+      searchResults.innerHTML = `<div style="padding:1.4rem;text-align:center;font-family:var(--ds-mono);font-size:.76rem;color:var(--ds-muted);">WASM v2 (BM25 + FUZZY ~1) READY // 检索全站 ${CFG.postCount} 篇文章（支持多词与拼写容错）</div>`;
       searchActiveIdx = -1;
       return;
     }
@@ -807,11 +838,12 @@
     let result;
     try {
       const r = await callWorker({ type: "search", query: q });
-      if (r && r.ok) result = { ...r, engine: "WASM+WORKER" };
+      if (r && r.ok) result = { ...r, engine: "WASM v2 · BM25+FUZZY" };
       else result = await fallbackXmlSearch(q);
     } catch (e) {
       result = await fallbackXmlSearch(q);
     }
+    if (myTok !== searchToken) return;
 
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     const top = result.hits || [];
@@ -828,7 +860,14 @@
       `<span style="color:var(--ds-sym)">${result.engine} // ${result.elapsedMs}ms</span></div>` +
       top.map((h, i) => `
         <a class="ds-search-hit ${i === 0 ? "active" : ""}" href="${esc(h.url)}">
-          <div class="ds-hit-title">${highlightText(h.title, terms)}</div>
+          <div class="ds-hit-head">
+            <span class="ds-hit-title">${highlightText(h.title, terms)}</span>
+            <span class="ds-hit-meta">
+              ${h.fuzzy ? `<span class="ds-hit-fuzzy">FUZZY ~1</span>` : (h.tf > 1 ? `<span class="ds-hit-tf">×${h.tf}</span>` : "")}
+              ${h.realm ? `<span class="ds-hit-realm realm-${esc(h.cls || "sec")}">${esc(h.realm)}</span>` : ""}
+              ${h.date ? `<span>${esc(h.date)}</span>` : ""}
+            </span>
+          </div>
           <div class="ds-hit-snippet">${highlightText(h.snippet, terms)}</div>
         </a>
       `).join("");
@@ -918,12 +957,14 @@
           `<span style="color:var(--ds-sym)">ls</span>                 — 站点核心入口`,
           `<span style="color:var(--ds-sym)">oracle</span>             — 抽取一条哲思箴言`,
           `<span style="color:var(--ds-sym)">rsi</span>                — 拉康博罗米三界映射`,
+          `<span style="color:var(--ds-sym)">wasm</span>               — 查看手写 2KB WASM v2 内核导出表`,
           `<span style="color:var(--ds-sym)">crackme</span>            — 查看内置 WASM 逆向挑战说明`,
           `<span style="color:var(--ds-sym)">unlock &lt;flag&gt;</span>      — 提交 Flag 解锁 RING-0 隐藏模式`,
           `<span style="color:var(--ds-sym)">ring0 [on|off]</span>     — 开关已解锁的 RING-0 视觉模式`,
           `<span style="color:var(--ds-sym)">sfx [on|off]</span>       — 开关 Web Audio 合成微音效`,
           `<span style="color:var(--ds-sym)">fx [on|off]</span>        — 开关 WebGL2 流体背景与符号场`,
           `<span style="color:var(--ds-sym)">cursor [on|off]</span>    — 开关磁吸双环光标`,
+          `<span style="color:var(--ds-sym)">gaze [wake|sleep]</span>  — 唤醒/休眠「大他者的凝视」`,
           `<span style="color:var(--ds-sym)">music</span>              — 展开/播放音乐播放器`,
           `<span style="color:var(--ds-sym)">theme</span>              — 切换暗/亮模式`,
           `<span style="color:var(--ds-sym)">cat /etc/dasein</span>    — 隐藏手稿`,
@@ -932,7 +973,7 @@
         break;
 
       case "whoami":
-        cliPrint(`cars / Ivoripuion · NKU InfoSec · Security Engineer\nIdeology: Marxism · Materialism · Lacanism\nEngine: Hand-Encoded 318B WASM + WebGL2 GLSL + ServiceWorker`);
+        cliPrint(`cars / Ivoripuion · NKU InfoSec · Security Engineer\nIdeology: Marxism · Materialism · Lacanism\nEngine: Hand-Encoded 2KB WASM v2 (7 Exports) + WebGL2 GLSL + SW v3`);
         break;
 
       case "ls":
@@ -951,9 +992,23 @@
         cliPrint(`       <span style="color:var(--ds-real)">(  REAL  )</span>   ← 0-Day / 内核崩溃 / 拒绝符号化的断点\n      /          \\\n<span style="color:var(--ds-sym)">( SYMBOLIC )</span>—<span style="color:var(--ds-img)">( IMAGINARY )</span>\n  ↑ 能指链 / 拉康与存在论     ↑ i(a) 镜像 / 文化与随笔`);
         break;
 
+      case "wasm":
+        cliPrint([
+          `<span style="color:var(--ds-sym)">[DASEIN WASM CORE v2 // 2,004 BYTES HAND-ENCODED RAW BYTECODE]</span>`,
+          `0x00  <span style="color:var(--ds-real)">search_substr</span>   — 精确字节子串扫描`,
+          `0x01  <span style="color:var(--ds-real)">verify_flag</span>     — 恒定时间 CTF CrackMe 校验`,
+          `0x02  <span style="color:var(--ds-real)">search_count</span>    — 单趟 TF 词频 + 命中偏移打包`,
+          `0x03  <span style="color:var(--ds-real)">search_fuzzy</span>    — Damerau-Levenshtein ≤1 滑窗模糊容错`,
+          `0x04  <span style="color:var(--ds-real)">dot_f32</span>         — 64 维 TF-IDF 语义余弦相似度推荐`,
+          `0x05  <span style="color:var(--ds-real)">step_graph</span>      — 149 节点 O(N²) 斥力 + 三界引力物理引擎`,
+          `0x06  <span style="color:var(--ds-real)">stream_xor</span>      — Mulberry32/SplitMix 非线性流密码解密`,
+          `Binary: <a href="/wasm/dasein_core.wasm" target="_blank" style="color:var(--ds-sym)">/wasm/dasein_core.wasm</a> · Graph: <a href="/categories/" style="color:var(--ds-sym)">/categories/</a>`
+        ].join("\n"));
+        break;
+
       case "crackme":
         cliPrint([
-          `<span style="color:var(--ds-img)">[CTF // REVERSE CHALLENGE — 318B RAW WASM]</span>`,
+          `<span style="color:var(--ds-img)">[CTF // REVERSE CHALLENGE — 2KB RAW WASM v2]</span>`,
           `Target Binary : <a href="/wasm/dasein_core.wasm" target="_blank" style="color:var(--ds-sym)">/wasm/dasein_core.wasm</a>`,
           `Exported Func : <span style="color:var(--ds-real)">verify_flag(ptr: i32, len: i32) -&gt; i32</span>`,
           `Hint          : 21 bytes, DASEIN{...}, 博罗米结正中央的那个拉康对象。`,
@@ -1028,6 +1083,16 @@
         cliPrint(`磁吸光标 → <span style="color:var(--ds-img)">${cursorEnabled ? "ON" : "OFF"}</span>`);
         break;
 
+      case "gaze": {
+        const g = document.getElementById("ds-gaze");
+        if (!g) break;
+        const sleep = arg === "sleep" || arg === "off" ? true : (arg === "wake" || arg === "on" ? false : g.getAttribute("data-state") !== "sleep");
+        g.setAttribute("data-state", sleep ? "sleep" : "awake");
+        localStorage.setItem("ds_gaze_sleep", sleep ? "1" : "0");
+        cliPrint(`大他者的凝视 → <span style="color:var(--ds-sym)">${sleep ? "SLEEP (闭眼)" : "AWAKE (注视中)"}</span>`);
+        break;
+      }
+
       case "music":
         document.getElementById("ds-music-dock")?.classList.add("open");
         if (window.__DS_AP__) { window.__DS_AP__.toggle(); cliPrint(`音乐播放器已切换播放状态`); }
@@ -1097,12 +1162,12 @@
   });
 
   console.log(
-    "%c  IVORIPUION // DASEIN v6  %c  RAW WASM · WEBGL2 GLSL · SPECULATION RULES · SW  ",
+    "%c  IVORIPUION // DASEIN v6.2  %c  2KB RAW WASM v2 (7 EXPORTS) · WEBGL2 GLSL · SW v3  ",
     "background:#ff3358;color:#050609;padding:4px 8px;font-weight:bold;border-radius:2px 0 0 2px;",
     "background:#0d0f16;color:#2ee6d6;padding:4px 8px;border-radius:0 2px 2px 0;"
   );
   console.log(
-    "%c[CTF] Curious? Inspect /wasm/dasein_core.wasm and run `crackme` in dasein-sh (press `` ` ``).",
+    "%c[CTF] Curious? Inspect /wasm/dasein_core.wasm and run `wasm` or `crackme` in dasein-sh (press `` ` ``).",
     "color:#e6b35a;font-family:monospace;"
   );
 
@@ -1162,4 +1227,856 @@
   }
 
   window.addEventListener("load", initMusicPlayers);
+
+  // --------------------------------------------------------------------------
+  // 13. THE GAZE // 大他者的凝视 (Smooth Pointer Tracking + Clinical Dialogue)
+  // --------------------------------------------------------------------------
+  function initTheGaze() {
+    const root = document.getElementById("ds-gaze");
+    const btn = document.getElementById("ds-gaze-btn");
+    const iris = document.getElementById("ds-gaze-iris");
+    const bubble = document.getElementById("ds-gaze-bubble");
+    if (!root || !btn || !iris || !bubble) return;
+
+    const LINES = [
+      "Che vuoi? —— 你究竟想要什么？",
+      "你点击我，是在向大他者索求承认吗？",
+      "我只从一个点看，但在我的存在中，我从四面八方被看。",
+      "检测到一次重复强迫（Wiederholungszwang）。",
+      "别误会，这不过是你的移情（Transference）。",
+      "地狱即他人——而我正在看着你。",
+      "不要放弃你的欲望。",
+      "在凝视深渊的同时，深渊也在反汇编你。",
+      "大他者并不存在，但这不妨碍它继续审计你的指针。",
+      "你以为自己在浏览档案，其实正被能指链捕获。",
+      "Looking Awry：换个斜视的角度，实在界的裂缝才会显现。",
+      "RING-3 指针已锁定 · 按 ` 键可进入 dasein-sh 终端。"
+    ];
+
+    if (localStorage.getItem("ds_gaze_sleep") === "1") {
+      root.setAttribute("data-state", "sleep");
+    }
+
+    let lineIdx = Math.floor(Math.random() * LINES.length);
+    let bubbleTimer = null;
+    let rapidClicks = [];
+
+    function speak(text, ms = 4800) {
+      clearTimeout(bubbleTimer);
+      bubble.textContent = text;
+      bubble.classList.add("show");
+      bubbleTimer = setTimeout(() => bubble.classList.remove("show"), ms);
+    }
+
+    function doBlink() {
+      if (root.getAttribute("data-state") === "sleep") return;
+      root.classList.add("blinking");
+      setTimeout(() => root.classList.remove("blinking"), 150);
+    }
+
+    // Natural organic randomized blink cadence (3.4s - 7.5s)
+    (function scheduleBlink() {
+      setTimeout(() => {
+        if (!document.hidden) doBlink();
+        scheduleBlink();
+      }, 3400 + Math.random() * 4200);
+    })();
+
+    // Smooth LERP iris tracking toward cursor
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    window.addEventListener("pointermove", e => {
+      if (root.getAttribute("data-state") === "sleep") return;
+      const rect = btn.getBoundingClientRect();
+      const ex = rect.left + rect.width / 2;
+      const ey = rect.top + rect.height / 2;
+      const dx = e.clientX - ex;
+      const dy = e.clientY - ey;
+      const ang = Math.atan2(dy, dx);
+      const dist = Math.min(1, Math.hypot(dx, dy) / 260);
+      // Constrain inside almond aperture (wider X than Y)
+      tx = Math.cos(ang) * dist * 13.5;
+      ty = Math.sin(ang) * dist * 7.2;
+    }, { passive: true });
+
+    (function trackLoop() {
+      requestAnimationFrame(trackLoop);
+      if (document.hidden || root.getAttribute("data-state") === "sleep") return;
+      cx += (tx - cx) * 0.14;
+      cy += (ty - cy) * 0.14;
+      iris.setAttribute("transform", `translate(${cx.toFixed(2)}, ${cy.toFixed(2)})`);
+    })();
+
+    // Subtle squint while scrolling briskly
+    let lastY = window.scrollY;
+    let squintTimer = null;
+    window.addEventListener("scroll", () => {
+      if (root.getAttribute("data-state") === "sleep") return;
+      const speed = Math.abs(window.scrollY - lastY);
+      lastY = window.scrollY;
+      if (speed > 26) {
+        root.classList.add("squinting");
+        clearTimeout(squintTimer);
+        squintTimer = setTimeout(() => root.classList.remove("squinting"), 260);
+      }
+    }, { passive: true });
+
+    // Click -> Wake or deliver Lacanian/Sartrean/Security prompt (+ Rapid-click Repetition Compulsion Easter Egg)
+    btn.addEventListener("click", () => {
+      if (root.getAttribute("data-state") === "sleep") {
+        root.setAttribute("data-state", "awake");
+        localStorage.setItem("ds_gaze_sleep", "0");
+        SFX.tick(1700);
+        speak("凝视已重新上线。你无法长久藏身于无意识之后。", 3800);
+        return;
+      }
+
+      const now = Date.now();
+      rapidClicks = rapidClicks.filter(t => now - t < 4000);
+      rapidClicks.push(now);
+
+      doBlink();
+      if (rapidClicks.length >= 4) {
+        rapidClicks = [];
+        root.classList.add("agitated");
+        setTimeout(() => root.classList.remove("agitated"), 380);
+        SFX.tick(680);
+        speak("连续点击 4 次——典型的强迫症仪式。大他者不会为此颁布赦免。", 5400);
+        return;
+      }
+
+      SFX.tick(1450);
+      speak(LINES[lineIdx]);
+      lineIdx = (lineIdx + 1) % LINES.length;
+    });
+
+    // Right-click -> Toggle Sleep / Wake quietly
+    btn.addEventListener("contextmenu", e => {
+      e.preventDefault();
+      const willSleep = root.getAttribute("data-state") !== "sleep";
+      root.setAttribute("data-state", willSleep ? "sleep" : "awake");
+      localStorage.setItem("ds_gaze_sleep", willSleep ? "1" : "0");
+      SFX.tick(willSleep ? 900 : 1650);
+      speak(willSleep ? "大他者暂时闭眼休眠（点击或右键唤醒）。" : "凝视恢复。", 2600);
+    });
+  }
+
+  initTheGaze();
+
+  // --------------------------------------------------------------------------
+  // 14. QUIET LUXURY EDITORIAL STICKY STAGE (Crossfade + Seeded Engraving + Reveal)
+  // --------------------------------------------------------------------------
+  function initEditorialStage() {
+    const list = document.getElementById("ds-ed-list");
+    const stage = document.getElementById("ds-ed-stage");
+    const stageLink = document.getElementById("ds-stage-link");
+    const stageRead = document.getElementById("ds-stage-read");
+    const imgA = document.getElementById("ds-stage-img-a");
+    const imgB = document.getElementById("ds-stage-img-b");
+    if (!list || !stage || !stageLink || !imgA || !imgB) return;
+
+    const rows = Array.from(list.querySelectorAll(".ds-ed-row"));
+    if (!rows.length) return;
+
+    const realmEl = document.getElementById("ds-stage-realm");
+    const hexEl = document.getElementById("ds-stage-hex");
+    const sfHexEl = document.getElementById("ds-sf-hex");
+    const sfRealmEl = document.getElementById("ds-sf-realm");
+    const sfTitleEl = document.getElementById("ds-sf-title");
+    const sfTagEl = document.getElementById("ds-sf-tag");
+    const sfPlateEl = document.getElementById("ds-sf-plate");
+    const sfSvgEl = document.getElementById("ds-sf-svg");
+    const dateEl = document.getElementById("ds-stage-date");
+    const statsEl = document.getElementById("ds-stage-stats");
+    const excerptEl = document.getElementById("ds-stage-excerpt");
+
+    let activeRow = rows[0];
+    let useA = true;
+    let reqSeq = 0;
+    let lastTick = 0;
+    let morphTimer = null;
+    const preloaded = new Set();
+
+    // Deterministic Swiss fine-press geometric engraving seeded from article hex address
+    function renderEngraving(hexStr) {
+      if (!sfSvgEl) return;
+      const seed = parseInt(String(hexStr || "0x1337").replace(/^0x/i, ""), 16) || 0x1337;
+      const cx1 = 190 + (seed % 95);
+      const cy1 = 42 + ((seed >> 4) % 130);
+      const r1 = 56 + ((seed >> 2) % 58);
+      const cx2 = 60 + ((seed >> 6) % 140);
+      const cy2 = 140 + ((seed >> 8) % 85);
+      const r2 = 28 + ((seed >> 5) % 44);
+      const diagY = 18 + ((seed >> 3) % 90);
+      const tickX = 24 + ((seed >> 7) % 240);
+      sfSvgEl.innerHTML = [
+        `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="var(--stage-accent)" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.65"/>`,
+        `<circle cx="${cx2}" cy="${cy2}" r="${r2}" fill="none" stroke="var(--ds-border-strong)" stroke-width="0.6" opacity="0.7"/>`,
+        `<line x1="0" y1="${diagY}" x2="320" y2="${240 - diagY}" stroke="var(--ds-border-strong)" stroke-width="0.5" opacity="0.45"/>`,
+        `<line x1="${tickX}" y1="0" x2="${tickX}" y2="240" stroke="var(--stage-accent)" stroke-width="0.45" stroke-dasharray="2 7" opacity="0.4"/>`,
+        `<circle cx="${cx1}" cy="${cy1}" r="2.2" fill="var(--stage-accent)" opacity="0.7"/>`
+      ].join("");
+    }
+
+    function swapImage(src, alt, seq) {
+      if (!src) {
+        stageLink.classList.add("is-nocover");
+        imgA.classList.remove("active");
+        imgB.classList.remove("active");
+        return;
+      }
+
+      const applySrc = () => {
+        if (seq !== reqSeq) return;
+        const incoming = useA ? imgB : imgA;
+        const outgoing = useA ? imgA : imgB;
+        incoming.src = src;
+        incoming.alt = alt || "";
+        stageLink.classList.remove("is-nocover");
+        void incoming.offsetWidth;
+        incoming.classList.add("active");
+        outgoing.classList.remove("active");
+        useA = !useA;
+      };
+
+      if (preloaded.has(src)) {
+        applySrc();
+        return;
+      }
+      const probe = new Image();
+      probe.onload = () => { preloaded.add(src); applySrc(); };
+      probe.onerror = () => {
+        if (seq === reqSeq) stageLink.classList.add("is-nocover");
+      };
+      probe.src = src;
+    }
+
+    function activateRow(row) {
+      if (!row || row === activeRow) return;
+      activeRow = row;
+      rows.forEach(r => r.classList.toggle("is-active", r === row));
+
+      const now = performance.now();
+      if (now - lastTick > 75) {
+        lastTick = now;
+        SFX.tick(1260);
+      }
+
+      const d = row.dataset;
+      stage.setAttribute("data-realm-cls", d.realmCls || "sec");
+      const href = row.getAttribute("href") || "#";
+      stageLink.setAttribute("href", href);
+      if (stageRead) stageRead.setAttribute("href", href);
+      if (realmEl) realmEl.textContent = d.realmLabel || "";
+      if (hexEl) hexEl.textContent = d.hex || "";
+      if (dateEl) dateEl.textContent = d.date || "";
+      if (statsEl) statsEl.textContent = d.stats || "";
+
+      // Crisp 150ms upward editorial reveal on bookplate & excerpt
+      clearTimeout(morphTimer);
+      if (sfPlateEl) sfPlateEl.classList.add("morphing");
+      if (excerptEl) excerptEl.classList.add("morphing");
+
+      morphTimer = setTimeout(() => {
+        if (sfHexEl) sfHexEl.textContent = d.hex || "";
+        if (sfRealmEl) sfRealmEl.textContent = `EDITION // ${d.realmCode || "ARCHIVE"}`;
+        if (sfTitleEl) sfTitleEl.textContent = d.title || "";
+        if (sfTagEl) sfTagEl.textContent = `${d.tag || "#ARCHIVE"} · DASEIN MONOGRAPH`;
+        if (excerptEl) excerptEl.textContent = d.excerpt || "";
+        renderEngraving(d.hex);
+        if (sfPlateEl) sfPlateEl.classList.remove("morphing");
+        if (excerptEl) excerptEl.classList.remove("morphing");
+      }, 115);
+
+      const seq = ++reqSeq;
+      swapImage(d.cover || "", d.title || "", seq);
+    }
+
+    // Seed initial engraving & record initial cover
+    renderEngraving(rows[0].dataset.hex);
+    if (imgA.getAttribute("src")) preloaded.add(imgA.getAttribute("src"));
+
+    rows.forEach(row => {
+      row.addEventListener("pointerenter", () => activateRow(row));
+      row.addEventListener("focus", () => activateRow(row));
+    });
+
+    // Subtle below-the-fold scroll settle for editorial rows
+    if ("IntersectionObserver" in window) {
+      const vh = window.innerHeight || 800;
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            el.classList.add("revealed");
+            io.unobserve(el);
+            setTimeout(() => {
+              el.classList.remove("will-reveal", "revealed");
+              el.style.transitionDelay = "";
+            }, 680);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      rows.forEach((row, i) => {
+        const rect = row.getBoundingClientRect();
+        if (rect.top > vh * 0.96) {
+          row.classList.add("will-reveal");
+          row.style.transitionDelay = `${Math.min(i * 28, 180)}ms`;
+          io.observe(row);
+        }
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 15. ACT III WHISPER ESSAY CODA (Click-to-Cycle Real Fragments)
+  // --------------------------------------------------------------------------
+  function initEssayCoda() {
+    const box = document.getElementById("ds-coda-box");
+    const quoteEl = document.getElementById("ds-coda-text");
+    const metaEl = document.getElementById("ds-coda-meta");
+    const dataEl = document.getElementById("ds-coda-data");
+    if (!box || !quoteEl || !metaEl || !dataEl) return;
+
+    let items = [];
+    try { items = JSON.parse(dataEl.textContent || "[]"); } catch (e) {}
+    if (items.length <= 1) return;
+
+    let idx = 0;
+    const totalStr = String(items.length).padStart(2, "0");
+
+    function nextFragment() {
+      idx = (idx + 1) % items.length;
+      const item = items[idx];
+      SFX.tick(1420);
+      quoteEl.classList.add("switching");
+      setTimeout(() => {
+        quoteEl.textContent = item.text;
+        metaEl.textContent = `FRAGMENT ${String(idx + 1).padStart(2, "0")} / ${totalStr} · ${item.date || "ARCHIVE"} · CLICK TO CYCLE`;
+        quoteEl.classList.remove("switching");
+      }, 210);
+    }
+
+    box.addEventListener("click", nextFragment);
+    box.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextFragment();
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 16. THE GAZE — SILENT CONTEXTUAL RESONANCE (Realm Tint & Deep Focus)
+  // --------------------------------------------------------------------------
+  function initGazeResonance() {
+    const gaze = document.getElementById("ds-gaze");
+    if (!gaze) return;
+
+    const pageMoodEl = document.querySelector("[data-page-mood]");
+    const baseMood = pageMoodEl ? pageMoodEl.getAttribute("data-page-mood") : "";
+
+    function applyMood(mood) {
+      if (mood) gaze.setAttribute("data-mood", mood);
+      else gaze.removeAttribute("data-mood");
+    }
+
+    applyMood(baseMood);
+
+    function detectMood(target) {
+      if (!target || !target.closest) return "";
+      if (target.closest(".realm-sec, .cell-real, .grp-real, [data-realm-cls='sec']")) return "real";
+      if (target.closest(".realm-psy, .cell-sym, .grp-sym, [data-realm-cls='psy']")) return "sym";
+      if (target.closest(".realm-phi, .cell-img, .grp-img, [data-realm-cls='phi']")) return "img";
+      return "";
+    }
+
+    document.addEventListener("pointerover", e => {
+      const m = detectMood(e.target);
+      if (m) applyMood(m);
+    }, { passive: true });
+
+    document.addEventListener("pointerout", e => {
+      if (!detectMood(e.relatedTarget)) applyMood(baseMood);
+    }, { passive: true });
+
+    // Silent deep-focus pupil constriction when CLI opens or text is selected
+    function updateFocusState() {
+      const cliOpen = document.getElementById("ds-cli-modal")?.classList.contains("open");
+      const sel = window.getSelection ? String(window.getSelection()).trim() : "";
+      gaze.classList.toggle("is-focused", !!(cliOpen || sel.length >= 4));
+    }
+
+    document.addEventListener("selectionchange", updateFocusState);
+    const cliModalEl = document.getElementById("ds-cli-modal");
+    if (cliModalEl && "MutationObserver" in window) {
+      new MutationObserver(updateFocusState).observe(cliModalEl, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 17. POST READING CRAFT (TOC Meter + Darkroom Lightbox + Selection Quote Pill)
+  // --------------------------------------------------------------------------
+  function initPostReadingCraft() {
+    // A. TOC Live Reading Progress & Back-to-Top
+    const prose = document.getElementById("ds-prose");
+    const tocBar = document.getElementById("ds-toc-bar");
+    const tocPct = document.getElementById("ds-toc-pct");
+    const tocTop = document.getElementById("ds-toc-top");
+
+    if (prose && tocBar && tocPct) {
+      const syncMeter = () => {
+        const rect = prose.getBoundingClientRect();
+        const total = Math.max(1, prose.offsetHeight - window.innerHeight * 0.65);
+        const passed = Math.max(0, -rect.top + window.innerHeight * 0.2);
+        const pct = Math.max(0, Math.min(100, Math.round((passed / total) * 100)));
+        tocBar.style.width = pct + "%";
+        tocPct.textContent = `READ ${pct}%`;
+      };
+      window.addEventListener("scroll", syncMeter, { passive: true });
+      window.addEventListener("resize", syncMeter, { passive: true });
+      syncMeter();
+    }
+
+    if (tocTop) {
+      tocTop.addEventListener("click", () => {
+        SFX.tick(1500);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // B. Zero-Dependency Editorial Darkroom Lightbox for Prose & Exhibit Images
+    const zoomableImgs = Array.from(document.querySelectorAll("#ds-prose img, .ds-exhibit img"));
+    if (zoomableImgs.length) {
+      const lb = document.createElement("div");
+      lb.className = "ds-lightbox";
+      lb.setAttribute("role", "dialog");
+      lb.setAttribute("aria-modal", "true");
+      lb.setAttribute("aria-label", "Image Preview");
+      lb.innerHTML = `<button type="button" class="ds-lb-close">CLOSE · ESC</button><img class="ds-lb-img" alt="" /><div class="ds-lb-bar"></div>`;
+      document.body.appendChild(lb);
+
+      const lbImg = lb.querySelector(".ds-lb-img");
+      const lbBar = lb.querySelector(".ds-lb-bar");
+      const lbClose = lb.querySelector(".ds-lb-close");
+
+      const closeLb = () => lb.classList.remove("open");
+      lb.addEventListener("click", e => { if (e.target === lb || e.target === lbClose) closeLb(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+
+      zoomableImgs.forEach(img => {
+        img.addEventListener("click", e => {
+          if (img.closest("a")) e.preventDefault();
+          const src = img.currentSrc || img.getAttribute("src");
+          if (!src) return;
+          lbImg.src = src;
+          lbImg.alt = img.alt || "";
+          const cap = (img.alt || img.title || "").trim();
+          lbBar.textContent = cap ? `${cap}  ·  CLICK OUTSIDE OR ESC TO CLOSE` : "DARKROOM PREVIEW  ·  CLICK OUTSIDE OR ESC TO CLOSE";
+          SFX.tick(1360);
+          lb.classList.add("open");
+        });
+      });
+    }
+
+    // C. Selection Copy-Quote Floating Micro Pill inside Article Prose
+    if (prose) {
+      const postTitle = document.querySelector("[data-post-title]")?.getAttribute("data-post-title") || document.title;
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "ds-quote-pill";
+      pill.textContent = "COPY QUOTE";
+      document.body.appendChild(pill);
+
+      let selectedText = "";
+      let copiedTimer = null;
+
+      function hidePill() {
+        pill.classList.remove("show");
+      }
+
+      function checkSelection() {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || sel.rangeCount === 0) { hidePill(); return; }
+        const text = sel.toString().replace(/\s+/g, " ").trim();
+        if (text.length < 6 || text.length > 520) { hidePill(); return; }
+        const range = sel.getRangeAt(0);
+        if (!prose.contains(range.commonAncestorContainer)) { hidePill(); return; }
+
+        const rect = range.getBoundingClientRect();
+        if (!rect || (!rect.width && !rect.height)) { hidePill(); return; }
+        selectedText = text;
+        const left = Math.max(76, Math.min(window.innerWidth - 76, rect.left + rect.width / 2));
+        const top = Math.max(46, rect.top - 4);
+        pill.style.left = left + "px";
+        pill.style.top = top + "px";
+        pill.textContent = "COPY QUOTE";
+        pill.classList.add("show");
+      }
+
+      document.addEventListener("mouseup", () => setTimeout(checkSelection, 20));
+      document.addEventListener("keyup", () => setTimeout(checkSelection, 20));
+      window.addEventListener("scroll", hidePill, { passive: true });
+
+      pill.addEventListener("mousedown", e => e.preventDefault());
+      pill.addEventListener("click", async () => {
+        if (!selectedText) return;
+        const formatted = `“${selectedText}”\n—— 《${postTitle}》 ${window.location.href}`;
+        await copyToClipboard(formatted);
+        SFX.tick(1750);
+        pill.textContent = "COPIED ✓";
+        clearTimeout(copiedTimer);
+        copiedTimer = setTimeout(() => {
+          hidePill();
+          window.getSelection()?.removeAllRanges();
+        }, 900);
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 18. WASM f32 COSINE SIMILARITY RELATED SIGNIFIERS (Post Footer)
+  // --------------------------------------------------------------------------
+  async function initWasmRelated() {
+    const box = document.getElementById("ds-related");
+    const grid = document.getElementById("ds-related-grid");
+    const meta = document.getElementById("ds-related-meta");
+    if (!box || !grid || !meta) return;
+
+    const currentUrl = box.getAttribute("data-current-url") || window.location.pathname;
+    const currentTitle = document.querySelector("[data-post-title]")?.getAttribute("data-post-title") || "";
+    try {
+      const r = await callWorker({ type: "related", currentUrl, currentTitle, topK: 3 });
+      if (!r || !r.ok || !r.items || !r.items.length) {
+        box.style.display = "none";
+        return;
+      }
+      meta.textContent = `WASM f32 COSINE · ${r.totalCompared} VECTORS · ${r.elapsedMs}ms`;
+      grid.innerHTML = r.items.map((item, idx) => `
+        <a class="ds-rel-item realm-${esc(item.c || "sec")}" href="${esc(item.u)}">
+          <div class="ds-rel-top">
+            <span class="ds-rel-realm"><i class="ds-rel-dot"></i>${esc(item.r)}</span>
+            <span class="ds-rel-sim">SIM ${item.sim.toFixed(2)}</span>
+          </div>
+          <div class="ds-rel-title">${esc(item.t)}</div>
+          <div class="ds-rel-foot">
+            <span>${esc(item.d || "")}</span>
+            <span>0${idx + 1} ↗</span>
+          </div>
+        </a>
+      `).join("");
+    } catch (e) {
+      box.style.display = "none";
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 19. WASM STREAM-CIPHER DECRYPTION FOR ENCRYPTED {% redact %} SIGNIFIERS
+  // --------------------------------------------------------------------------
+  function initWasmRedact() {
+    const nodes = Array.from(document.querySelectorAll(".redacted.is-wasm-enc[data-ct]"));
+    if (!nodes.length) return;
+
+    async function decryptNode(el, customKey) {
+      if (el.dataset.decrypted === "1") return;
+      if (el.dataset.decrypting === "1") return;
+      el.dataset.decrypting = "1";
+      try {
+        const r = await callWorker({
+          type: "decrypt",
+          ctB64: el.dataset.ct,
+          nonceHex: el.dataset.nonce || "0",
+          key: customKey || ""
+        });
+        if (r && r.ok && typeof r.text === "string") {
+          el.textContent = r.text;
+          el.dataset.decrypted = "1";
+          el.classList.add("is-decrypted");
+          el.setAttribute("title", `已由 WASM stream_xor 实时解密 (${r.elapsedMs}ms)`);
+          SFX.tick(1580);
+        }
+      } catch (e) {
+      } finally {
+        el.dataset.decrypting = "0";
+      }
+    }
+
+    nodes.forEach(el => {
+      const locked = el.dataset.locked === "1";
+      if (locked) {
+        el.addEventListener("click", () => {
+          if (el.dataset.decrypted === "1") return;
+          const pass = window.prompt("输入口令由 WASM stream_xor 实时解密此段落：");
+          if (pass) decryptNode(el, pass);
+        });
+      } else {
+        const trigger = () => decryptNode(el);
+        el.addEventListener("pointerenter", trigger, { once: true });
+        el.addEventListener("focus", trigger, { once: true });
+        el.addEventListener("click", trigger, { once: true });
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 20. WASM f32 ZERO-COPY FORCE-DIRECTED 149-NODE KNOWLEDGE STAR-MAP (/categories/)
+  // --------------------------------------------------------------------------
+  async function initWasmKnowledgeGraph() {
+    const stage = document.getElementById("ds-graph-stage");
+    const canvas = document.getElementById("ds-graph-canvas");
+    const tip = document.getElementById("ds-graph-tip");
+    const telemetry = document.getElementById("ds-graph-telemetry");
+    if (!stage || !canvas || typeof WebAssembly === "undefined") return;
+
+    try {
+      const [wasmRes, graphRes] = await Promise.all([
+        fetch(CFG.wasmUrl || "/wasm/dasein_core.wasm"),
+        fetch(CFG.graphJson || "/graph.json")
+      ]);
+      if (!wasmRes.ok || !graphRes.ok) return;
+
+      const [wasmBuf, graph] = await Promise.all([wasmRes.arrayBuffer(), graphRes.json()]);
+      const { instance } = await WebAssembly.instantiate(wasmBuf);
+      const w = instance.exports;
+      const nodes = graph.nodes || [];
+      const edges = graph.edges || [];
+      const N = nodes.length;
+      if (!N) return;
+
+      // Zero-copy linear memory layout inside WASM (8-byte aligned)
+      const posPtr = 8192;
+      const velPtr = posPtr + Math.ceil((N * 8) / 16) * 16;
+      const ancPtr = velPtr + Math.ceil((N * 8) / 16) * 16;
+      const edgPtr = ancPtr + Math.ceil((N * 8) / 16) * 16;
+
+      const posF32 = new Float32Array(w.memory.buffer, posPtr, N * 2);
+      const velF32 = new Float32Array(w.memory.buffer, velPtr, N * 2);
+      const ancF32 = new Float32Array(w.memory.buffer, ancPtr, N * 2);
+      const edgI32 = new Int32Array(w.memory.buffer, edgPtr, edges.length * 2);
+
+      // Adjacency map for instant hover web spotlight
+      const adj = Array.from({ length: N }, () => new Set());
+      for (let e = 0; e < edges.length; e++) {
+        const u = edges[e][0], v = edges[e][1];
+        edgI32[e * 2] = u;
+        edgI32[e * 2 + 1] = v;
+        adj[u].add(v);
+        adj[v].add(u);
+      }
+
+      const ctx = canvas.getContext("2d");
+      let W = 900, H = 480, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function updateAnchors() {
+        const cx = W * 0.5, cy = H * 0.52;
+        const rx = Math.min(W * 0.25, 220), ry = Math.min(H * 0.24, 118);
+        const wells = {
+          sec: [cx, cy - ry * 0.92],       // REAL top
+          psy: [cx - rx, cy + ry * 0.72],  // SYMBOLIC bottom-left
+          phi: [cx + rx, cy + ry * 0.72]   // IMAGINARY bottom-right
+        };
+        for (let i = 0; i < N; i++) {
+          const well = wells[nodes[i].c] || wells.sec;
+          ancF32[i * 2] = well[0];
+          ancF32[i * 2 + 1] = well[1];
+        }
+      }
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        W = Math.max(320, Math.round(rect.width));
+        H = Math.max(360, Math.round(rect.height));
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        updateAnchors();
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      // Seed initial positions in tight organic clusters around each Borromean well
+      for (let i = 0; i < N; i++) {
+        const ang = (i * 2.399963) % (Math.PI * 2);
+        const rad = 22 + ((i * 37) % 110);
+        posF32[i * 2] = ancF32[i * 2] + Math.cos(ang) * rad;
+        posF32[i * 2 + 1] = ancF32[i * 2 + 1] + Math.sin(ang) * rad;
+        velF32[i * 2] = 0;
+        velF32[i * 2 + 1] = 0;
+      }
+
+      // Pre-settle 35 WASM physics steps synchronously (< 3ms!) so graph opens already bloomed
+      for (let s = 0; s < 35; s++) {
+        w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, -1);
+      }
+
+      const radii = nodes.map(n => Math.max(3.2, Math.min(7.8, 2.8 + Math.log10(Math.max(200, n.w || 600)) * 1.15)));
+      let hoverIdx = -1;
+      let dragIdx = -1;
+      let dragMoved = false;
+      let mx = 0, my = 0;
+
+      function hitTest(x, y) {
+        let best = -1, bestD2 = 225; // 15px pick radius
+        for (let i = 0; i < N; i++) {
+          const dx = posF32[i * 2] - x;
+          const dy = posF32[i * 2 + 1] - y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < bestD2) { bestD2 = d2; best = i; }
+        }
+        return best;
+      }
+
+      function localXY(e) {
+        const r = canvas.getBoundingClientRect();
+        return [e.clientX - r.left, e.clientY - r.top];
+      }
+
+      canvas.addEventListener("pointermove", e => {
+        [mx, my] = localXY(e);
+        if (dragIdx >= 0) {
+          posF32[dragIdx * 2] = Math.max(16, Math.min(W - 16, mx));
+          posF32[dragIdx * 2 + 1] = Math.max(16, Math.min(H - 16, my));
+          velF32[dragIdx * 2] = 0;
+          velF32[dragIdx * 2 + 1] = 0;
+          dragMoved = true;
+        }
+        const hit = dragIdx >= 0 ? dragIdx : hitTest(mx, my);
+        hoverIdx = hit;
+        canvas.style.cursor = dragIdx >= 0 ? "grabbing" : (hit >= 0 ? "pointer" : "default");
+
+        if (tip) {
+          if (hit >= 0) {
+            const nd = nodes[hit];
+            tip.innerHTML = `<span class="gt-r realm-${esc(nd.c)}">${esc(nd.r)} · ${esc(nd.d || "")}</span><strong>${esc(nd.t)}</strong>${nd.g && nd.g.length ? `<span class="gt-tags">#${nd.g.slice(0, 3).map(esc).join("  #")}</span>` : ""}`;
+            tip.style.left = Math.min(W - 245, Math.max(14, posF32[hit * 2] + 16)) + "px";
+            tip.style.top = Math.max(14, Math.min(H - 96, posF32[hit * 2 + 1] - 18)) + "px";
+            tip.classList.add("show");
+          } else {
+            tip.classList.remove("show");
+          }
+        }
+      });
+
+      canvas.addEventListener("pointerdown", e => {
+        const [x, y] = localXY(e);
+        const hit = hitTest(x, y);
+        if (hit >= 0) {
+          dragIdx = hit;
+          dragMoved = false;
+          canvas.setPointerCapture(e.pointerId);
+          SFX.tick(1320);
+        }
+      });
+
+      canvas.addEventListener("pointerup", e => {
+        if (dragIdx >= 0) {
+          const idx = dragIdx;
+          dragIdx = -1;
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          if (!dragMoved && nodes[idx]?.u) {
+            SFX.tick(1680);
+            window.location.href = nodes[idx].u;
+          }
+        }
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        if (dragIdx < 0) {
+          hoverIdx = -1;
+          tip?.classList.remove("show");
+        }
+      });
+
+      let frame = 0;
+      function draw() {
+        requestAnimationFrame(draw);
+        if (document.hidden) return;
+
+        const t0 = performance.now();
+        w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, dragIdx);
+        const stepMs = performance.now() - t0;
+
+        // Soft viewport boundary clamp
+        for (let i = 0; i < N; i++) {
+          if (posF32[i * 2] < 18) posF32[i * 2] = 18;
+          else if (posF32[i * 2] > W - 18) posF32[i * 2] = W - 18;
+          if (posF32[i * 2 + 1] < 18) posF32[i * 2 + 1] = 18;
+          else if (posF32[i * 2 + 1] > H - 18) posF32[i * 2 + 1] = H - 18;
+        }
+
+        if (telemetry && (++frame % 25 === 1)) {
+          telemetry.textContent = `WASM f32 // ${N} NODES · ${edges.length} EDGES · ${stepMs.toFixed(2)}ms/STEP`;
+        }
+
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        const colors = isLight
+          ? { sec: "#a61b29", psy: "#145b63", phi: "#8a5c14", edge: "rgba(22,20,18,0.11)", lbl: "rgba(22,20,18,0.22)" }
+          : { sec: "#ff3358", psy: "#2ee6d6", phi: "#e6b35a", edge: "rgba(255,255,255,0.085)", lbl: "rgba(255,255,255,0.16)" };
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Faint Borromean gravity well markers
+        const cx = W * 0.5, cy = H * 0.52;
+        const rx = Math.min(W * 0.25, 220), ry = Math.min(H * 0.24, 118);
+        ctx.save();
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.fillStyle = colors.lbl;
+        ctx.fillText("REAL // 实在界", cx, cy - ry * 0.92 - 44);
+        ctx.fillText("SYMBOLIC // 象征界", cx - rx, cy + ry * 0.72 + 56);
+        ctx.fillText("IMAGINARY // 想象界", cx + rx, cy + ry * 0.72 + 56);
+        ctx.restore();
+
+        // Draw edges
+        const hasFocus = hoverIdx >= 0;
+        for (let e = 0; e < edges.length; e++) {
+          const u = edges[e][0], v = edges[e][1];
+          const active = hasFocus && (u === hoverIdx || v === hoverIdx);
+          ctx.beginPath();
+          ctx.moveTo(posF32[u * 2], posF32[u * 2 + 1]);
+          ctx.lineTo(posF32[v * 2], posF32[v * 2 + 1]);
+          ctx.strokeStyle = active ? (colors[nodes[hoverIdx].c] || colors.sec) : colors.edge;
+          ctx.globalAlpha = hasFocus ? (active ? 0.75 : 0.14) : 1;
+          ctx.lineWidth = active ? 1.25 : 0.7;
+          ctx.stroke();
+        }
+
+        // Draw nodes
+        for (let i = 0; i < N; i++) {
+          const x = posF32[i * 2], y = posF32[i * 2 + 1];
+          const isHov = i === hoverIdx;
+          const isNbr = hasFocus && adj[hoverIdx].has(i);
+          const col = colors[nodes[i].c] || colors.sec;
+          const r = radii[i] * (isHov ? 1.6 : (isNbr ? 1.2 : 1));
+
+          ctx.globalAlpha = hasFocus ? (isHov || isNbr ? 1 : 0.22) : 0.88;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+
+          if (isHov) {
+            ctx.beginPath();
+            ctx.arc(x, y, r + 5, 0, Math.PI * 2);
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      draw();
+    } catch (e) {
+      if (telemetry) telemetry.textContent = "GRAPH UNAVAILABLE";
+    }
+  }
+
+  initEditorialStage();
+  initEssayCoda();
+  initGazeResonance();
+  initPostReadingCraft();
+  initWasmRelated();
+  initWasmRedact();
+  initWasmKnowledgeGraph();
 })();

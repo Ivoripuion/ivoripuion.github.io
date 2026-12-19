@@ -33,7 +33,7 @@
   }
   </script>
   <link rel="stylesheet" href="/vendor/APlayer.min.css">
-  <link rel="stylesheet" href="/css/dasein.css">
+  <link rel="stylesheet" href="/css/dasein.css?v=2026v3">
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body>
   <div class="ds-bg-grid" aria-hidden="true"></div>
@@ -108,7 +108,7 @@
   <div class="ds-main">
     <main class="ds-container">
       
-<div class="ds-post-layout ">
+<div class="ds-post-layout " data-page-mood="real" data-post-title="恶意代码分析实战 Lab11">
   <article class="ds-article">
     <a class="ds-post-back" href="/">← BACK TO ARCHIVE</a>
 
@@ -190,7 +190,7 @@
 <p><code>sub_10001097</code>将读取的内容进行数学运算：</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> __cdecl <span class="title">sub_10001097</span><span class="params">(<span class="type">char</span> a1, <span class="type">unsigned</span> __int8 a2)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">  <span class="keyword">return</span> a1 ^ (<span class="number">666</span> * a2 &gt;&gt; <span class="number">4</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>将Lab11-02.ini中的内容按照上述逻辑解密得出”<a href="mailto:&#x62;&#105;&#108;&#x6c;&#121;&#x40;&#x6d;&#97;&#x6c;&#119;&#x61;&#x72;&#101;&#97;&#x6e;&#x61;&#x6c;&#121;&#115;&#105;&#115;&#x62;&#111;&#x6f;&#107;&#x2e;&#x63;&#111;&#109;">&#x62;&#105;&#108;&#x6c;&#121;&#x40;&#x6d;&#97;&#x6c;&#119;&#x61;&#x72;&#101;&#97;&#x6e;&#x61;&#x6c;&#121;&#115;&#105;&#115;&#x62;&#111;&#x6f;&#107;&#x2e;&#x63;&#111;&#109;</a>“： </p>
+<p>将Lab11-02.ini中的内容按照上述逻辑解密得出”<a href="mailto:&#98;&#x69;&#x6c;&#108;&#x79;&#x40;&#109;&#x61;&#x6c;&#119;&#97;&#x72;&#101;&#97;&#110;&#97;&#x6c;&#x79;&#115;&#105;&#x73;&#98;&#x6f;&#x6f;&#x6b;&#46;&#x63;&#111;&#x6d;">&#98;&#x69;&#x6c;&#108;&#x79;&#x40;&#109;&#x61;&#x6c;&#119;&#97;&#x72;&#101;&#97;&#110;&#97;&#x6c;&#x79;&#115;&#105;&#x73;&#98;&#x6f;&#x6f;&#x6b;&#46;&#x63;&#111;&#x6d;</a>“： </p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstring&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="function"><span class="type">char</span> <span class="title">test</span><span class="params">(<span class="type">char</span> a1,<span class="type">int</span> a2)</span> </span>&#123;</span><br><span class="line">	<span class="keyword">return</span> a1 ^ (<span class="number">666</span> * a2 &gt;&gt; <span class="number">4</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">	<span class="type">char</span> *ptr = <span class="string">&quot;CHMMXaL@MV@SD@O@MXRHRCNNJBNL&quot;</span>;</span><br><span class="line">	<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="built_in">strlen</span>(ptr); ++i) &#123;</span><br><span class="line">		cout &lt;&lt; <span class="built_in">test</span>(ptr[i], <span class="number">0x32</span>);</span><br><span class="line">	&#125;</span><br><span class="line">	cout &lt;&lt; endl;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p><img src="/2023/10/16/lab11/dbg3.JPG"></p>
@@ -232,7 +232,7 @@
 <p><code>sub_1000113D</code>函数首先判断<code>send</code>的字符串中是否有”RCPT TO:”的字符串，即调用<code>send</code>的方法是否为一个SMTP协议的方法：</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> ( <span class="built_in">strstr</span>(Str, SubStr) )                    <span class="comment">// RCPT TO:</span></span><br><span class="line">  &#123;</span><br><span class="line">    v4 = <span class="built_in">strlen</span>(::Str);</span><br><span class="line">    <span class="built_in">memcpy</span>(Dst, aRcptTo_1, v4);</span><br><span class="line">    v5 = <span class="built_in">strlen</span>(aRcptTo_2);</span><br><span class="line">    <span class="built_in">memcpy</span>(&amp;Dst[v5], email_address_100034A0, <span class="number">0x101</span>u);</span><br><span class="line">    <span class="built_in">strcat</span>(Dst, Source);</span><br><span class="line">    v6 = <span class="built_in">strlen</span>(Dst);</span><br><span class="line">    <span class="built_in">trampoline_10003484</span>(a1, Dst, v6, a4);</span><br><span class="line">  &#125;</span><br></pre></td></tr></table></figure>
 
-<p>然后会向先前解密得到的地址”<a href="mailto:&#98;&#x69;&#108;&#108;&#x79;&#x40;&#x6d;&#97;&#108;&#119;&#x61;&#114;&#101;&#x61;&#110;&#x61;&#x6c;&#121;&#115;&#105;&#115;&#x62;&#111;&#111;&#x6b;&#46;&#99;&#x6f;&#109;">&#98;&#x69;&#108;&#108;&#x79;&#x40;&#x6d;&#97;&#108;&#119;&#x61;&#114;&#101;&#x61;&#110;&#x61;&#x6c;&#121;&#115;&#105;&#115;&#x62;&#111;&#111;&#x6b;&#46;&#99;&#x6f;&#109;</a>“发送<code>send</code>发送的邮件。</p>
+<p>然后会向先前解密得到的地址”<a href="mailto:&#98;&#x69;&#108;&#x6c;&#121;&#x40;&#109;&#x61;&#108;&#119;&#97;&#114;&#101;&#x61;&#x6e;&#97;&#108;&#121;&#115;&#105;&#x73;&#x62;&#x6f;&#x6f;&#107;&#x2e;&#99;&#x6f;&#x6d;">&#98;&#x69;&#108;&#x6c;&#121;&#x40;&#109;&#x61;&#108;&#119;&#97;&#114;&#101;&#x61;&#x6e;&#97;&#108;&#121;&#115;&#105;&#x73;&#x62;&#x6f;&#x6f;&#107;&#x2e;&#99;&#x6f;&#x6d;</a>“发送<code>send</code>发送的邮件。</p>
 <p>然后调用跳板指令调用正确的<code>send</code>函数：</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">return</span> <span class="built_in">trampoline_10003484</span>(a1, Str, a3, a4);</span><br></pre></td></tr></table></figure>
 
@@ -241,9 +241,9 @@
 <h2 id="为了使这个恶意代码正确安装，Lab11-02-ini必须放置在何处？"><a href="#为了使这个恶意代码正确安装，Lab11-02-ini必须放置在何处？" class="headerlink" title="为了使这个恶意代码正确安装，Lab11-02.ini必须放置在何处？"></a>为了使这个恶意代码正确安装，Lab11-02.ini必须放置在何处？</h2><p>放在系统目录C:\WINDOWS\system32\。</p>
 <h2 id="这个安装的恶意代码如何驻留？"><a href="#这个安装的恶意代码如何驻留？" class="headerlink" title="这个安装的恶意代码如何驻留？"></a>这个安装的恶意代码如何驻留？</h2><p>注册表中的AppInit_Dlls值使得系统调用User32.dll时会加载spoolvxx32.dll来保持驻留。</p>
 <h2 id="这个恶意代码采用的用户态Rootkit技术是什么？"><a href="#这个恶意代码采用的用户态Rootkit技术是什么？" class="headerlink" title="这个恶意代码采用的用户态Rootkit技术是什么？"></a>这个恶意代码采用的用户态Rootkit技术是什么？</h2><p>使用hook技术在系统调用 wsock32.dll中的<code>send</code>函数之前插入一段指令。</p>
-<h2 id="挂钩代码做了什么？"><a href="#挂钩代码做了什么？" class="headerlink" title="挂钩代码做了什么？"></a>挂钩代码做了什么？</h2><p>会检查出系统向外发出的带有”RCPT TO:”的数据包，将数据包发送给”<a href="mailto:&#x62;&#x69;&#x6c;&#108;&#121;&#64;&#x6d;&#97;&#108;&#x77;&#97;&#x72;&#101;&#x61;&#x6e;&#x61;&#x6c;&#121;&#x73;&#105;&#115;&#x62;&#111;&#111;&#107;&#46;&#x63;&#x6f;&#109;">&#x62;&#x69;&#x6c;&#108;&#121;&#64;&#x6d;&#97;&#108;&#x77;&#97;&#x72;&#101;&#x61;&#x6e;&#x61;&#x6c;&#121;&#x73;&#105;&#115;&#x62;&#111;&#111;&#107;&#46;&#x63;&#x6f;&#109;</a>“。</p>
+<h2 id="挂钩代码做了什么？"><a href="#挂钩代码做了什么？" class="headerlink" title="挂钩代码做了什么？"></a>挂钩代码做了什么？</h2><p>会检查出系统向外发出的带有”RCPT TO:”的数据包，将数据包发送给”<a href="mailto:&#98;&#105;&#x6c;&#x6c;&#x79;&#64;&#109;&#x61;&#x6c;&#119;&#97;&#114;&#x65;&#x61;&#x6e;&#x61;&#x6c;&#x79;&#x73;&#x69;&#115;&#98;&#111;&#111;&#107;&#x2e;&#99;&#111;&#109;">&#98;&#105;&#x6c;&#x6c;&#x79;&#64;&#109;&#x61;&#x6c;&#119;&#97;&#114;&#x65;&#x61;&#x6e;&#x61;&#x6c;&#x79;&#x73;&#x69;&#115;&#98;&#111;&#111;&#107;&#x2e;&#99;&#111;&#109;</a>“。</p>
 <h2 id="哪个或者哪些进程执行了这个恶意攻击，为什么？"><a href="#哪个或者哪些进程执行了这个恶意攻击，为什么？" class="headerlink" title="哪个或者哪些进程执行了这个恶意攻击，为什么？"></a>哪个或者哪些进程执行了这个恶意攻击，为什么？</h2><p>针对了MSIMN.exe，THEBAT.exe，OUTLOOK.exe，因为它们都是电子邮箱客户端程序。</p>
-<h2 id="ini文件的意义是什么？"><a href="#ini文件的意义是什么？" class="headerlink" title="ini文件的意义是什么？"></a>ini文件的意义是什么？</h2><p>包含了一个加密的恶意电子邮箱地址：”<a href="mailto:&#98;&#x69;&#x6c;&#x6c;&#x79;&#x40;&#109;&#97;&#108;&#119;&#97;&#x72;&#x65;&#97;&#x6e;&#97;&#108;&#121;&#115;&#105;&#115;&#98;&#111;&#x6f;&#x6b;&#46;&#x63;&#111;&#x6d;">&#98;&#x69;&#x6c;&#x6c;&#x79;&#x40;&#109;&#97;&#108;&#119;&#97;&#x72;&#x65;&#97;&#x6e;&#97;&#108;&#121;&#115;&#105;&#115;&#98;&#111;&#x6f;&#x6b;&#46;&#x63;&#111;&#x6d;</a>“。</p>
+<h2 id="ini文件的意义是什么？"><a href="#ini文件的意义是什么？" class="headerlink" title="ini文件的意义是什么？"></a>ini文件的意义是什么？</h2><p>包含了一个加密的恶意电子邮箱地址：”<a href="mailto:&#x62;&#105;&#x6c;&#108;&#121;&#x40;&#x6d;&#x61;&#108;&#x77;&#x61;&#x72;&#x65;&#x61;&#110;&#97;&#x6c;&#121;&#115;&#105;&#x73;&#x62;&#x6f;&#x6f;&#x6b;&#46;&#99;&#111;&#x6d;">&#x62;&#105;&#x6c;&#108;&#121;&#x40;&#x6d;&#x61;&#108;&#x77;&#x61;&#x72;&#x65;&#x61;&#110;&#97;&#x6c;&#121;&#115;&#105;&#x73;&#x62;&#x6f;&#x6f;&#x6b;&#46;&#99;&#111;&#x6d;</a>“。</p>
 <h2 id="你怎样用WireShark动态抓获这个恶意代码的行为？"><a href="#你怎样用WireShark动态抓获这个恶意代码的行为？" class="headerlink" title="你怎样用WireShark动态抓获这个恶意代码的行为？"></a>你怎样用WireShark动态抓获这个恶意代码的行为？</h2><p>监听网卡后过滤出SMTP协议相关的包即可。</p>
 <h1 id="Lab11-03"><a href="#Lab11-03" class="headerlink" title="Lab11-03"></a>Lab11-03</h1><h2 id="简要分析-2"><a href="#简要分析-2" class="headerlink" title="简要分析"></a>简要分析</h2><p>Lab11-03.exe的main函数结果如下：</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> __cdecl <span class="title">main</span><span class="params">(<span class="type">int</span> argc, <span class="type">const</span> <span class="type">char</span> **argv, <span class="type">const</span> <span class="type">char</span> **envp)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">  CHAR FileName; <span class="comment">// [esp+0h] [ebp-104h]</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">CopyFileA</span>(ExistingFileName, NewFileName, <span class="number">0</span>);</span><br><span class="line">  <span class="built_in">sprintf</span>(&amp;FileName, aCWindowsSystem_0, aCisvcExe);</span><br><span class="line">  <span class="built_in">write_shellcode_401070</span>(&amp;FileName);</span><br><span class="line">  <span class="built_in">system</span>(aNetStartCisvc);</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -321,18 +321,27 @@
 
     </div>
 
+    <!-- WASM f32 Cosine Similarity Related Signifiers -->
+    <section class="ds-related" id="ds-related" data-current-url="/2023/10/16/lab11/" aria-label="Related Signifiers">
+      <div class="ds-related-head">
+        <span class="ds-related-k">RELATED SIGNIFIERS // 关联能指</span>
+        <span class="ds-related-meta" id="ds-related-meta">WASM f32 COSINE · COMPUTING...</span>
+      </div>
+      <div class="ds-related-grid" id="ds-related-grid"></div>
+    </section>
+
     <nav class="ds-post-nav" aria-label="Post Navigation">
       
-        <a class="ds-nav-card" href="/2023/10/16/lab6/">
+        <a class="ds-nav-card" href="/2023/10/16/lab10/">
           <div class="ds-nav-dir">← NEWER ENTRY</div>
-          <div class="ds-nav-title">恶意代码分析实战 Lab6</div>
+          <div class="ds-nav-title">恶意代码分析实战 Lab10</div>
         </a>
       
 
       
-        <a class="ds-nav-card" href="/2023/10/16/lab7/" style="text-align:right;">
+        <a class="ds-nav-card" href="/2023/10/16/lab12/" style="text-align:right;">
           <div class="ds-nav-dir">OLDER ENTRY →</div>
-          <div class="ds-nav-title">恶意代码分析实战 Lab7</div>
+          <div class="ds-nav-title">恶意代码分析实战 Lab12</div>
         </a>
       
     </nav>
@@ -342,6 +351,13 @@
     <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
       <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Lab11-01"><span class="toc-text">Lab11-01</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%80%E8%A6%81%E5%88%86%E6%9E%90"><span class="toc-text">简要分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q1%EF%BC%9A%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%90%91%E7%A3%81%E7%9B%98%E9%87%8A%E6%94%BE%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q1：这个恶意代码向磁盘释放了什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q2%EF%BC%9A%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%A6%82%E4%BD%95%E8%BF%9B%E8%A1%8C%E9%A9%BB%E7%95%99%EF%BC%9F"><span class="toc-text">Q2：这个恶意代码如何进行驻留？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q3%EF%BC%9A%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%A6%82%E4%BD%95%E7%AA%83%E5%8F%96%E7%94%A8%E6%88%B7%E7%99%BB%E5%BD%95%E5%87%AD%E8%AF%81%EF%BC%9F"><span class="toc-text">Q3：这个恶意代码如何窃取用户登录凭证？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q4%EF%BC%9A%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%AF%B9%E7%AA%83%E5%8F%96%E7%9A%84%E5%87%AD%E8%AF%81%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88%E5%A4%84%E7%90%86%EF%BC%9F"><span class="toc-text">Q4：这个恶意代码对窃取的凭证做了什么处理？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q5%EF%BC%9A%E5%A6%82%E4%BD%95%E5%9C%A8%E4%BD%A0%E7%9A%84%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E8%AE%A9%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E8%8E%B7%E5%BE%97%E7%94%A8%E6%88%B7%E7%99%BB%E5%BD%95%E5%87%AD%E8%AF%81%EF%BC%9F"><span class="toc-text">Q5：如何在你的测试环境让这个恶意代码获得用户登录凭证？</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Lab11-02"><span class="toc-text">Lab11-02</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%80%E8%A6%81%E5%88%86%E6%9E%90-1"><span class="toc-text">简要分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8FDLL%E5%AF%BC%E5%87%BA%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">这个恶意DLL导出了什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8run32dll-exe%E6%9D%A5%E5%AE%89%E8%A3%85%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">使用run32dll.exe来安装这个恶意代码之后，发生了什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BA%86%E4%BD%BF%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E6%AD%A3%E7%A1%AE%E5%AE%89%E8%A3%85%EF%BC%8CLab11-02-ini%E5%BF%85%E9%A1%BB%E6%94%BE%E7%BD%AE%E5%9C%A8%E4%BD%95%E5%A4%84%EF%BC%9F"><span class="toc-text">为了使这个恶意代码正确安装，Lab11-02.ini必须放置在何处？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%99%E4%B8%AA%E5%AE%89%E8%A3%85%E7%9A%84%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%A6%82%E4%BD%95%E9%A9%BB%E7%95%99%EF%BC%9F"><span class="toc-text">这个安装的恶意代码如何驻留？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E9%87%87%E7%94%A8%E7%9A%84%E7%94%A8%E6%88%B7%E6%80%81Rootkit%E6%8A%80%E6%9C%AF%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">这个恶意代码采用的用户态Rootkit技术是什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%82%E9%92%A9%E4%BB%A3%E7%A0%81%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">挂钩代码做了什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%93%AA%E4%B8%AA%E6%88%96%E8%80%85%E5%93%AA%E4%BA%9B%E8%BF%9B%E7%A8%8B%E6%89%A7%E8%A1%8C%E4%BA%86%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E6%94%BB%E5%87%BB%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">哪个或者哪些进程执行了这个恶意攻击，为什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ini%E6%96%87%E4%BB%B6%E7%9A%84%E6%84%8F%E4%B9%89%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">ini文件的意义是什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%A0%E6%80%8E%E6%A0%B7%E7%94%A8WireShark%E5%8A%A8%E6%80%81%E6%8A%93%E8%8E%B7%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E7%9A%84%E8%A1%8C%E4%B8%BA%EF%BC%9F"><span class="toc-text">你怎样用WireShark动态抓获这个恶意代码的行为？</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Lab11-03"><span class="toc-text">Lab11-03</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%80%E8%A6%81%E5%88%86%E6%9E%90-2"><span class="toc-text">简要分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q1%EF%BC%9A%E4%BD%BF%E7%94%A8%E5%9F%BA%E7%A1%80%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90%E8%BF%87%E7%A8%8B%EF%BC%8C%E4%BD%A0%E5%8F%AF%E4%BB%A5%E5%8F%91%E7%8E%B0%E4%BB%80%E4%B9%88%E6%9C%89%E8%B6%A3%E7%9A%84%E7%BA%BF%E7%B4%A2%EF%BC%9F"><span class="toc-text">Q1：使用基础静态分析过程，你可以发现什么有趣的线索？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q2%EF%BC%9A%E5%BD%93%E8%BF%90%E8%A1%8C%E8%BF%99%E4%B8%AA%E4%BB%A3%E7%A0%81%E7%9A%84%E6%97%B6%EF%BC%8C%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q2：当运行这个代码的时，发生了什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q3%EF%BC%9ALab11-03-exe%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85Lab11-03-dll%E4%BD%BF%E5%85%B6%E9%95%BF%E6%9C%9F%E9%A9%BB%E7%95%99%EF%BC%9F"><span class="toc-text">Q3：Lab11-03.exe如何安装Lab11-03.dll使其长期驻留？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q4%EF%BC%9A%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E6%84%9F%E6%9F%93Windows%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%93%AA%E4%B8%AA%E6%96%87%E4%BB%B6%EF%BC%9F"><span class="toc-text">Q4：这个恶意代码感染Windows系统的哪个文件？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q5%EF%BC%9ALab11-03-dll%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q5：Lab11-03.dll做了什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q6%EF%BC%9A%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%B0%86%E6%94%B6%E9%9B%86%E7%9A%84%E6%95%B0%E6%8D%AE%E5%AD%98%E6%94%BE%E5%9C%A8%E4%BD%95%E5%A4%84%EF%BC%9F"><span class="toc-text">Q6：这个恶意代码将收集的数据存放在何处？</span></a></li></ol></li></ol>
+      <div class="ds-toc-foot">
+        <div class="ds-toc-meter"><span class="ds-toc-meter-bar" id="ds-toc-bar"></span></div>
+        <div class="ds-toc-foot-row">
+          <span class="ds-toc-pct" id="ds-toc-pct">READ 0%</span>
+          <button type="button" class="ds-toc-top" id="ds-toc-top" title="返回文章顶部">↑ 0x00</button>
+        </div>
+      </div>
     </aside>
   
 </div>
@@ -398,12 +414,82 @@
     <div id="ds-global-aplayer"></div>
   </div>
 
+  <!-- THE GAZE // 大他者的凝视 (Psychoanalytic × Existential × Security Watchdog Companion) -->
+  <div id="ds-gaze" class="ds-gaze" data-state="awake" aria-label="The Gaze Companion">
+    <div class="ds-gaze-bubble" id="ds-gaze-bubble" role="status" aria-live="polite"></div>
+    <button type="button" class="ds-gaze-btn" id="ds-gaze-btn" title="大他者的凝视 · 点击对话 / 右键闭眼休眠">
+      <svg class="ds-gaze-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <clipPath id="ds-eye-clip">
+            <path id="ds-eye-aperture" d="M 18 60 Q 60 26 102 60 Q 60 94 18 60 Z" />
+          </clipPath>
+          <radialGradient id="ds-sclera-grad" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="var(--ds-surface-elev)" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="var(--ds-bg)" stop-opacity="0.98"/>
+          </radialGradient>
+          <radialGradient id="ds-iris-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#050609"/>
+            <stop offset="48%" stop-color="var(--ds-real)"/>
+            <stop offset="82%" stop-color="var(--ds-sym)"/>
+            <stop offset="100%" stop-color="#050609"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Outer Scopic Telemetry Rings -->
+        <circle class="gaze-halo" cx="60" cy="60" r="56" />
+        <circle class="gaze-orbit o1" cx="60" cy="60" r="54" />
+        <circle class="gaze-orbit o2" cx="60" cy="60" r="47" />
+        <circle class="gaze-orbit o3" cx="60" cy="60" r="41" />
+        <g class="gaze-ticks">
+          <line x1="60" y1="1" x2="60" y2="9" />
+          <line x1="60" y1="111" x2="60" y2="119" />
+          <line x1="1" y1="60" x2="9" y2="60" />
+          <line x1="111" y1="60" x2="119" y2="60" />
+          <line x1="21" y1="21" x2="25" y2="25" opacity="0.55" />
+          <line x1="99" y1="21" x2="95" y2="25" opacity="0.55" />
+          <line x1="21" y1="99" x2="25" y2="95" opacity="0.55" />
+          <line x1="99" y1="99" x2="95" y2="95" opacity="0.55" />
+        </g>
+
+        <!-- Eye Interior (Clipped to Almond Aperture) -->
+        <g clip-path="url(#ds-eye-clip)">
+          <rect x="14" y="24" width="92" height="72" fill="url(#ds-sclera-grad)" />
+          <!-- Subtle Reticle Crosshair inside Sclera -->
+          <line x1="18" y1="60" x2="102" y2="60" stroke="var(--ds-border-strong)" stroke-width="0.55" stroke-dasharray="2 3" opacity="0.7" />
+          <line x1="60" y1="28" x2="60" y2="92" stroke="var(--ds-border-strong)" stroke-width="0.55" stroke-dasharray="2 3" opacity="0.7" />
+
+          <!-- Smooth Mouse-Tracking Iris & Pupil Group -->
+          <g id="ds-gaze-iris">
+            <circle class="gaze-iris-ring" cx="60" cy="60" r="19" fill="url(#ds-iris-grad)" />
+            <circle class="gaze-iris-fibers" cx="60" cy="60" r="14.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4.2" stroke-dasharray="1.2 2.4" />
+            <circle cx="60" cy="60" r="18.6" fill="none" stroke="var(--ds-sym)" stroke-width="0.75" opacity="0.6" />
+            <circle class="gaze-pupil" id="ds-gaze-pupil" cx="60" cy="60" r="8.6" fill="#040508" />
+            <circle cx="60" cy="60" r="10.2" fill="none" stroke="var(--ds-real)" stroke-width="0.65" opacity="0.75" />
+            <circle cx="56" cy="56" r="2.5" fill="rgba(255,255,255,0.9)" />
+            <circle cx="65" cy="64" r="1.2" fill="var(--ds-sym)" opacity="0.9" />
+          </g>
+
+          <!-- Animated Upper & Lower Eyelids (Blink / Squint / Sleep) -->
+          <rect class="gaze-lid lid-top" x="12" y="20" width="96" height="40" />
+          <rect class="gaze-lid lid-bot" x="12" y="60" width="96" height="40" />
+        </g>
+
+        <!-- Crisp Etched Almond Eye Outline -->
+        <path class="gaze-rim" d="M 18 60 Q 60 26 102 60 Q 60 94 18 60 Z" />
+        <path class="gaze-rim-sub" d="M 22 60 Q 60 31 98 60 Q 60 89 22 60 Z" />
+      </svg>
+      <span class="ds-gaze-label">THE GAZE // Ⱥ</span>
+    </button>
+  </div>
+
   <script>
     window.__DS_CONFIG__ = {
       searchPath: "/search.xml",
-      searchBin: "/search.bin",
-      wasmUrl: "/wasm/dasein_core.wasm",
-      workerUrl: "/js/search-worker.js",
+      searchBin: "/search.bin?v=2026v3",
+      vectorsBin: "/vectors.bin?v=2026v3",
+      graphJson: "/graph.json?v=2026v3",
+      wasmUrl: "/wasm/dasein_core.wasm?v=2026v3",
+      workerUrl: "/js/search-worker.js?v=2026v3",
       swUrl: "/sw.js",
       musicJson: "/json/music.json",
       postCount: 149,
@@ -411,7 +497,7 @@
     };
   </script>
   <script defer src="/vendor/APlayer.min.js"></script>
-  <script defer src="/js/dasein.js"></script>
+  <script defer src="/js/dasein.js?v=2026v3"></script>
   
   
   <script>
@@ -424,5 +510,5 @@
     })();
   </script>
   
-<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"right","width":190,"height":360},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body>
+</body>
 </html>
