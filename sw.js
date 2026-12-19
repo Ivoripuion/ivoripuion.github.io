@@ -3,15 +3,15 @@
    GitHub Pages HTTPS & localhost compatible · Zero external dependencies
    ========================================================================== */
 
-const CACHE_STATIC = "dasein-static-v6";
-const CACHE_PAGES = "dasein-pages-v6";
+const CACHE_STATIC = "dasein-static-v7";
+const CACHE_PAGES = "dasein-pages-v7";
 
 const PRECACHE_URLS = [
   "/",
   "/css/dasein.css?v=2026v5",
-  "/js/dasein.js?v=2026v5",
+  "/js/dasein.js?v=2026v6",
   "/js/search-worker.js?v=2026v3",
-  "/wasm/dasein_core.wasm?v=2026v3"
+  "/wasm/dasein_core.wasm?v=2026v6"
 ];
 
 self.addEventListener("install", event => {

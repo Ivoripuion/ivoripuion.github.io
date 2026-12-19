@@ -1824,18 +1824,27 @@
 
       function updateAnchors() {
         const cx = W * 0.5, cy = H * 0.52;
-        const rx = Math.min(W * 0.25, 220), ry = Math.min(H * 0.24, 118);
+        const rx = Math.min(W * 0.27, 240), ry = Math.min(H * 0.25, 124);
         const wells = {
-          sec: [cx, cy - ry * 0.92],       // REAL top
-          psy: [cx - rx, cy + ry * 0.72],  // SYMBOLIC bottom-left
-          phi: [cx + rx, cy + ry * 0.72]   // IMAGINARY bottom-right
+          sec: [cx, cy - ry * 0.88],       // REAL top
+          psy: [cx - rx, cy + ry * 0.70],  // SYMBOLIC bottom-left
+          phi: [cx + rx, cy + ry * 0.70]   // IMAGINARY bottom-right
         };
+        const slotIdx = { sec: 0, psy: 0, phi: 0 };
         for (let i = 0; i < N; i++) {
-          const well = wells[nodes[i].c] || wells.sec;
-          ancF32[i * 2] = well[0];
-          ancF32[i * 2 + 1] = well[1];
+          const c = nodes[i].c || "sec";
+          const well = wells[c] || wells.sec;
+          const k = slotIdx[c]++;
+          // Distribute soft anchors along a golden-angle spiral so clusters bloom calmly without pile-up jitter
+          const ang = k * 2.399963;
+          const rad = Math.sqrt(k) * 14.5;
+          ancF32[i * 2] = Math.max(36, Math.min(W - 36, well[0] + Math.cos(ang) * rad));
+          ancF32[i * 2 + 1] = Math.max(36, Math.min(H - 36, well[1] + Math.sin(ang) * rad));
         }
       }
+
+      let coolFrames = 140; // Simulated annealing cooldown -> settles cleanly to dead-calm 0 jitter!
+      let needsRender = true;
 
       function resize() {
         const rect = stage.getBoundingClientRect();
@@ -1845,22 +1854,22 @@
         canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         updateAnchors();
+        coolFrames = Math.max(coolFrames, 90);
+        needsRender = true;
       }
       resize();
       window.addEventListener("resize", resize, { passive: true });
 
-      // Seed initial positions in tight organic clusters around each Borromean well
+      // Seed initial positions cleanly near each node's golden-spiral anchor
       for (let i = 0; i < N; i++) {
-        const ang = (i * 2.399963) % (Math.PI * 2);
-        const rad = 22 + ((i * 37) % 110);
-        posF32[i * 2] = ancF32[i * 2] + Math.cos(ang) * rad;
-        posF32[i * 2 + 1] = ancF32[i * 2 + 1] + Math.sin(ang) * rad;
+        posF32[i * 2] = ancF32[i * 2];
+        posF32[i * 2 + 1] = ancF32[i * 2 + 1];
         velF32[i * 2] = 0;
         velF32[i * 2 + 1] = 0;
       }
 
-      // Pre-settle 35 WASM physics steps synchronously (< 3ms!) so graph opens already bloomed
-      for (let s = 0; s < 35; s++) {
+      // Pre-settle 80 WASM physics steps synchronously (< 5ms) so graph opens already tranquil & bloomed
+      for (let s = 0; s < 80; s++) {
         w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, -1);
       }
 
@@ -1871,7 +1880,7 @@
       let mx = 0, my = 0;
 
       function hitTest(x, y) {
-        let best = -1, bestD2 = 225; // 15px pick radius
+        let best = -1, bestD2 = 225;
         for (let i = 0; i < N; i++) {
           const dx = posF32[i * 2] - x;
           const dy = posF32[i * 2 + 1] - y;
@@ -1889,14 +1898,19 @@
       canvas.addEventListener("pointermove", e => {
         [mx, my] = localXY(e);
         if (dragIdx >= 0) {
-          posF32[dragIdx * 2] = Math.max(16, Math.min(W - 16, mx));
-          posF32[dragIdx * 2 + 1] = Math.max(16, Math.min(H - 16, my));
+          posF32[dragIdx * 2] = Math.max(20, Math.min(W - 20, mx));
+          posF32[dragIdx * 2 + 1] = Math.max(20, Math.min(H - 20, my));
           velF32[dragIdx * 2] = 0;
           velF32[dragIdx * 2 + 1] = 0;
           dragMoved = true;
+          coolFrames = 140; // Re-heat spring constellation while dragging
+          needsRender = true;
         }
         const hit = dragIdx >= 0 ? dragIdx : hitTest(mx, my);
-        hoverIdx = hit;
+        if (hit !== hoverIdx) {
+          hoverIdx = hit;
+          needsRender = true;
+        }
         canvas.style.cursor = dragIdx >= 0 ? "grabbing" : (hit >= 0 ? "pointer" : "default");
 
         if (tip) {
@@ -1918,6 +1932,8 @@
         if (hit >= 0) {
           dragIdx = hit;
           dragMoved = false;
+          coolFrames = 140;
+          needsRender = true;
           canvas.setPointerCapture(e.pointerId);
           SFX.tick(1320);
         }
@@ -1927,6 +1943,8 @@
         if (dragIdx >= 0) {
           const idx = dragIdx;
           dragIdx = -1;
+          coolFrames = 110;
+          needsRender = true;
           try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
           if (!dragMoved && nodes[idx]?.u) {
             SFX.tick(1680);
@@ -1938,29 +1956,53 @@
       canvas.addEventListener("pointerleave", () => {
         if (dragIdx < 0) {
           hoverIdx = -1;
+          needsRender = true;
           tip?.classList.remove("show");
         }
       });
 
+      // Redraw immediately on theme switch even when physics is calmly settled
+      if ("MutationObserver" in window) {
+        new MutationObserver(() => { needsRender = true; })
+          .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-ring0"] });
+      }
+
       let frame = 0;
+      let lastStepMs = 0;
       function draw() {
         requestAnimationFrame(draw);
         if (document.hidden) return;
 
-        const t0 = performance.now();
-        w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, dragIdx);
-        const stepMs = performance.now() - t0;
+        const physicsActive = dragIdx >= 0 || coolFrames > 0;
+        if (!physicsActive && !needsRender) return;
+        needsRender = false;
 
-        // Soft viewport boundary clamp
-        for (let i = 0; i < N; i++) {
-          if (posF32[i * 2] < 18) posF32[i * 2] = 18;
-          else if (posF32[i * 2] > W - 18) posF32[i * 2] = W - 18;
-          if (posF32[i * 2 + 1] < 18) posF32[i * 2 + 1] = 18;
-          else if (posF32[i * 2 + 1] > H - 18) posF32[i * 2 + 1] = H - 18;
-        }
+        if (physicsActive) {
+          const t0 = performance.now();
+          w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, dragIdx);
+          lastStepMs = performance.now() - t0;
 
-        if (telemetry && (++frame % 25 === 1)) {
-          telemetry.textContent = `WASM f32 // ${N} NODES · ${edges.length} EDGES · ${stepMs.toFixed(2)}ms/STEP`;
+          // Compute kinetic energy & zero velocity on boundary contact (zero wall chatter!)
+          let totalSpeed = 0;
+          for (let i = 0; i < N; i++) {
+            const ix = i * 2, iy = ix + 1;
+            if (posF32[ix] < 20) { posF32[ix] = 20; velF32[ix] = 0; }
+            else if (posF32[ix] > W - 20) { posF32[ix] = W - 20; velF32[ix] = 0; }
+            if (posF32[iy] < 20) { posF32[iy] = 20; velF32[iy] = 0; }
+            else if (posF32[iy] > H - 20) { posF32[iy] = H - 20; velF32[iy] = 0; }
+            totalSpeed += Math.abs(velF32[ix]) + Math.abs(velF32[iy]);
+          }
+
+          if (dragIdx < 0) {
+            coolFrames--;
+            // Early equilibrium freeze once average displacement < 0.04px (rock-steady!)
+            if (totalSpeed / N < 0.08) coolFrames = 0;
+          }
+          if (telemetry && (++frame % 15 === 1 || coolFrames === 0)) {
+            telemetry.textContent = coolFrames === 0 && dragIdx < 0
+              ? `WASM f32 // ${N} NODES · ${edges.length} EDGES · SETTLED (${lastStepMs.toFixed(2)}ms/STEP)`
+              : `WASM f32 // ${N} NODES · ${edges.length} EDGES · ${lastStepMs.toFixed(2)}ms/STEP`;
+          }
         }
 
         const isLight = document.documentElement.getAttribute("data-theme") === "light";
