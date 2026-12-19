@@ -653,6 +653,9 @@
         for (const h of headings) {
           if (h.getBoundingClientRect().top <= 110) cur = h;
         }
+        if (window.scrollY > 40 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+          cur = headings[headings.length - 1];
+        }
         const id = cur ? cur.id : "";
         tocLinks.forEach(a => a.classList.toggle("active", safeDecode(a.getAttribute("href").slice(1)) === id));
       };
@@ -660,6 +663,38 @@
       spy();
     }
   }
+
+  // Unified Smooth In-Page Hash Navigation (handles Unicode / Chinese heading IDs reliably)
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target && e.target.closest("a[href^='#']");
+    if (!a) return;
+    const rawHref = a.getAttribute("href") || "";
+    if (rawHref.length <= 1 || rawHref.startsWith("#ds-find=")) return;
+    const rawId = rawHref.slice(1);
+    const decodedId = safeDecode(rawId);
+    const target = document.getElementById(decodedId) || document.getElementById(rawId);
+    if (!target) return;
+
+    e.preventDefault();
+    SFX.tick(1420);
+    const nextHash = "#" + encodeURIComponent(target.id);
+    if (location.hash !== nextHash) {
+      try { history.pushState(null, "", nextHash); } catch (_) {}
+    }
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (tocEl && a.closest("#ds-toc")) {
+      tocEl.querySelectorAll("a[href^='#']").forEach(el => el.classList.toggle("active", el === a));
+    }
+  }, true);
+
+  window.addEventListener("popstate", () => {
+    const h = location.hash || "";
+    if (h.length <= 1 || h.startsWith("#ds-find=")) return;
+    const rawId = h.slice(1);
+    const target = document.getElementById(safeDecode(rawId)) || document.getElementById(rawId);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   // Interactive Redacted / Repression Reveal (Plain static fallback only; WASM-encrypted handled by initWasmRedact)
   document.querySelectorAll(".redacted:not(.is-wasm-enc)").forEach(el => {
@@ -2530,9 +2565,10 @@
         for (const tn of textNodes) {
           const val = tn.nodeValue;
           const idx = val.toLowerCase().indexOf(lowNeedle);
-          if (idx >= 0) {
+          if (idx >= 0 && idx < val.length) {
             const matchNode = tn.splitText(idx);
-            matchNode.splitText(needle.length);
+            const splitLen = Math.min(needle.length, matchNode.nodeValue.length);
+            if (splitLen < matchNode.nodeValue.length) matchNode.splitText(splitLen);
             const mark = document.createElement("mark");
             mark.className = "ds-jump-hit";
             matchNode.parentNode.insertBefore(mark, matchNode);
@@ -2635,16 +2671,28 @@
         scrollEl.scrollIntoView({ behavior, block: "center" });
       };
 
-      // Scroll smoothly after layout settles; re-center once on window.load if late images shifted layout
-      requestAnimationFrame(() => scrollToTarget("smooth"));
+      // Cross-page deep jumps land immediately on the exact snippet (like Chrome text-fragments);
+      // same-page or nearby jumps glide smoothly.
+      const isSamePageJump = typeof explicitHash === "string";
+      requestAnimationFrame(() => {
+        const dist = Math.abs(scrollEl.getBoundingClientRect().top);
+        const mode = (!isSamePageJump && dist > window.innerHeight * 2.2) ? "instant" : "smooth";
+        scrollToTarget(mode);
+      });
       if (document.readyState !== "complete") {
         let userInteracted = false;
         const markInteracted = () => { userInteracted = true; };
+        const detach = () => {
+          window.removeEventListener("wheel", markInteracted);
+          window.removeEventListener("touchstart", markInteracted);
+          window.removeEventListener("keydown", markInteracted);
+        };
         window.addEventListener("wheel", markInteracted, { once: true, passive: true });
         window.addEventListener("touchstart", markInteracted, { once: true, passive: true });
         window.addEventListener("keydown", markInteracted, { once: true, passive: true });
         window.addEventListener("load", () => {
-          if (userInteracted) return;
+          detach();
+          if (userInteracted || !scrollEl.isConnected) return;
           const r = scrollEl.getBoundingClientRect();
           if (r.top < 80 || r.bottom > window.innerHeight - 60) scrollToTarget("smooth");
         }, { once: true });
@@ -2662,7 +2710,11 @@
     }
 
     triggerSearchJump = runJump;
-    runJump();
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", () => runJump(), { once: true });
+    } else {
+      runJump();
+    }
     window.addEventListener("hashchange", () => runJump());
   }
 

@@ -3,14 +3,14 @@
    GitHub Pages HTTPS & localhost compatible · Zero external dependencies
    ========================================================================== */
 
-const CACHE_STATIC = "dasein-static-v12";
-const CACHE_PAGES = "dasein-pages-v12";
+const CACHE_STATIC = "dasein-static-v13";
+const CACHE_PAGES = "dasein-pages-v13";
 
 const PRECACHE_URLS = [
   "/",
-  "/css/dasein.css?v=2026v11",
-  "/js/dasein.js?v=2026v11",
-  "/js/search-worker.js?v=2026v11",
+  "/css/dasein.css?v=2026v12",
+  "/js/dasein.js?v=2026v12",
+  "/js/search-worker.js?v=2026v12",
   "/wasm/dasein_core.wasm?v=2026v8"
 ];
 

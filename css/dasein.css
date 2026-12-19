@@ -4170,6 +4170,7 @@ mark.ds-jump-hit {
 @media screen and (max-width: 768px) {
   .ds-rail { display: none; }
   .ds-main { margin-left: 0; padding-top: 58px; }
+  .ds-prose h1, .ds-prose h2, .ds-prose h3, .ds-prose h4, .ds-ed-section { scroll-margin-top: 72px; }
   .ds-mobile-bar {
     position: fixed;
     top: 0; left: 0; right: 0;

@@ -33,7 +33,7 @@
   }
   </script>
   <link rel="stylesheet" href="/vendor/APlayer.min.css">
-  <link rel="stylesheet" href="/css/dasein.css?v=2026v11">
+  <link rel="stylesheet" href="/css/dasein.css?v=2026v12">
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body>
   <div class="ds-bg-grid" aria-hidden="true"></div>
@@ -155,26 +155,26 @@
   <!-- Left Sticky Exhibition Art Stage -->
   <aside class="ds-ed-stage-col" aria-label="Selected Entry Preview">
     <div class="ds-ed-stage" id="ds-ed-stage" data-realm-cls="sec">
-      <a class="ds-stage-visual " id="ds-stage-link" href="/2023/10/16/afl-fuzz_main/">
+      <a class="ds-stage-visual " id="ds-stage-link" href="/2023/10/16/afl_main2/">
         <span class="ds-stage-corner tl" aria-hidden="true"></span>
         <span class="ds-stage-corner tr" aria-hidden="true"></span>
         <span class="ds-stage-corner bl" aria-hidden="true"></span>
         <span class="ds-stage-corner br" aria-hidden="true"></span>
-        <img class="ds-stage-img active" id="ds-stage-img-a" src="/cover/afl.webp" alt="afl-fuzz.c main函数简单流程" loading="eager" decoding="async" />
+        <img class="ds-stage-img active" id="ds-stage-img-a" src="/cover/afl.webp" alt="afl-fuzz.c细节分析之perform_dry_run函数分析" loading="eager" decoding="async" />
         <img class="ds-stage-img" id="ds-stage-img-b" src="" alt="" decoding="async" />
         <div class="ds-stage-fallback" id="ds-stage-fallback" aria-hidden="true">
           <svg class="ds-sf-engraving" id="ds-sf-svg" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"></svg>
-          <span class="ds-sf-bg-hex" id="ds-sf-hex">0x8982</span>
+          <span class="ds-sf-bg-hex" id="ds-sf-hex">0x2394</span>
           <div class="ds-sf-plate" id="ds-sf-plate">
             <span class="ds-sf-kicker" id="ds-sf-realm">EDITION // REAL</span>
-            <span class="ds-sf-title" id="ds-sf-title">afl-fuzz.c main函数简单流程</span>
+            <span class="ds-sf-title" id="ds-sf-title">afl-fuzz.c细节分析之perform_dry_run函数分析</span>
             <span class="ds-sf-foot" id="ds-sf-tag">#笔记 · DASEIN MONOGRAPH</span>
           </div>
         </div>
         <div class="ds-stage-scrim"></div>
         <div class="ds-stage-overlay-top">
           <span class="ds-stage-realm-pill" id="ds-stage-realm">REAL // 安全 · 技术</span>
-          <span class="ds-stage-hex" id="ds-stage-hex">0x8982</span>
+          <span class="ds-stage-hex" id="ds-stage-hex">0x2394</span>
         </div>
       </a>
 
@@ -182,10 +182,10 @@
         <div class="ds-stage-dateline">
           <span id="ds-stage-date">2023.10.16</span>
           <span class="ds-stage-sep">·</span>
-          <span id="ds-stage-stats">3.2k 字 · 8 MIN</span>
+          <span id="ds-stage-stats">1.2w 字 · 28 MIN</span>
         </div>
-        <p class="ds-stage-excerpt" id="ds-stage-excerpt">afl-fuzz.c main函数简单流程（关键步骤省略） 预处理 打印afl程序信息； 检查文件是否存在； 设置一个种子，方便后续随机量的设置； 根据命令行初始化并检查一些参数； i：输入语料文件夹，对应变量 in_dir ； o：f…</p>
-        <a class="ds-stage-read" id="ds-stage-read" href="/2023/10/16/afl-fuzz_main/">
+        <p class="ds-stage-excerpt" id="ds-stage-excerpt">afl-fuzz.c细节分析之perform_dry_run函数分析 取队列，并设置 cal_failures 为0： 读取环境变量 AFL_SKIP_CRASHES 为 skip_crashes ： 然后是进入队列的循环： 循环内容如…</p>
+        <a class="ds-stage-read" id="ds-stage-read" href="/2023/10/16/afl_main2/">
           <span>READ ENTRY</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -197,21 +197,21 @@
   <div class="ds-ed-list" id="ds-ed-list">
     
       <a class="ds-ed-row is-active realm-sec"
-         href="/2023/10/16/afl-fuzz_main/"
+         href="/2023/10/16/afl_main2/"
          data-cover="/cover/afl.webp"
-         data-title="afl-fuzz.c main函数简单流程"
-         data-hex="0x8982"
+         data-title="afl-fuzz.c细节分析之perform_dry_run函数分析"
+         data-hex="0x2394"
          data-realm-cls="sec"
          data-realm-label="REAL // 安全 · 技术"
          data-realm-code="REAL"
          data-tag="#笔记"
          data-date="2023.10.16"
-         data-stats="3.2k 字 · 8 MIN"
-         data-excerpt="afl-fuzz.c main函数简单流程（关键步骤省略） 预处理 打印afl程序信息； 检查文件是否存在； 设置一个种子，方便后续随机量的设置； 根据命令行初始化并检查一些参数； i：输入语料文件夹，对应变量 in_dir ； o：f…">
+         data-stats="1.2w 字 · 28 MIN"
+         data-excerpt="afl-fuzz.c细节分析之perform_dry_run函数分析 取队列，并设置 cal_failures 为0： 读取环境变量 AFL_SKIP_CRASHES 为 skip_crashes ： 然后是进入队列的循环： 循环内容如…">
         <span class="ds-ed-idx">41</span>
         <span class="ds-ed-dot" aria-hidden="true"></span>
         <span class="ds-ed-row-main">
-          <span class="ds-ed-row-title">afl-fuzz.c main函数简单流程</span>
+          <span class="ds-ed-row-title">afl-fuzz.c细节分析之perform_dry_run函数分析</span>
           
         </span>
         <span class="ds-ed-row-meta">
@@ -347,6 +347,31 @@
       </a>
     
       <a class="ds-ed-row  realm-sec"
+         href="/2023/10/16/lab12/"
+         data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp"
+         data-title="恶意代码分析实战 Lab12"
+         data-hex="0xD40E"
+         data-realm-cls="sec"
+         data-realm-label="REAL // 安全 · 技术"
+         data-realm-code="REAL"
+         data-tag="#笔记"
+         data-date="2023.10.16"
+         data-stats="1.9w 字 · 45 MIN"
+         data-excerpt="Lab12-01 简要分析 Lab12-01.exe首先导入了psapi.dll中的一些函数的地址 EnumProcessModules ， GetModuleBaseNameA 以及 EnumProcesses ： 然后获取Lab12…">
+        <span class="ds-ed-idx">47</span>
+        <span class="ds-ed-dot" aria-hidden="true"></span>
+        <span class="ds-ed-row-main">
+          <span class="ds-ed-row-title">恶意代码分析实战 Lab12</span>
+          
+        </span>
+        <span class="ds-ed-row-meta">
+          <span class="ds-ed-row-date">2023.10</span>
+          <span class="ds-ed-row-arrow" aria-hidden="true">↗</span>
+        </span>
+        <span class="ds-ed-row-line" aria-hidden="true"></span>
+      </a>
+    
+      <a class="ds-ed-row  realm-sec"
          href="/2023/10/16/lab11/"
          data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp"
          data-title="恶意代码分析实战 Lab11"
@@ -358,7 +383,7 @@
          data-date="2023.10.16"
          data-stats="2.2w 字 · 51 MIN"
          data-excerpt="Lab11-01 简要分析 程序的主要流程如下： get_dll_401080 函数提取TGAD资源节的内容，然后复制为msgina32.dll： set_reg_401000 函数将msgina32.dll插入到SOFTWARE\Mi…">
-        <span class="ds-ed-idx">47</span>
+        <span class="ds-ed-idx">48</span>
         <span class="ds-ed-dot" aria-hidden="true"></span>
         <span class="ds-ed-row-main">
           <span class="ds-ed-row-title">恶意代码分析实战 Lab11</span>
@@ -383,35 +408,10 @@
          data-date="2023.10.16"
          data-stats="8.9k 字 · 21 MIN"
          data-excerpt="Lab6-1 Q1：在main函数调用的唯一子过程中发现的主要代码结构是什么？ 主要是对0x401000处的函数返回值进行一个if判断。 [ebp+var_4]存储的是0x401000函数的返回值，eax存储main函数得返回值，这里判…">
-        <span class="ds-ed-idx">48</span>
-        <span class="ds-ed-dot" aria-hidden="true"></span>
-        <span class="ds-ed-row-main">
-          <span class="ds-ed-row-title">恶意代码分析实战 Lab6</span>
-          
-        </span>
-        <span class="ds-ed-row-meta">
-          <span class="ds-ed-row-date">2023.10</span>
-          <span class="ds-ed-row-arrow" aria-hidden="true">↗</span>
-        </span>
-        <span class="ds-ed-row-line" aria-hidden="true"></span>
-      </a>
-    
-      <a class="ds-ed-row  realm-sec"
-         href="/2023/10/16/lab12/"
-         data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp"
-         data-title="恶意代码分析实战 Lab12"
-         data-hex="0xD40E"
-         data-realm-cls="sec"
-         data-realm-label="REAL // 安全 · 技术"
-         data-realm-code="REAL"
-         data-tag="#笔记"
-         data-date="2023.10.16"
-         data-stats="1.9w 字 · 45 MIN"
-         data-excerpt="Lab12-01 简要分析 Lab12-01.exe首先导入了psapi.dll中的一些函数的地址 EnumProcessModules ， GetModuleBaseNameA 以及 EnumProcesses ： 然后获取Lab12…">
         <span class="ds-ed-idx">49</span>
         <span class="ds-ed-dot" aria-hidden="true"></span>
         <span class="ds-ed-row-main">
-          <span class="ds-ed-row-title">恶意代码分析实战 Lab12</span>
+          <span class="ds-ed-row-title">恶意代码分析实战 Lab6</span>
           
         </span>
         <span class="ds-ed-row-meta">
@@ -584,15 +584,15 @@
       vectorsBin: "/vectors.bin?v=2026v3",
       graphJson: "/graph.json?v=2026v3",
       wasmUrl: "/wasm/dasein_core.wasm?v=2026v8",
-      workerUrl: "/js/search-worker.js?v=2026v11",
+      workerUrl: "/js/search-worker.js?v=2026v12",
       swUrl: "/sw.js",
       musicJson: "/json/music.json",
       postCount: 149,
       root: "/"
     };
   </script>
-  <script defer src="/vendor/APlayer.min.js"></script>
-  <script defer src="/js/dasein.js?v=2026v11"></script></script>
+  <script defer src="/vendor/APlayer.min.js?v=2026v12"></script>
+  <script defer src="/js/dasein.js?v=2026v12"></script>
   
   
   <script>

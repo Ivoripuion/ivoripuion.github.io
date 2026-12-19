@@ -191,7 +191,9 @@ function runWasmSearch(query) {
           return -1;
         })() : -1;
 
-        const fzBodyPos = fzTitlePos >= 0 ? -1 : searchWasm.search_fuzzy(hayStart, p.hl, et.ptr, et.len);
+        const fzBodyPos = (fzTitlePos < 0 || firstByteMatch < 0)
+          ? searchWasm.search_fuzzy(hayStart, p.hl, et.ptr, et.len)
+          : -1;
         if (fzTitlePos >= 0 || fzBodyPos >= 0) {
           matchedTerms++;
           usedFuzzy = true;
