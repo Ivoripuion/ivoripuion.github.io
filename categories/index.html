@@ -33,7 +33,7 @@
   }
   </script>
   <link rel="stylesheet" href="/vendor/APlayer.min.css">
-  <link rel="stylesheet" href="/css/dasein.css?v=2026v5">
+  <link rel="stylesheet" href="/css/dasein.css?v=2026v8">
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body>
   <div class="ds-bg-grid" aria-hidden="true"></div>
@@ -115,20 +115,32 @@
     <p class="ds-page-desc">共 149 篇文献 · 12 个分类 · 60 个能指标签</p>
   </section>
 
-  <!-- WASM f32 Force-Directed 149-Node Borromean Knowledge Star-Map -->
-  <section class="ds-graph-section" id="ds-graph-section" aria-label="WASM Knowledge Topology Graph">
+  <!-- WASM 3D f32 Force-Directed 149-Node Borromean Knowledge Star-Map -->
+  <section class="ds-graph-section" id="ds-graph-section" aria-label="WASM 3D Knowledge Topology Star-Map">
     <div class="ds-graph-bar">
-      <div class="ds-graph-legend">
-        <span><i class="dot-real"></i>REAL · 实在界</span>
-        <span><i class="dot-sym"></i>SYMBOLIC · 象征界</span>
-        <span><i class="dot-img"></i>IMAGINARY · 想象界</span>
+      <div class="ds-graph-legend" id="ds-graph-legend">
+        <button type="button" class="ds-gl-btn" data-focus-realm="sec" title="聚焦实在界星团"><i class="dot-real"></i>REAL · 实在界</button>
+        <button type="button" class="ds-gl-btn" data-focus-realm="psy" title="聚焦象征界星团"><i class="dot-sym"></i>SYMBOLIC · 象征界</button>
+        <button type="button" class="ds-gl-btn" data-focus-realm="phi" title="聚焦想象界星团"><i class="dot-img"></i>IMAGINARY · 想象界</button>
       </div>
-      <div class="ds-graph-telemetry" id="ds-graph-telemetry">WASM f32 ENGINE // LOADING...</div>
+      <div class="ds-graph-ctrls">
+        <span class="ds-graph-telemetry" id="ds-graph-telemetry">WASM 3D f32 // LOADING...</span>
+        <div class="ds-graph-btns">
+          <button type="button" class="ds-gbtn" id="ds-g-out" title="缩小视距">−</button>
+          <span class="ds-g-zoom" id="ds-g-zoom">100%</span>
+          <button type="button" class="ds-gbtn" id="ds-g-in" title="放大视距">+</button>
+          <button type="button" class="ds-gbtn active" id="ds-g-spin" title="开关自动公转">SPIN</button>
+          <button type="button" class="ds-gbtn" id="ds-g-reset" title="重置 3D 视角">RESET</button>
+        </div>
+      </div>
     </div>
     <div class="ds-graph-stage" id="ds-graph-stage">
-      <canvas id="ds-graph-canvas" aria-label="Interactive Knowledge Topology"></canvas>
+      <canvas id="ds-graph-canvas" aria-label="Interactive 3D Knowledge Topology"></canvas>
       <div class="ds-graph-tip" id="ds-graph-tip" aria-live="polite"></div>
-      <div class="ds-graph-hint">拖拽节点体验 WASM f32 弹簧斥力 · 点击节点直达文章</div>
+    </div>
+    <div class="ds-graph-foot">
+      <span>拖拽空白旋转 3D 视角 · 滚轮/± 缩放 · 悬停星体放大检视 · 拖拽星体弹性牵引 · 点击进入文章</span>
+      <span>149 STARS · WASM 3D f32 ZERO-COPY</span>
     </div>
   </section>
 
@@ -350,13 +362,13 @@
         <span class="ds-tax-count">1</span>
       </a>
     
-      <a class="ds-tax-pill" href="/tags/blackhat2023/">
-        <span># blackhat2023</span>
+      <a class="ds-tax-pill" href="/tags/CTF/">
+        <span># CTF</span>
         <span class="ds-tax-count">1</span>
       </a>
     
-      <a class="ds-tax-pill" href="/tags/CTF/">
-        <span># CTF</span>
+      <a class="ds-tax-pill" href="/tags/blackhat2023/">
+        <span># blackhat2023</span>
         <span class="ds-tax-count">1</span>
       </a>
     
@@ -400,13 +412,13 @@
         <span class="ds-tax-count">1</span>
       </a>
     
-      <a class="ds-tax-pill" href="/tags/%E6%96%87%E5%AD%A6%E9%89%B4%E8%B5%8F/">
-        <span># 文学鉴赏</span>
+      <a class="ds-tax-pill" href="/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/">
+        <span># 论文阅读</span>
         <span class="ds-tax-count">1</span>
       </a>
     
-      <a class="ds-tax-pill" href="/tags/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB/">
-        <span># 论文阅读</span>
+      <a class="ds-tax-pill" href="/tags/%E6%96%87%E5%AD%A6%E9%89%B4%E8%B5%8F/">
+        <span># 文学鉴赏</span>
         <span class="ds-tax-count">1</span>
       </a>
     
@@ -450,13 +462,13 @@
         <span class="ds-tax-count">1</span>
       </a>
     
-      <a class="ds-tax-pill" href="/tags/Android/">
-        <span># Android</span>
+      <a class="ds-tax-pill" href="/tags/%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89/">
+        <span># 女性主义</span>
         <span class="ds-tax-count">1</span>
       </a>
     
-      <a class="ds-tax-pill" href="/tags/%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89/">
-        <span># 女性主义</span>
+      <a class="ds-tax-pill" href="/tags/Android/">
+        <span># Android</span>
         <span class="ds-tax-count">1</span>
       </a>
     
@@ -630,7 +642,7 @@
       searchBin: "/search.bin?v=2026v3",
       vectorsBin: "/vectors.bin?v=2026v3",
       graphJson: "/graph.json?v=2026v3",
-      wasmUrl: "/wasm/dasein_core.wasm?v=2026v6",
+      wasmUrl: "/wasm/dasein_core.wasm?v=2026v8",
       workerUrl: "/js/search-worker.js?v=2026v3",
       swUrl: "/sw.js",
       musicJson: "/json/music.json",
@@ -639,7 +651,7 @@
     };
   </script>
   <script defer src="/vendor/APlayer.min.js"></script>
-  <script defer src="/js/dasein.js?v=2026v6"></script>
+  <script defer src="/js/dasein.js?v=2026v8"></script></script>
   
   
   <script>

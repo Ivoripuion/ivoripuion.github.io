@@ -3949,28 +3949,91 @@ html {
 .ds-graph-legend {
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
   color: var(--ds-text-soft);
 }
 
-.ds-graph-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ds-gl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 3px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--ds-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--ds-text-soft);
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+.ds-gl-btn:hover,
+.ds-gl-btn.active {
+  border-color: var(--ds-border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ds-text);
+}
+
 .ds-graph-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 .ds-graph-legend .dot-real { background: var(--ds-real); }
 .ds-graph-legend .dot-sym  { background: var(--ds-sym); }
 .ds-graph-legend .dot-img  { background: var(--ds-img); }
 
+.ds-graph-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
 .ds-graph-telemetry { color: var(--ds-sym); }
+
+.ds-graph-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ds-gbtn {
+  padding: 2px 7px;
+  background: transparent;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 2px;
+  font-family: var(--ds-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--ds-text-soft);
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+
+.ds-gbtn:hover,
+.ds-gbtn.active {
+  border-color: var(--ds-sym);
+  color: var(--ds-sym);
+  background: var(--ds-sym-soft);
+}
+
+.ds-g-zoom {
+  min-width: 38px;
+  text-align: center;
+  font-family: var(--ds-mono);
+  font-size: 0.64rem;
+  color: var(--ds-muted);
+}
 
 .ds-graph-stage {
   position: relative;
   width: 100%;
-  height: clamp(390px, 54vh, 540px);
+  height: clamp(460px, 62vh, 620px);
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 50%, rgba(46, 230, 214, 0.04), transparent 65%),
-    linear-gradient(var(--ds-grid) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, var(--ds-grid) 1px, transparent 1px) 0 0 / 32px 32px;
+    radial-gradient(circle at 50% 50%, rgba(46, 230, 214, 0.055), rgba(255, 51, 88, 0.025) 42%, transparent 72%),
+    linear-gradient(var(--ds-grid) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, var(--ds-grid) 1px, transparent 1px) 0 0 / 36px 36px;
 }
 
 #ds-graph-canvas {
@@ -4026,15 +4089,18 @@ html {
   color: var(--ds-muted);
 }
 
-.ds-graph-hint {
-  position: absolute;
-  left: 14px;
-  bottom: 10px;
+.ds-graph-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding: 0.58rem 1.15rem;
+  border-top: 1px solid var(--ds-border);
   font-family: var(--ds-mono);
   font-size: 0.62rem;
   letter-spacing: 0.12em;
   color: var(--ds-muted);
-  pointer-events: none;
 }
 
 @media screen and (max-width: 768px) {
