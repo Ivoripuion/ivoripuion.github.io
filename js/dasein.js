@@ -70,11 +70,16 @@
   }
 
   // --------------------------------------------------------------------------
-  // 0. Service Worker Offline Cache Registration (GitHub Pages HTTPS & localhost)
+  // 0. Service Worker Offline Cache Registration (HTTPS production only; clean dev on localhost)
   // --------------------------------------------------------------------------
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register(CFG.swUrl || "/sw.js").catch(() => {});
+      if (location.protocol === "https:") {
+        navigator.serviceWorker.register(CFG.swUrl || "/sw.js").catch(() => {});
+      } else {
+        // Keep localhost preview 100% live without lingering dev SW interception
+        navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+      }
     });
   }
 

@@ -3,13 +3,13 @@
    GitHub Pages HTTPS & localhost compatible · Zero external dependencies
    ========================================================================== */
 
-const CACHE_STATIC = "dasein-static-v4";
-const CACHE_PAGES = "dasein-pages-v4";
+const CACHE_STATIC = "dasein-static-v5";
+const CACHE_PAGES = "dasein-pages-v5";
 
 const PRECACHE_URLS = [
   "/",
   "/css/dasein.css?v=2026v3",
-  "/js/dasein.js?v=2026v3",
+  "/js/dasein.js?v=2026v4",
   "/js/search-worker.js?v=2026v3",
   "/wasm/dasein_core.wasm?v=2026v3"
 ];
@@ -69,7 +69,14 @@ self.addEventListener("fetch", event => {
           return res;
         } catch (err) {
           const cached = await cache.match(req);
-          return cached || (req.mode === "navigate" ? cache.match("/") : undefined);
+          if (cached) return cached;
+          if (req.mode === "navigate") {
+            return new Response(
+              `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OFFLINE // DASEIN</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050609;color:#ede9e0;font-family:"JetBrains Mono",monospace;padding:24px;text-align:center}main{max-width:440px;border:1px solid rgba(255,255,255,.16);padding:28px;background:#0d0f16}h1{margin:0 0 10px;font-size:1rem;letter-spacing:.18em;color:#ff3358}p{margin:0 0 18px;font-size:.82rem;line-height:1.7;color:#b8b3a8}a,button{display:inline-block;margin:0 6px;padding:7px 14px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#2ee6d6;text-decoration:none;font:inherit;font-size:.74rem;cursor:pointer}</style></head><body><main><h1>SIGSTOP // OFFLINE</h1><p>当前网络不可达或本地预览服务未启动，且该页面尚未写入离线缓存。</p><button onclick="location.reload()">RETRY ↻</button><a href="/">BACK TO INDEX</a></main></body></html>`,
+              { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
+            );
+          }
+          return new Response("", { status: 503 });
         }
       })
     );
