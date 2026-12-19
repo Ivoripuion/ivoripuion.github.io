@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0xF2CA</span>
-        <span class="ds-badge phi">[PHI] 哲学</span>
+        <span class="ds-badge psy">[SYMBOLIC] 拉康 · 哲学</span>
       </div>
       <h1 class="ds-post-title">五术占卜全书</h1>
       <div class="ds-post-meta">
@@ -223,8 +224,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F"><span class="toc-text">序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E6%9C%AF%E7%9A%84%E7%BB%BC%E5%90%88%E5%88%A9%E7%94%A8%E6%B3%95"><span class="toc-text">五术的综合利用法</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BA%8F%E7%AB%A0-%E6%AD%A3%E7%A1%AE%E7%9A%84%E5%91%BD%E8%BF%90%E5%AD%A6"><span class="toc-text">序章 正确的命运学</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E8%8A%82-%E6%AD%A3%E7%A1%AE%E7%9A%84%E5%91%BD%E8%BF%90%E5%AD%A6%E7%9A%84%E6%84%8F%E4%B9%89"><span class="toc-text">第一节 正确的命运学的意义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E8%8A%82-%E5%91%BD%E8%BF%90%E5%AD%A6%E5%92%8C%E4%BA%94%E6%9C%AF"><span class="toc-text">第二节 命运学和五术</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%91%BD%E2%80%94%E2%80%94%E7%90%86%E8%A7%A3%E4%BA%BA%E7%B1%BB%E7%9A%84%E6%9C%AF%E6%B3%95"><span class="toc-text">命——理解人类的术法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8D%9C%E2%80%94%E2%80%94%E9%A2%84%E6%B5%8B%E5%92%8C%E5%A4%84%E7%90%86%E4%BA%8B%E6%80%81"><span class="toc-text">卜——预测和处理事态</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%9B%B8%E2%80%94%E2%80%94%E8%A7%82%E5%AF%9F%E4%BA%8B%E7%89%A9"><span class="toc-text">相——观察事物</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8C%BB%E2%80%94%E2%80%94%E6%B2%BB%E7%97%85"><span class="toc-text">医——治病</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B1%B1%E2%80%94%E2%80%94%E9%94%BB%E7%82%BC%E8%BA%AB%E5%BF%83"><span class="toc-text">山——锻炼身心</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E8%8A%82-%E4%BA%94%E6%9C%AF%E7%9A%84%E7%A7%8D%E7%B1%BB"><span class="toc-text">第三节 五术的种类</span></a></li></ol></li></ol>
     </aside>
   
@@ -234,6 +235,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

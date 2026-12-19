@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x18F2</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">Attention is all you need 阅读</h1>
       <div class="ds-post-meta">
@@ -201,8 +202,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%B7%E4%BD%93%E6%A8%A1%E5%9D%97"><span class="toc-text">具体模块</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%90%E5%B1%82"><span class="toc-text">子层</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F%E5%8A%9B"><span class="toc-text">注意力</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Mask%E6%9C%BA%E5%88%B6"><span class="toc-text">Mask机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#muti-head"><span class="toc-text">muti-head</span></a></li></ol></li></ol></li></ol>
     </aside>
   
@@ -212,6 +213,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

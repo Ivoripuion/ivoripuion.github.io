@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x75F0</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">Fuzzing random programs without execve() 译文</h1>
       <div class="ds-post-meta">
@@ -168,9 +169,9 @@
 
     <nav class="ds-post-nav" aria-label="Post Navigation">
       
-        <a class="ds-nav-card" href="/2023/10/16/CVE-2017-11882%E5%88%86%E6%9E%90/">
+        <a class="ds-nav-card" href="/2023/10/16/CVE-2020-0601%E5%88%86%E6%9E%90/">
           <div class="ds-nav-dir">← NEWER ENTRY</div>
-          <div class="ds-nav-title">CVE-2017-11882分析</div>
+          <div class="ds-nav-title">CVE-20200601分析</div>
         </a>
       
 
@@ -184,8 +185,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Fuzzing-random-programs-without-execve"><span class="toc-text">Fuzzing random programs without execve()</span></a></li></ol>
     </aside>
   
@@ -195,6 +196,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

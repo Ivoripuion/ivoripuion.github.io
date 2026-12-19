@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -118,63 +119,63 @@
 
     <a class="ds-archive-row" href="/2022/12/04/BAS-CALDERA%E4%BD%93%E9%AA%8C/">
       <span class="ds-archive-date">12-04</span>
-      <span class="ds-badge sec">[SEC]</span>
+      <span class="ds-badge sec">[REAL]</span>
       <span class="ds-archive-title">BAS_CALDERA体验</span>
       <span class="ds-hex">0x88D5</span>
     </a>
 
     <a class="ds-archive-row" href="/2022/11/21/%E7%AC%94%E8%AE%B0%EF%BC%9A%E5%AD%98%E5%9C%A8%E4%B8%8E%E6%97%B6%E9%97%B4/">
       <span class="ds-archive-date">11-21</span>
-      <span class="ds-badge phi">[PHI]</span>
+      <span class="ds-badge psy">[SYMBOLIC]</span>
       <span class="ds-archive-title">笔记：存在与时间</span>
       <span class="ds-hex">0x628F</span>
     </a>
 
     <a class="ds-archive-row" href="/2022/11/20/%E7%AC%94%E8%AE%B0%EF%BC%9A%E5%AD%98%E5%9C%A8%E4%B8%8E%E8%99%9A%E6%97%A0/">
       <span class="ds-archive-date">11-20</span>
-      <span class="ds-badge phi">[PHI]</span>
+      <span class="ds-badge psy">[SYMBOLIC]</span>
       <span class="ds-archive-title">笔记：存在与虚无</span>
       <span class="ds-hex">0x604F</span>
     </a>
 
     <a class="ds-archive-row" href="/2022/09/06/%E5%BE%B7%E5%9B%BD%E5%93%B2%E5%AD%A6%E9%80%89%E8%AF%BB/">
       <span class="ds-archive-date">09-06</span>
-      <span class="ds-badge phi">[PHI]</span>
+      <span class="ds-badge psy">[SYMBOLIC]</span>
       <span class="ds-archive-title">德国哲学选读</span>
       <span class="ds-hex">0x9335</span>
     </a>
 
     <a class="ds-archive-row" href="/2022/07/20/%E8%A5%BF%E6%96%B9%E5%93%B2%E5%AD%A6%E5%8F%B2-%E7%AC%94%E8%AE%B0/">
       <span class="ds-archive-date">07-20</span>
-      <span class="ds-badge phi">[PHI]</span>
+      <span class="ds-badge psy">[SYMBOLIC]</span>
       <span class="ds-archive-title">西方哲学史_笔记</span>
       <span class="ds-hex">0x1730</span>
     </a>
 
     <a class="ds-archive-row" href="/2022/06/25/%E6%82%B2%E5%89%A7%E7%9A%84%E8%AF%9E%E7%94%9F_%E7%AC%94%E8%AE%B0/">
       <span class="ds-archive-date">06-25</span>
-      <span class="ds-badge phi">[PHI]</span>
+      <span class="ds-badge psy">[SYMBOLIC]</span>
       <span class="ds-archive-title">《悲剧的诞生》二十讲笔记</span>
       <span class="ds-hex">0x9EBA</span>
     </a>
 
     <a class="ds-archive-row" href="/2022/04/18/%E5%A4%96%E5%A3%B3%E7%BC%96%E5%86%99%E5%9F%BA%E7%A1%80/">
       <span class="ds-archive-date">04-18</span>
-      <span class="ds-badge sec">[SEC]</span>
+      <span class="ds-badge sec">[REAL]</span>
       <span class="ds-archive-title">外壳编写基础</span>
       <span class="ds-hex">0x4941</span>
     </a>
 
     <a class="ds-archive-row" href="/2022/03/15/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0%E5%B0%8F%E8%AE%B0/">
       <span class="ds-archive-date">03-15</span>
-      <span class="ds-badge log">[LOG]</span>
+      <span class="ds-badge phi">[IMAGINARY]</span>
       <span class="ds-archive-title">日语学习小记-1</span>
       <span class="ds-hex">0x2B56</span>
     </a>
 
     <a class="ds-archive-row" href="/2022/03/07/%E6%81%B6%E6%84%8F%E8%BF%9B%E7%A8%8B%E7%89%B9%E5%BE%81%E6%8F%90%E5%8F%96%E6%9D%82%E8%B0%88/">
       <span class="ds-archive-date">03-07</span>
-      <span class="ds-badge sec">[SEC]</span>
+      <span class="ds-badge sec">[REAL]</span>
       <span class="ds-archive-title">恶意进程特征提取杂谈</span>
       <span class="ds-hex">0x14CE</span>
     </a>
@@ -186,6 +187,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

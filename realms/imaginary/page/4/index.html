@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>想象界 · 镜像与随笔 | 米惜</title>
+  <meta name="description" content="安全工程师的个人博客，记录网络安全、二进制分析、精神分析与哲学阅读随笔">
+  <meta name="keywords" content="网络安全,二进制安全,漏洞分析,精神分析,拉康,哲学,博客">
+  <meta name="author" content="Ivoripuion">
+  <link rel="icon" href="/img/me.jpg">
+  <link rel="canonical" href="https://ivoripuion.github.io/realms/imaginary/page/4/index.html">
+  <script>
+    (function(){
+      var saved = localStorage.getItem('ds_theme');
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+      if (localStorage.getItem('ds_ring0') === '1') {
+        document.documentElement.setAttribute('data-ring0', '1');
+      }
+    })();
+  </script>
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/(music_data|lrc|vendor|wasm|live2dw|search\\..*|sw\\.js)*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+  <link rel="stylesheet" href="/vendor/APlayer.min.css">
+  <link rel="stylesheet" href="/css/dasein.css">
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body>
+  <div class="ds-bg-grid" aria-hidden="true"></div>
+  <canvas id="ds-shader" aria-hidden="true"></canvas>
+  <div class="ds-aurora" aria-hidden="true"></div>
+  <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
+  <div class="ds-scanline" aria-hidden="true"></div>
+  <div id="ds-progress" aria-hidden="true"></div>
+  <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
+
+  
+<aside class="ds-rail" aria-label="Primary Navigation">
+  <a class="ds-rail-brand" href="/" title="米惜 // 首页">
+    $<span>0x00</span>
+  </a>
+
+  <nav class="ds-rail-nav">
+    <a class="ds-rail-item " href="/" title="首页">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>INDEX</span>
+    </a>
+    <a class="ds-rail-item " href="/archives/" title="文章隧道">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+      <span>LOGS</span>
+    </a>
+    <a class="ds-rail-item active" href="/categories/" title="三界与分类">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><circle cx="8.5" cy="15" r="4.5"/><circle cx="15.5" cy="15" r="4.5"/></svg>
+      <span>REALMS</span>
+    </a>
+    <a class="ds-rail-item " href="/essay/" title="闲言碎语">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>ESSAY</span>
+    </a>
+    <a class="ds-rail-item " href="/music/" title="音乐馆">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>AUDIO</span>
+    </a>
+    <a class="ds-rail-item " href="/about/" title="主体档案">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+      <span>SUBJECT</span>
+    </a>
+    <a class="ds-rail-item " href="/link/" title="友人帐">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>PEERS</span>
+    </a>
+  </nav>
+
+  <div class="ds-rail-tools">
+    <button type="button" class="ds-tool-btn" data-open-search title="WASM 全文检索 (⌘K 或 /)">/</button>
+    <button type="button" class="ds-tool-btn btn-cli" data-open-cli title="Dasein 终端 & CrackMe (快捷键 `)">&gt;_</button>
+    <button type="button" class="ds-tool-btn" data-toggle-sfx title="开关 Web Audio 合成交互音效">SFX</button>
+    <button type="button" class="ds-tool-btn" data-toggle-theme title="切换 深渊/手稿 模式">◐</button>
+  </div>
+</aside>
+
+<header class="ds-mobile-bar">
+  <a href="/" style="font-family:var(--ds-mono);font-weight:800;letter-spacing:.1em;display:flex;align-items:center;gap:6px;">
+    <span style="color:var(--ds-real)">[ $ ]</span><span>米惜</span>
+  </a>
+  <div class="ds-mobile-links">
+    <a href="/archives/">LOGS</a>
+    <a href="/essay/">ESSAY</a>
+    <a href="/music/">AUDIO</a>
+    <a href="/about/">ABOUT</a>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-open-search>/</button>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-toggle-theme>◐</button>
+  </div>
+</header>
+
+
+  <div class="ds-main">
+    <main class="ds-container">
+      
+
+<section class="ds-page-hero">
+  <div class="ds-page-kicker">IMAGINARY // i(a) // MIRROR &amp; ESSAYS</div>
+  <h1 class="ds-page-title">想象界 · 镜像与随笔</h1>
+  <p class="ds-page-desc">社会热点解构、流行文化与剧本杀剖析、亲密关系、自我幻象凝视与日常杂谈。（共 35 篇 · 第 4 / 4 页）</p>
+</section>
+
+<div class="ds-filter-bar">
+  <nav class="ds-tabs" aria-label="Realm Switcher">
+    <a class="ds-tab" href="/#archive-stream">ALL · 全部 (149)</a>
+    <a class="ds-tab " data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+    <a class="ds-tab " data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+    <a class="ds-tab active" data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+    <a class="ds-tab" href="/categories/">全部标签 ↗</a>
+  </nav>
+  <div class="ds-view-switch" id="ds-view-switch">
+    <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
+    <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
+  </div>
+</div>
+
+<div class="ds-feed" id="ds-feed">
+  
+    
+<article class="ds-card is-wide" data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2023/10/15/%E4%BB%8E%E4%B8%80%E4%B8%AA%E5%B0%8F%E6%B8%B8%E6%88%8F%E8%AE%B2%E8%B5%B7/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="从一个小游戏讲起" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x6482</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/15/%E4%BB%8E%E4%B8%80%E4%B8%AA%E5%B0%8F%E6%B8%B8%E6%88%8F%E8%AE%B2%E8%B5%B7/">
+      <h3 class="ds-card-title">从一个小游戏讲起</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">我们可以设想这么一个游戏：在黑板上随意写一些数字，比如 0、1、2 ，然后让人在黑板上写一个没有写在黑板上的数字。这时悖论发生了：当一个“没有写在黑板上的数字”铭刻在黑板上的那一刻（比如“3”），这个数字就已经不再是“没有写在黑板上的数字”了。 这个悖论更加通俗的说法即理发师悖论： 小城里的理发师放出豪言：他要为城里人刮胡子，而且一定只要为城里所有…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-15</span>
+      <span>1.8k chars · 4m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2023/10/04/%E4%BB%8E%E5%86%9B%E8%AE%AD%E9%9C%B2%E4%B9%B3%E8%88%9E%E8%B9%88%E8%81%8A%E4%B8%80%E4%B8%8B%E6%9A%B4%E9%9C%B2%E7%8B%82/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="从军训露乳舞蹈聊一下冲动" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xC335</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/04/%E4%BB%8E%E5%86%9B%E8%AE%AD%E9%9C%B2%E4%B9%B3%E8%88%9E%E8%B9%88%E8%81%8A%E4%B8%80%E4%B8%8B%E6%9A%B4%E9%9C%B2%E7%8B%82/">
+      <h3 class="ds-card-title">从军训露乳舞蹈聊一下冲动</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">军训期间各种裸露的舞蹈又将暴露狂的话题推到风口浪尖，当目光投射到暴露狂身上时，暴露狂又是怎么获得满足的？ 精神分析角度的探索 冲动作为欲望的部分表现出来，所有的冲动均是为了突破享乐的禁…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-04</span>
+      <span>1.5k chars · 4m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/cover/%E6%B0%B8%E4%B8%8D%E8%A4%AA%E8%89%B2%E7%9A%84%E5%B1%B1%E6%A5%82%E6%9E%97.webp">
+  <a class="ds-card-cover" href="/2023/09/18/%E6%B0%B8%E4%B8%8D%E8%A4%AA%E8%89%B2%E7%9A%84%E8%AF%AD%E9%9F%B3/" tabindex="-1">
+    <img src="/cover/%E6%B0%B8%E4%B8%8D%E8%A4%AA%E8%89%B2%E7%9A%84%E5%B1%B1%E6%A5%82%E6%9E%97.webp" alt="永不褪色的语音" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x4722</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/09/18/%E6%B0%B8%E4%B8%8D%E8%A4%AA%E8%89%B2%E7%9A%84%E8%AF%AD%E9%9F%B3/">
+      <h3 class="ds-card-title">永不褪色的语音</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">在《永不褪色的山楂林》中有这样一个桥段：秦阳为了隐秘地表达对学生马塞的爱意，告诉马塞俄语中“你好”的表达是“Я люблю тебя”并期待马塞以相同的语音回复，而实际上这句话的含义是…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-09-18</span>
+      <span>989 chars · 2m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2023/07/02/%E3%80%8A%E7%BA%A2%E8%B1%86%E3%80%8B%E9%99%B6%E4%BA%91%E6%BD%9C%E2%80%94%E2%80%94%E4%B8%89%E9%87%8D%E5%88%9B%E4%BC%A4%E4%B8%8B%E7%9A%84%E4%B8%BB%E4%BD%93%E6%80%A7%E5%9B%9E%E5%BD%92/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="《红豆》陶云潜——三重创伤下的主体性回归" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x4772</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/07/02/%E3%80%8A%E7%BA%A2%E8%B1%86%E3%80%8B%E9%99%B6%E4%BA%91%E6%BD%9C%E2%80%94%E2%80%94%E4%B8%89%E9%87%8D%E5%88%9B%E4%BC%A4%E4%B8%8B%E7%9A%84%E4%B8%BB%E4%BD%93%E6%80%A7%E5%9B%9E%E5%BD%92/">
+      <h3 class="ds-card-title">《红豆》陶云潜——三重创伤下的主体性回归</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">《红豆》陶云潜——三重创伤下的主体性回归 对精神分析而言，《红豆》中的三子陶云潜是一个绝佳的分析案例：童年时期的和兄长的二元欲望关系，兄长战死后的第一重创伤、简望舒道明心声后的二重创伤…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-07-02</span>
+      <span>1.7k chars · 4m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2022/03/15/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0%E5%B0%8F%E8%AE%B0/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="日语学习小记-1" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x2B56</span>
+        <span class="ds-badge phi">IMAGINARY · #日语</span>
+      </div>
+      
+    </div>
+
+    <a href="/2022/03/15/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0%E5%B0%8F%E8%AE%B0/">
+      <h3 class="ds-card-title">日语学习小记-1</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">一类动词 二类动词 三类动词 日语的动词都是以う段假名结尾的，有う、く、す、つ、ぬ、む、る、ぐ、ぶ。 一类动词（五段动词） 不以る结尾的动词就是一类动词。 如： 買（か）う、書（か）く…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2022-03-15</span>
+      <span>1.2k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+  
+</div>
+
+
+  <nav class="ds-pagination" aria-label="Pagination">
+    <a class="extend prev" rel="prev" href="/realms/imaginary/page/3/">← PREV</a><a class="page-number" href="/realms/imaginary/">1</a><a class="page-number" href="/realms/imaginary/page/2/">2</a><a class="page-number" href="/realms/imaginary/page/3/">3</a><span class="page-number current">4</span>
+  </nav>
+
+
+    </main>
+
+    <footer class="ds-footer">
+      <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
+      <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
+    </footer>
+  </div>
+
+  <!-- Raycast-Grade Local Search Command Palette (⌘K or /) -->
+<div class="ds-modal-backdrop" id="ds-search-modal" role="dialog" aria-modal="true" aria-label="Full-Text Search">
+  <div class="ds-modal">
+    <div class="ds-search-head">
+      <span style="font-family:var(--ds-mono);color:var(--ds-sym);font-size:.82rem;">SEARCH://</span>
+      <input type="text" class="ds-search-input" id="ds-search-input" autocomplete="off" spellcheck="false" placeholder="全文检索 149 篇文章（标题、正文、标签）… 支持 ↑↓ 选择 / Enter 跳转">
+      <button type="button" class="ds-tool-btn" style="width:auto;height:26px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-search-results" id="ds-search-results">
+      <div style="padding:1.4rem;text-align:center;font-family:var(--ds-mono);font-size:.76rem;color:var(--ds-muted);">
+        输入关键词开始检索（如：拉康 / 漏洞 / eBPF / 存在主义 / Fuzz）
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dasein Interactive Terminal Overlay (Press `) -->
+<div class="ds-modal-backdrop" id="ds-cli-modal" role="dialog" aria-modal="true" aria-label="Dasein Terminal">
+  <div class="ds-modal">
+    <div class="ds-search-head" style="justify-content:space-between;padding:.65rem 1.1rem;">
+      <span style="font-family:var(--ds-mono);font-size:.74rem;color:#8f96a6;">
+        <span style="color:var(--ds-real)">●</span> dasein-sh — tty0 — ivoripuion.github.io
+      </span>
+      <button type="button" class="ds-tool-btn" style="width:auto;height:24px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-cli-out" id="ds-cli-out"></div>
+    <div class="ds-cli-in">
+      <span style="color:var(--ds-real)">cars<span style="color:var(--ds-sym)">@dasein</span>:~$</span>
+      <input type="text" class="ds-search-input" style="font-size:.84rem;" id="ds-cli-input" autocomplete="off" spellcheck="false" placeholder="输入 help 查看命令，如 search 拉康 / oracle / fx off / theme">
+    </div>
+  </div>
+</div>
+
+
+  <!-- Floating Cyber-Glass Mini Audio Dock -->
+  <div id="ds-music-dock" aria-label="Music Player">
+    <button type="button" id="ds-music-toggle" title="展开/收起音乐播放器">♪</button>
+    <div id="ds-global-aplayer"></div>
+  </div>
+
+  <script>
+    window.__DS_CONFIG__ = {
+      searchPath: "/search.xml",
+      searchBin: "/search.bin",
+      wasmUrl: "/wasm/dasein_core.wasm",
+      workerUrl: "/js/search-worker.js",
+      swUrl: "/sw.js",
+      musicJson: "/json/music.json",
+      postCount: 149,
+      root: "/"
+    };
+  </script>
+  <script defer src="/vendor/APlayer.min.js"></script>
+  <script defer src="/js/dasein.js"></script>
+  
+  
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?855d9db99474dd0e98e385c4b629eeee";
+      hm.async = true;
+      document.head.appendChild(hm);
+    })();
+  </script>
+  
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"right","width":190,"height":360},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body>
+</html>

@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -115,15 +116,15 @@
 <div class="ds-feed">
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card is-featured" data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2023/10/16/0day-1/" tabindex="-1">
-    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 1" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 1" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0xFA59</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
@@ -133,7 +134,7 @@
     </a>
 
     
-      <p class="ds-card-excerpt">Notes for chapter one 一些概念from 1.2： 静态反汇编工具汇编工具看到的PE文件中的地址都是文件偏移（文件地址），这个是文件在磁盘上存放的相对于文件开头的偏…</p>
+      <p class="ds-card-excerpt">Notes for chapter one 一些概念from 1.2： 静态反汇编工具汇编工具看到的PE文件中的地址都是文件偏移（文件地址），这个是文件在磁盘上存放的相对于文件开头的偏移。 装载基址：PE装载时的基地址，默认情况下（32位）： exe的装载基址：0x00400000 dll的装载基址：0x10000000 上述的基址可以通过编译选项…</p>
     
 
     <div class="ds-card-meta">
@@ -145,37 +146,7 @@
 
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2023/10/16/0day-11/" tabindex="-1">
-    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 11" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x31B8</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/10/16/0day-11/">
-      <h3 class="ds-card-title">note chapter 11</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">notes about 0day chapter 11 from 11.1 简单回顾（SEH结构体）： Dword:Next SEH Header（低地址） SEH链表指针 Dword…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-10-16</span>
-      <span>9.8k chars · 23m</span>
-    </div>
-  </div>
-</article>
-
-  
-    
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2023/10/16/0day-10/" tabindex="-1">
     <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 10" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -183,7 +154,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x334B</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
@@ -205,7 +176,37 @@
 
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-11/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 11" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x31B8</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-11/">
+      <h3 class="ds-card-title">note chapter 11</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about 0day chapter 11 from 11.1 简单回顾（SEH结构体）： Dword:Next SEH Header（低地址） SEH链表指针 Dword…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>9.8k chars · 23m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2023/10/16/0day-12/" tabindex="-1">
     <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 12" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -213,7 +214,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x3671</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
@@ -235,7 +236,7 @@
 
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2023/10/16/0day-13/" tabindex="-1">
     <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 13" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -243,7 +244,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x34DE</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
@@ -265,7 +266,7 @@
 
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2023/10/16/0day-14/" tabindex="-1">
     <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 14" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -273,7 +274,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x3997</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
@@ -295,37 +296,7 @@
 
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2023/10/16/0day-2/" tabindex="-1">
-    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 2" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0xF5A0</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/10/16/0day-2/">
-      <h3 class="ds-card-title">note chapter 2</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">notes about chapter 2 from 2.1 每一个C++类成员都有一个this指针，在win中，这个指针一般使用ecx进行保存： 2.2.1 expriment 这里…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-10-16</span>
-      <span>1.1k chars · 3m</span>
-    </div>
-  </div>
-</article>
-
-  
-    
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2023/10/16/0day-15/" tabindex="-1">
     <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 15" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -333,7 +304,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x3804</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
@@ -355,7 +326,37 @@
 
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-2/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 2" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xF5A0</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-2/">
+      <h3 class="ds-card-title">note chapter 2</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about chapter 2 from 2.1 每一个C++类成员都有一个this指针，在win中，这个指针一般使用ecx进行保存： 2.2.1 expriment 这里…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>1.1k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2023/10/16/0day-25/" tabindex="-1">
     <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 25" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -363,7 +364,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x998F</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
@@ -385,7 +386,7 @@
 
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2023/10/16/0day-3/" tabindex="-1">
     <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 3" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -393,7 +394,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0xF733</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
@@ -426,6 +427,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

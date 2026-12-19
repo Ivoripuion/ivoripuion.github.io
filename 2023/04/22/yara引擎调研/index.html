@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x35A6</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">yara引擎调研</h1>
       <div class="ds-post-meta">
@@ -209,8 +210,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#yara%E5%BC%95%E6%93%8E%E8%B0%83%E7%A0%94"><span class="toc-text">yara引擎调研</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%84%E5%88%99%E9%80%9A%E7%94%A8%E6%80%A7%E9%97%AE%E9%A2%98"><span class="toc-text">规则通用性问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E5%86%85%E5%B5%8C%E5%88%B0%E7%9B%B8%E5%BA%94%E7%9A%84%E4%BA%A7%E5%93%81%E5%BC%95%E6%93%8E%E4%B8%AD"><span class="toc-text">如何内嵌到相应的产品引擎中</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%91%BD%E4%BB%A4%E8%A1%8C%E8%B0%83%E7%94%A8%E7%BC%96%E8%AF%91%E5%A5%BD%E7%9A%84yara%E5%BC%95%E6%93%8E%E8%BF%9B%E8%A1%8C%E7%97%85%E6%AF%92%E6%89%AB%E6%8F%8F"><span class="toc-text">命令行调用编译好的yara引擎进行病毒扫描</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8yara-C-api%E6%9D%A5%E5%AE%9E%E7%8E%B0%E7%97%85%E6%AF%92%E6%89%AB%E6%8F%8F"><span class="toc-text">使用yara C api来实现病毒扫描</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%B3%95%E7%9A%84%E5%AF%B9%E6%AF%94"><span class="toc-text">两种方法的对比</span></a></li></ol></li></ol>
     </aside>
   
@@ -220,6 +221,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

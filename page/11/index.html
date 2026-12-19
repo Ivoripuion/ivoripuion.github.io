@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -110,7 +111,7 @@
 
 
 
-<!-- ACT III: ARCHIVE STREAM (BENTO GRID ⇄ HOVER-PREVIEW INDEX) -->
+<!-- ACT II: ARCHIVE STREAM (TRUE FULL-SITE REALM NAV + BENTO/INDEX SWITCHER) -->
 <section id="archive-stream" aria-label="Archive Stream">
   <div class="ds-sec-head">
     <h2 class="ds-sec-title">ARCHIVE PAGE // 011</h2>
@@ -118,13 +119,13 @@
   </div>
 
   <div class="ds-filter-bar">
-    <div class="ds-tabs" id="ds-filter-tabs">
-      <button type="button" class="ds-tab active" data-filter="ALL">ALL</button>
-      <button type="button" class="ds-tab" data-filter="SEC">SEC · 网安</button>
-      <button type="button" class="ds-tab" data-filter="PSY">PSY · 精神分析</button>
-      <button type="button" class="ds-tab" data-filter="PHI">PHI · 哲学</button>
-      <button type="button" class="ds-tab" data-filter="LOG">LOG · 随笔</button>
-    </div>
+    <nav class="ds-tabs" aria-label="Archive Realms">
+      <a class="ds-tab active" href="/#archive-stream">ALL · 全部 (149)</a>
+      <a class="ds-tab" data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+      <a class="ds-tab" data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+      <a class="ds-tab" data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+      <a class="ds-tab" href="/categories/">全部分类与标签 ↗</a>
+    </nav>
     <div class="ds-view-switch" id="ds-view-switch">
       <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
       <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
@@ -134,25 +135,85 @@
   <div class="ds-feed" id="ds-feed">
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/CVE.png">
-  <a class="ds-card-cover" href="/2023/10/16/CVE-2010-2883/" tabindex="-1">
-    <img src="/cover/CVE.png" alt="CVE-2010-2883分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card is-featured" data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
+  <a class="ds-card-cover" href="/2023/10/16/lab6/" tabindex="-1">
+    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab6" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xD01B</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x0766</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/CVE-2010-2883/">
-      <h3 class="ds-card-title">CVE-2010-2883分析</h3>
+    <a href="/2023/10/16/lab6/">
+      <h3 class="ds-card-title">恶意代码分析实战 Lab6</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">CVE-2010-2883分析 漏洞简述 漏洞成因：CoolType.dll库对 SING 表解析时调用了 strcat 函数，未对 uniqueName 字段的字符串长度进行检查，将…</p>
+      <p class="ds-card-excerpt">Lab6-1 Q1：在main函数调用的唯一子过程中发现的主要代码结构是什么？ 主要是对0x401000处的函数返回值进行一个if判断。 [ebp+var_4]存储的是0x401000函数的返回值，eax存储main函数得返回值，这里判断0x401000函数的返回值是否为0，是0则main的函数返回0，不是则返回1。 Q2：位于0x40105F的子…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>8.9k chars · 21m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
+  <a class="ds-card-cover" href="/2023/10/16/lab11/" tabindex="-1">
+    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab11" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x2C6A</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/lab11/">
+      <h3 class="ds-card-title">恶意代码分析实战 Lab11</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">Lab11-01 简要分析 程序的主要流程如下： get_dll_401080 函数提取TGAD资源节的内容，然后复制为msgina32.dll： set_reg_401000 函数将…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>2.2w chars · 51m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
+  <a class="ds-card-cover" href="/2023/10/16/lab7/" tabindex="-1">
+    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab7" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x08F9</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/lab7/">
+      <h3 class="ds-card-title">恶意代码分析实战 Lab7</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">Lab7-1 Q1：当计算机重启之后，这个程序如何保证它继续运行（达到持久化驻留） 创建一个Malservice的服务，并且该服务具有开机自启动的权限。 主函数简单跟一下： SERVI…</p>
     
 
     <div class="ds-card-meta">
@@ -164,270 +225,210 @@
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/CVE.png">
-  <a class="ds-card-cover" href="/2023/10/16/CVE-2017-11882%E5%88%86%E6%9E%90/" tabindex="-1">
-    <img src="/cover/CVE.png" alt="CVE-2017-11882分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
+  <a class="ds-card-cover" href="/2023/10/16/lab9/" tabindex="-1">
+    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab9" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x0F03</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x18B7</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/CVE-2017-11882%E5%88%86%E6%9E%90/">
-      <h3 class="ds-card-title">CVE-2017-11882分析</h3>
+    <a href="/2023/10/16/lab9/">
+      <h3 class="ds-card-title">恶意代码分析实战 Lab9</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">CVE-2017-11882分析 漏洞简述 漏洞成因：该漏洞出现在office的模块EQNEDT32.EXE中, 该模块为windows的公式编辑器, 使用OLE技术(对象链接与嵌入)…</p>
+      <p class="ds-card-excerpt">Lab 9-1 简要分析 函数主体分析 函数的主要流程分析如下： 程序执行时会判断有无参数，没有参数则会搜索注册表中的内容，若没有指定的注册表，则删除自身。 首先程序判断第一个参数，即…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>3.4w chars · 80m</span>
+      <span>2.1w chars · 50m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="LOG" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2023/10/16/2020-4-21/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="一道笔试题" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/memshell_test/" tabindex="-1">
+    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="内存马插件测试" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x07DE</span>
-        <span class="ds-badge log">[LOG] 随笔</span>
+        <span class="ds-hex">0x871D</span>
+        <span class="ds-badge sec">REAL · #云安全</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/2020-4-21/">
-      <h3 class="ds-card-title">一道笔试题</h3>
+    <a href="/2023/10/16/memshell_test/">
+      <h3 class="ds-card-title">内存马插件测试</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">前几天华为实习生的一道笔试题，可能是我投安全岗的原因，编程题比较简单，记录下：</p>
+      <p class="ds-card-excerpt">内存马插件测试文档 测试目的 使用腾讯云主机安全测试内存马检测情况，测试的范围包括在Java Web服务中注入内存马几类常见情况： 有文件落地型：通过上传并触发jsp在Web服务中注入…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>551 chars · 1m</span>
+      <span>5.3k chars · 13m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2026/11/27/The-Clinical-Case-in-Psychoanalysis/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="The Clinical Case in Psychoanalysis - A Lacanian Perspective" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/ms06-040%E5%88%86%E6%9E%90/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="ms06-040分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x1460</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0xB690</span>
+        <span class="ds-badge sec">REAL · #漏洞分析</span>
       </div>
       
     </div>
 
-    <a href="/2026/11/27/The-Clinical-Case-in-Psychoanalysis/">
-      <h3 class="ds-card-title">The Clinical Case in Psychoanalysis - A Lacanian Perspective</h3>
+    <a href="/2023/10/16/ms06-040%E5%88%86%E6%9E%90/">
+      <h3 class="ds-card-title">ms06-040分析</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">副扉页 The Clinical Case in Psychoanalysis explores the question of what makes a “case” in psyc…</p>
+      <p class="ds-card-excerpt">简要分析 漏洞点存在为netapi32.dll中的NetpwPathCanonicalize()导出函数，NetpwPathCanonicalize()是netapi32.dll的一个…</p>
     
 
     <div class="ds-card-meta">
-      <span>2026-11-27</span>
-      <span>5.0w chars · 120m</span>
+      <span>2023-10-16</span>
+      <span>3.2k chars · 8m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2026/07/10/note%E2%80%94%E2%80%94%E3%80%8A%E8%B6%85%E8%B6%8A%E7%A6%8F%E6%9F%AF%E3%80%8B/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="note——《超越福柯》" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/ms08-067%E5%88%86%E6%9E%90/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="ms08-067分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x50BD</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0x0FB5</span>
+        <span class="ds-badge sec">REAL · #漏洞分析</span>
       </div>
       
     </div>
 
-    <a href="/2026/07/10/note%E2%80%94%E2%80%94%E3%80%8A%E8%B6%85%E8%B6%8A%E7%A6%8F%E6%9F%AF%E3%80%8B/">
-      <h3 class="ds-card-title">note——《超越福柯》</h3>
+    <a href="/2023/10/16/ms08-067%E5%88%86%E6%9E%90/">
+      <h3 class="ds-card-title">ms08-067分析</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">第一部分：话语分析或意识形态批判？ 福柯的“话语分析”在批评圈是非常主流的，以至于有人认为它可以代替意识形态批判范式。 福柯分析话语： 话语概念 历史主义话语分析 为什么是话语？ 福柯…</p>
+      <p class="ds-card-excerpt">简要分析 漏洞在netapi32.dll中的导出函数NetpwNameCanonicalize的子函数CanonicalizePathName中。 CanonicalizePathNa…</p>
     
 
     <div class="ds-card-meta">
-      <span>2026-07-10</span>
-      <span>1.2w chars · 29m</span>
+      <span>2023-10-16</span>
+      <span>6.8k chars · 16m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2026/09/18/%E7%BB%A7%E7%BB%AD%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="继续聊聊杨景媛" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2023/10/16/noinfowp/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="noinfoleak" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x0F05</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0xD00D</span>
+        <span class="ds-badge sec">REAL · #漏洞分析</span>
       </div>
       
     </div>
 
-    <a href="/2026/09/18/%E7%BB%A7%E7%BB%AD%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B/">
-      <h3 class="ds-card-title">继续聊聊杨景媛</h3>
+    <a href="/2023/10/16/noinfowp/">
+      <h3 class="ds-card-title">noinfoleak</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">对杨景媛及其后续事情的批判往往会将其定义为后现代的猎巫行动——它们都是群体以绝对的正义之名，将具体的个人剥离出法律与理性的保护，用道德审判和集体暴力完成一场合法化私刑，展现了在互联网去…</p>
+      <p class="ds-card-excerpt">简要分析 漏洞存在在del这个函数，该函数将保存chunk的地址作为参数free掉： free之后没有置NULL，存在UAF漏洞。 而malloc的chunk最大为(127+1+8)#…</p>
     
 
     <div class="ds-card-meta">
-      <span>2026-09-18</span>
-      <span>1.0k chars · 2m</span>
+      <span>2023-10-16</span>
+      <span>6.2k chars · 15m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="LOG" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2026/08/02/%E7%AE%80%E5%8D%95%E8%81%8A%E8%81%8A%E4%B8%AD%E8%A5%BF%E5%9C%9F%E5%9C%B0%E8%A7%82%E7%9A%84%E5%B7%AE%E5%BC%82/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="简单聊聊中西土地观的差异" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp">
+  <a class="ds-card-cover" href="/2023/10/16/note20200611/" tabindex="-1">
+    <img src="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp" alt="note20200611" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xC01B</span>
-        <span class="ds-badge log">[LOG] 随笔</span>
+        <span class="ds-hex">0x75F5</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2026/08/02/%E7%AE%80%E5%8D%95%E8%81%8A%E8%81%8A%E4%B8%AD%E8%A5%BF%E5%9C%9F%E5%9C%B0%E8%A7%82%E7%9A%84%E5%B7%AE%E5%BC%82/">
-      <h3 class="ds-card-title">简单聊聊中西土地观的差异</h3>
+    <a href="/2023/10/16/note20200611/">
+      <h3 class="ds-card-title">note20200611</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">中国在两千多年前通过“礼崩乐坏”走向了世俗人文主义；而两希则在经历类似的危机后，走向了彻底的超验一神教。面对同样的文明困境，中国向大地扎根，西方则望向了彼岸。 两希文明的精神底层奠基于…</p>
+      <p class="ds-card-excerpt">notes about chapter 6 6.1 单项散列算法（hash） 不可逆运算。 MD5 原理 填充 填充消息使得其与448模512同余，即使本身已经满足长度也需要填充，填充…</p>
     
 
     <div class="ds-card-meta">
-      <span>2026-08-02</span>
-      <span>1.5k chars · 4m</span>
+      <span>2023-10-16</span>
+      <span>2.6k chars · 6m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2026/07/02/%E4%BB%8E%E2%80%98%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%E2%80%99%E8%AF%B4%E8%B5%B7/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="从‘恋与深空’说起" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp">
+  <a class="ds-card-cover" href="/2023/10/16/note20200629/" tabindex="-1">
+    <img src="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp" alt="note20200629" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x5959</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0x375E</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2026/07/02/%E4%BB%8E%E2%80%98%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%E2%80%99%E8%AF%B4%E8%B5%B7/">
-      <h3 class="ds-card-title">从‘恋与深空’说起</h3>
+    <a href="/2023/10/16/note20200629/">
+      <h3 class="ds-card-title">note20200629</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">以男性夜魔作为爱和欲望底色而建构出色情狂式爱恋结构、躲在面具后面的女性特质在面对可以永恒推延欲望满足的、极致物化形态的、向来已经死去的“男人”时，理所当然地会陷入由匮乏所驱动的、发源于…</p>
+      <p class="ds-card-excerpt">notes about chapter12 DLL注入 通过干预输入表处理过程加载目标DLL 输入表相关 输入函数调用 PE文件内部有一组数据结构，对应于被输入的DLL，每一个这样的结…</p>
     
 
     <div class="ds-card-meta">
-      <span>2026-07-02</span>
-      <span>1.2k chars · 3m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PSY" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2026/04/07/note%E2%80%94%E2%80%94Meat-or-How-to-Kill-Oedipus-in-Cyberspace/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="note——Meat (or How to Kill Oedipus in Cyberspace)" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0xD1B8</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
-      </div>
-      
-    </div>
-
-    <a href="/2026/04/07/note%E2%80%94%E2%80%94Meat-or-How-to-Kill-Oedipus-in-Cyberspace/">
-      <h3 class="ds-card-title">note——Meat (or How to Kill Oedipus in Cyberspace)</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">That fall, all that the Mission talked about was control: arms control, information control,…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2026-04-07</span>
-      <span>4.1w chars · 98m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PSY" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2026/03/23/%E6%AF%8D%E5%A5%B3%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BC%A0%E5%8A%9B/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="母女关系的张力" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0xB5A0</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
-      </div>
-      
-    </div>
-
-    <a href="/2026/03/23/%E6%AF%8D%E5%A5%B3%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BC%A0%E5%8A%9B/">
-      <h3 class="ds-card-title">母女关系的张力</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">主流对母女关系的分析往往会将母亲定义为一个失败的母亲大他者形象，着墨于母女的“共生幻想”以及“母女战争”。如沈玲在《双重凝视下母女形象的怪诞书写》试图从“凝视”与“动物意象”的隐喻入手…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2026-03-23</span>
-      <span>2.2k chars · 5m</span>
+      <span>2023-10-16</span>
+      <span>8.2k chars · 19m</span>
     </div>
   </div>
 </article>
@@ -446,6 +447,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

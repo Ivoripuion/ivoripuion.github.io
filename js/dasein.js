@@ -483,15 +483,16 @@
     const objetBtn = document.getElementById("ds-objet-a-btn");
     const w1 = document.getElementById("ds-knot-wave-1");
     const w2 = document.getElementById("ds-knot-wave-2");
-    const defaultCap = "点击中央 <i>a</i> 展开拓扑 · 点击三环进入领域";
+    const w3 = document.getElementById("ds-knot-wave-3");
+    const defaultCap = caption ? caption.innerHTML : "点击中央 <i>a</i> 展开拓扑 · 点击三环直达三界";
     const ringCaps = {
-      real: "REAL // 0-Day · 内核崩溃 · 拒绝符号化的断点 → 点击进入",
-      sym:  "SYMBOLIC // S₁→S₂ · 拉康 · 存在主义 · 大他者 → 点击进入",
-      img:  "IMAGINARY // i(a) · 镜像 · 流行文化与随笔 → 点击进入"
+      real: "REAL // 0-Day · 二进制逆向 · 内核与云安全 → 点击进入实在界",
+      sym:  "SYMBOLIC // S₁→S₂ · 拉康 · 存在主义 · 意识形态 → 点击进入象征界",
+      img:  "IMAGINARY // i(a) · 镜像认同 · 流行文化与随笔 → 点击进入想象界"
     };
 
     const fireShockwave = () => {
-      [w1, w2].forEach(w => {
+      [w1, w2, w3].forEach(w => {
         if (!w) return;
         w.classList.remove("fire");
         void w.getBoundingClientRect();
@@ -636,7 +637,7 @@
   });
 
   // --------------------------------------------------------------------------
-  // 9. Article Reading Room: Code Copy Button + Sticky TOC Scroll-Spy
+  // 9. Article Reading Room: Code Copy + Disassembler Addresses + RIP Call Stack TOC
   // --------------------------------------------------------------------------
   document.querySelectorAll(".ds-prose figure.highlight").forEach(fig => {
     const btn = document.createElement("button");
@@ -656,6 +657,15 @@
 
   const tocEl = document.getElementById("ds-toc");
   const proseEl = document.getElementById("ds-prose");
+  if (proseEl) {
+    // Assign virtual memory disassembly offsets (0x0010, 0x0030...) to headings, quotes, and code blocks
+    let vAddr = 0x1000;
+    proseEl.querySelectorAll(":scope > h2, :scope > h3, :scope > blockquote, :scope > figure.highlight").forEach(el => {
+      el.setAttribute("data-addr", "0x" + vAddr.toString(16).toUpperCase().padStart(4, "0"));
+      vAddr += el.tagName === "H2" ? 0x40 : 0x18;
+    });
+  }
+
   if (tocEl && proseEl) {
     const tocLinks = [...tocEl.querySelectorAll("a[href^='#']")];
     const headings = tocLinks.map(a => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
@@ -671,6 +681,35 @@
       window.addEventListener("scroll", spy, { passive: true });
       spy();
     }
+  }
+
+  // Interactive Redacted / Repression Reveal (Hover + Click Toggle + Cipher SFX)
+  document.querySelectorAll(".redacted").forEach(el => {
+    el.addEventListener("pointerenter", () => SFX.cipher());
+    el.addEventListener("click", () => {
+      el.classList.toggle("revealed");
+      SFX.tick(el.classList.contains("revealed") ? 1750 : 1150);
+    });
+  });
+
+  // Sein-zum-Tode Live Existential Time Telemetry (5-Decimal Year Progress)
+  const existText = document.getElementById("ds-exist-text");
+  const existFill = document.getElementById("ds-exist-fill");
+  const existGauge = document.getElementById("ds-exist-gauge");
+  if (existText && existFill) {
+    const tickExistence = () => {
+      const now = new Date();
+      const y = now.getFullYear();
+      const start = new Date(y, 0, 1).getTime();
+      const end = new Date(y + 1, 0, 1).getTime();
+      const pct = ((now.getTime() - start) / (end - start)) * 100;
+      const remDays = ((end - now.getTime()) / 86400000).toFixed(1);
+      existText.textContent = `${y} // ${pct.toFixed(5)}% ELAPSED`;
+      existFill.style.width = pct.toFixed(3) + "%";
+      if (existGauge) existGauge.title = `Sein-zum-Tode · 向死而在 // ${y} 年仅剩 ${remDays} 天`;
+    };
+    tickExistence();
+    setInterval(tickExistence, 150);
   }
 
   // --------------------------------------------------------------------------

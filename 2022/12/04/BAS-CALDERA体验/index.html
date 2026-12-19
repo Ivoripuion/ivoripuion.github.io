@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x88D5</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">BAS_CALDERA体验</h1>
       <div class="ds-post-meta">
@@ -227,8 +228,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#caldera%E8%AF%95%E7%94%A8"><span class="toc-text">caldera试用</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%80%E4%BB%8B"><span class="toc-text">简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%BB%93%E6%9E%84"><span class="toc-text">核心结构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#server%E7%AB%AF"><span class="toc-text">server端</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#agent%E7%AB%AF"><span class="toc-text">agent端</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B7%E4%BD%93%E5%8A%9F%E8%83%BD"><span class="toc-text">具体功能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#ability"><span class="toc-text">ability</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#adversary"><span class="toc-text">adversary</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#operation"><span class="toc-text">operation</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B6%E4%BB%96"><span class="toc-text">其他</span></a></li></ol></li></ol></li></ol>
     </aside>
   
@@ -238,6 +239,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

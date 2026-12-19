@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>想象界 · 镜像与随笔 | 米惜</title>
+  <meta name="description" content="安全工程师的个人博客，记录网络安全、二进制分析、精神分析与哲学阅读随笔">
+  <meta name="keywords" content="网络安全,二进制安全,漏洞分析,精神分析,拉康,哲学,博客">
+  <meta name="author" content="Ivoripuion">
+  <link rel="icon" href="/img/me.jpg">
+  <link rel="canonical" href="https://ivoripuion.github.io/realms/imaginary/index.html">
+  <script>
+    (function(){
+      var saved = localStorage.getItem('ds_theme');
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+      if (localStorage.getItem('ds_ring0') === '1') {
+        document.documentElement.setAttribute('data-ring0', '1');
+      }
+    })();
+  </script>
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/(music_data|lrc|vendor|wasm|live2dw|search\\..*|sw\\.js)*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+  <link rel="stylesheet" href="/vendor/APlayer.min.css">
+  <link rel="stylesheet" href="/css/dasein.css">
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body>
+  <div class="ds-bg-grid" aria-hidden="true"></div>
+  <canvas id="ds-shader" aria-hidden="true"></canvas>
+  <div class="ds-aurora" aria-hidden="true"></div>
+  <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
+  <div class="ds-scanline" aria-hidden="true"></div>
+  <div id="ds-progress" aria-hidden="true"></div>
+  <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
+
+  
+<aside class="ds-rail" aria-label="Primary Navigation">
+  <a class="ds-rail-brand" href="/" title="米惜 // 首页">
+    $<span>0x00</span>
+  </a>
+
+  <nav class="ds-rail-nav">
+    <a class="ds-rail-item " href="/" title="首页">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>INDEX</span>
+    </a>
+    <a class="ds-rail-item " href="/archives/" title="文章隧道">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+      <span>LOGS</span>
+    </a>
+    <a class="ds-rail-item active" href="/categories/" title="三界与分类">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><circle cx="8.5" cy="15" r="4.5"/><circle cx="15.5" cy="15" r="4.5"/></svg>
+      <span>REALMS</span>
+    </a>
+    <a class="ds-rail-item " href="/essay/" title="闲言碎语">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>ESSAY</span>
+    </a>
+    <a class="ds-rail-item " href="/music/" title="音乐馆">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>AUDIO</span>
+    </a>
+    <a class="ds-rail-item " href="/about/" title="主体档案">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+      <span>SUBJECT</span>
+    </a>
+    <a class="ds-rail-item " href="/link/" title="友人帐">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>PEERS</span>
+    </a>
+  </nav>
+
+  <div class="ds-rail-tools">
+    <button type="button" class="ds-tool-btn" data-open-search title="WASM 全文检索 (⌘K 或 /)">/</button>
+    <button type="button" class="ds-tool-btn btn-cli" data-open-cli title="Dasein 终端 & CrackMe (快捷键 `)">&gt;_</button>
+    <button type="button" class="ds-tool-btn" data-toggle-sfx title="开关 Web Audio 合成交互音效">SFX</button>
+    <button type="button" class="ds-tool-btn" data-toggle-theme title="切换 深渊/手稿 模式">◐</button>
+  </div>
+</aside>
+
+<header class="ds-mobile-bar">
+  <a href="/" style="font-family:var(--ds-mono);font-weight:800;letter-spacing:.1em;display:flex;align-items:center;gap:6px;">
+    <span style="color:var(--ds-real)">[ $ ]</span><span>米惜</span>
+  </a>
+  <div class="ds-mobile-links">
+    <a href="/archives/">LOGS</a>
+    <a href="/essay/">ESSAY</a>
+    <a href="/music/">AUDIO</a>
+    <a href="/about/">ABOUT</a>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-open-search>/</button>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-toggle-theme>◐</button>
+  </div>
+</header>
+
+
+  <div class="ds-main">
+    <main class="ds-container">
+      
+
+<section class="ds-page-hero">
+  <div class="ds-page-kicker">IMAGINARY // i(a) // MIRROR &amp; ESSAYS</div>
+  <h1 class="ds-page-title">想象界 · 镜像与随笔</h1>
+  <p class="ds-page-desc">社会热点解构、流行文化与剧本杀剖析、亲密关系、自我幻象凝视与日常杂谈。（共 35 篇 · 第 1 / 4 页）</p>
+</section>
+
+<div class="ds-filter-bar">
+  <nav class="ds-tabs" aria-label="Realm Switcher">
+    <a class="ds-tab" href="/#archive-stream">ALL · 全部 (149)</a>
+    <a class="ds-tab " data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+    <a class="ds-tab " data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+    <a class="ds-tab active" data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+    <a class="ds-tab" href="/categories/">全部标签 ↗</a>
+  </nav>
+  <div class="ds-view-switch" id="ds-view-switch">
+    <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
+    <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
+  </div>
+</div>
+
+<div class="ds-feed" id="ds-feed">
+  
+    
+<article class="ds-card is-featured" data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/12/14/%E8%AE%B8%E6%84%BF%E6%9C%BA%E5%90%8E%E7%9A%84%E8%8D%92%E6%BC%A0/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="许愿机后的荒漠" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xBC46</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/12/14/%E8%AE%B8%E6%84%BF%E6%9C%BA%E5%90%8E%E7%9A%84%E8%8D%92%E6%BC%A0/">
+      <h3 class="ds-card-title">许愿机后的荒漠</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">随着接连不断的SOTA模型的发布，“许愿机”式的大模型已经完全充盈了人们的生活：无缝平滑的能指链被空心的陈述主体无休止地抛出，快速回应着主体的要求——这也让后现代主体沉溺于转瞬即逝的享乐，并不断捕获下一个lathouse。对大模型的批评已经逐渐从“做得不够好，响应不够及时”而转向“做得太好，推进太快”，但这给人带来的并不仅仅是“模型取代人们职能”的…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-12-14</span>
+      <span>751 chars · 2m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/09/18/%E7%BB%A7%E7%BB%AD%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="继续聊聊杨景媛" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x0F05</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/09/18/%E7%BB%A7%E7%BB%AD%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B/">
+      <h3 class="ds-card-title">继续聊聊杨景媛</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">对杨景媛及其后续事情的批判往往会将其定义为后现代的猎巫行动——它们都是群体以绝对的正义之名，将具体的个人剥离出法律与理性的保护，用道德审判和集体暴力完成一场合法化私刑，展现了在互联网去…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-09-18</span>
+      <span>1.0k chars · 2m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/08/02/%E7%AE%80%E5%8D%95%E8%81%8A%E8%81%8A%E4%B8%AD%E8%A5%BF%E5%9C%9F%E5%9C%B0%E8%A7%82%E7%9A%84%E5%B7%AE%E5%BC%82/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="简单聊聊中西土地观的差异" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xC01B</span>
+        <span class="ds-badge phi">IMAGINARY · #随笔</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/08/02/%E7%AE%80%E5%8D%95%E8%81%8A%E8%81%8A%E4%B8%AD%E8%A5%BF%E5%9C%9F%E5%9C%B0%E8%A7%82%E7%9A%84%E5%B7%AE%E5%BC%82/">
+      <h3 class="ds-card-title">简单聊聊中西土地观的差异</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">中国在两千多年前通过“礼崩乐坏”走向了世俗人文主义；而两希则在经历类似的危机后，走向了彻底的超验一神教。面对同样的文明困境，中国向大地扎根，西方则望向了彼岸。 两希文明的精神底层奠基于…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-08-02</span>
+      <span>1.5k chars · 4m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/07/02/%E4%BB%8E%E2%80%98%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%E2%80%99%E8%AF%B4%E8%B5%B7/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="从‘恋与深空’说起" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x5959</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/07/02/%E4%BB%8E%E2%80%98%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%E2%80%99%E8%AF%B4%E8%B5%B7/">
+      <h3 class="ds-card-title">从‘恋与深空’说起</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">以男性夜魔作为爱和欲望底色而建构出色情狂式爱恋结构、躲在面具后面的女性特质在面对可以永恒推延欲望满足的、极致物化形态的、向来已经死去的“男人”时，理所当然地会陷入由匮乏所驱动的、发源于…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-07-02</span>
+      <span>1.2k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/05/18/%E4%B9%9F%E8%AE%B8%E5%A4%B1%E8%B4%A5%EF%BC%8C%E4%B9%9F%E8%AE%B8%E6%9B%B4%E5%A4%9A%EF%BC%9A%E5%85%B3%E4%BA%8Eexo-king/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="也许失败，也许更多：关于EXO King" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x4E6A</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/05/18/%E4%B9%9F%E8%AE%B8%E5%A4%B1%E8%B4%A5%EF%BC%8C%E4%B9%9F%E8%AE%B8%E6%9B%B4%E5%A4%9A%EF%BC%9A%E5%85%B3%E4%BA%8Eexo-king/">
+      <h3 class="ds-card-title">也许失败，也许更多：关于EXO King</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">EXO King是教科书式的回溯性建构的事件：一个云南工人的偶然出镜，在AIGC技术的加持与数百万网民的共创中，被塑造成了K-pop历史上“被资本抹杀的第13人”。这是一次注定失败的解…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-05-18</span>
+      <span>1.1k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/03/23/%E6%AF%8D%E5%A5%B3%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BC%A0%E5%8A%9B/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="母女关系的张力" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xB5A0</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/03/23/%E6%AF%8D%E5%A5%B3%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BC%A0%E5%8A%9B/">
+      <h3 class="ds-card-title">母女关系的张力</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">主流对母女关系的分析往往会将母亲定义为一个失败的母亲大他者形象，着墨于母女的“共生幻想”以及“母女战争”。如沈玲在《双重凝视下母女形象的怪诞书写》试图从“凝视”与“动物意象”的隐喻入手…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-03-23</span>
+      <span>2.2k chars · 5m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/11/22/%E7%88%B1%E7%9A%84%E5%B9%BB%E6%83%B3/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="爱的幻想" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xC2CE</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/11/22/%E7%88%B1%E7%9A%84%E5%B9%BB%E6%83%B3/">
+      <h3 class="ds-card-title">爱的幻想</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">爱的一种定义是“爱是给予你所没有的东西”，人们对这句话的解读往往是将东西在所指的层面上进行的：父母对孩子的爱就体现他很忙没有时间但是依然会选择花时间来陪伴孩子——时间成了切实的缺失的东…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-11-22</span>
+      <span>1.3k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/10/13/%E8%81%8A%E8%81%8A%E6%9C%8D%E7%BE%8E%E5%BD%B9/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="聊聊服美役" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x0371</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/10/13/%E8%81%8A%E8%81%8A%E6%9C%8D%E7%BE%8E%E5%BD%B9/">
+      <h3 class="ds-card-title">聊聊服美役</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">通俗理解的“服美役”即“女性为了符合社会主流的‘美’的标准，而投入大量时间、金钱与精力进行各种美容、瘦身、医美等行为”也许可以从《规训与惩罚》中引出，即社会中对于女性身体标准的需求的共…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-10-13</span>
+      <span>1.3k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/08/04/%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B%E4%B8%80%E4%BA%8B/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="聊聊杨景媛一事" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x9E50</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/08/04/%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B%E4%B8%80%E4%BA%8B/">
+      <h3 class="ds-card-title">聊聊杨景媛一事</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">对杨景媛事件的主要批判会将其包装为“辱女狂欢”，批判者们认为在法律和规范的“表象”之下隐藏着对女性侮辱的秘辛，并通过假设“想必侮辱”的男性“主动式被动”地陷入同样的“侮辱”之中——批判…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-08-04</span>
+      <span>1.4k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/07/22/%E8%81%8A%E8%81%8A%E6%80%A7%E8%87%AA%E7%94%B1/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="聊聊性自由" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x3ADF</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/07/22/%E8%81%8A%E8%81%8A%E6%80%A7%E8%87%AA%E7%94%B1/">
+      <h3 class="ds-card-title">聊聊性自由</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">从“性压抑”到“性自由”，“性”这个词语本身似乎早已化身为一个主人能指——通过预设一个空洞的、无根的能指，来获得一系列的后续有关“性”的知识，当人们一而再再而三地为“性自由”呐喊、为“…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-07-22</span>
+      <span>1.7k chars · 4m</span>
+    </div>
+  </div>
+</article>
+
+  
+</div>
+
+
+  <nav class="ds-pagination" aria-label="Pagination">
+    <span class="page-number current">1</span><a class="page-number" href="/realms/imaginary/page/2/">2</a><a class="page-number" href="/realms/imaginary/page/3/">3</a><a class="page-number" href="/realms/imaginary/page/4/">4</a><a class="extend next" rel="next" href="/realms/imaginary/page/2/">NEXT →</a>
+  </nav>
+
+
+    </main>
+
+    <footer class="ds-footer">
+      <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
+      <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
+    </footer>
+  </div>
+
+  <!-- Raycast-Grade Local Search Command Palette (⌘K or /) -->
+<div class="ds-modal-backdrop" id="ds-search-modal" role="dialog" aria-modal="true" aria-label="Full-Text Search">
+  <div class="ds-modal">
+    <div class="ds-search-head">
+      <span style="font-family:var(--ds-mono);color:var(--ds-sym);font-size:.82rem;">SEARCH://</span>
+      <input type="text" class="ds-search-input" id="ds-search-input" autocomplete="off" spellcheck="false" placeholder="全文检索 149 篇文章（标题、正文、标签）… 支持 ↑↓ 选择 / Enter 跳转">
+      <button type="button" class="ds-tool-btn" style="width:auto;height:26px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-search-results" id="ds-search-results">
+      <div style="padding:1.4rem;text-align:center;font-family:var(--ds-mono);font-size:.76rem;color:var(--ds-muted);">
+        输入关键词开始检索（如：拉康 / 漏洞 / eBPF / 存在主义 / Fuzz）
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dasein Interactive Terminal Overlay (Press `) -->
+<div class="ds-modal-backdrop" id="ds-cli-modal" role="dialog" aria-modal="true" aria-label="Dasein Terminal">
+  <div class="ds-modal">
+    <div class="ds-search-head" style="justify-content:space-between;padding:.65rem 1.1rem;">
+      <span style="font-family:var(--ds-mono);font-size:.74rem;color:#8f96a6;">
+        <span style="color:var(--ds-real)">●</span> dasein-sh — tty0 — ivoripuion.github.io
+      </span>
+      <button type="button" class="ds-tool-btn" style="width:auto;height:24px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-cli-out" id="ds-cli-out"></div>
+    <div class="ds-cli-in">
+      <span style="color:var(--ds-real)">cars<span style="color:var(--ds-sym)">@dasein</span>:~$</span>
+      <input type="text" class="ds-search-input" style="font-size:.84rem;" id="ds-cli-input" autocomplete="off" spellcheck="false" placeholder="输入 help 查看命令，如 search 拉康 / oracle / fx off / theme">
+    </div>
+  </div>
+</div>
+
+
+  <!-- Floating Cyber-Glass Mini Audio Dock -->
+  <div id="ds-music-dock" aria-label="Music Player">
+    <button type="button" id="ds-music-toggle" title="展开/收起音乐播放器">♪</button>
+    <div id="ds-global-aplayer"></div>
+  </div>
+
+  <script>
+    window.__DS_CONFIG__ = {
+      searchPath: "/search.xml",
+      searchBin: "/search.bin",
+      wasmUrl: "/wasm/dasein_core.wasm",
+      workerUrl: "/js/search-worker.js",
+      swUrl: "/sw.js",
+      musicJson: "/json/music.json",
+      postCount: 149,
+      root: "/"
+    };
+  </script>
+  <script defer src="/vendor/APlayer.min.js"></script>
+  <script defer src="/js/dasein.js"></script>
+  
+  
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?855d9db99474dd0e98e385c4b629eeee";
+      hm.async = true;
+      document.head.appendChild(hm);
+    })();
+  </script>
+  
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"right","width":190,"height":360},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body>
+</html>

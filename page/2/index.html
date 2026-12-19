@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -110,7 +111,7 @@
 
 
 
-<!-- ACT III: ARCHIVE STREAM (BENTO GRID ⇄ HOVER-PREVIEW INDEX) -->
+<!-- ACT II: ARCHIVE STREAM (TRUE FULL-SITE REALM NAV + BENTO/INDEX SWITCHER) -->
 <section id="archive-stream" aria-label="Archive Stream">
   <div class="ds-sec-head">
     <h2 class="ds-sec-title">ARCHIVE PAGE // 02</h2>
@@ -118,13 +119,13 @@
   </div>
 
   <div class="ds-filter-bar">
-    <div class="ds-tabs" id="ds-filter-tabs">
-      <button type="button" class="ds-tab active" data-filter="ALL">ALL</button>
-      <button type="button" class="ds-tab" data-filter="SEC">SEC · 网安</button>
-      <button type="button" class="ds-tab" data-filter="PSY">PSY · 精神分析</button>
-      <button type="button" class="ds-tab" data-filter="PHI">PHI · 哲学</button>
-      <button type="button" class="ds-tab" data-filter="LOG">LOG · 随笔</button>
-    </div>
+    <nav class="ds-tabs" aria-label="Archive Realms">
+      <a class="ds-tab active" href="/#archive-stream">ALL · 全部 (149)</a>
+      <a class="ds-tab" data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+      <a class="ds-tab" data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+      <a class="ds-tab" data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+      <a class="ds-tab" href="/categories/">全部分类与标签 ↗</a>
+    </nav>
     <div class="ds-view-switch" id="ds-view-switch">
       <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
       <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
@@ -134,59 +135,119 @@
   <div class="ds-feed" id="ds-feed">
     
       
-<article class="ds-card " data-domain="LOG" data-cover="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp">
-  <a class="ds-card-cover" href="/2020/05/20/%E6%8C%87%E4%BB%A4%E6%9B%BF%E6%8D%A2%E6%8A%80%E5%B7%A7/" tabindex="-1">
-    <img src="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp" alt="指令替换技巧" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card is-featured" data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/03/23/%E6%AF%8D%E5%A5%B3%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BC%A0%E5%8A%9B/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="母女关系的张力" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xBDB2</span>
-        <span class="ds-badge log">[LOG] 随笔</span>
+        <span class="ds-hex">0xB5A0</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
       </div>
       
     </div>
 
-    <a href="/2020/05/20/%E6%8C%87%E4%BB%A4%E6%9B%BF%E6%8D%A2%E6%8A%80%E5%B7%A7/">
-      <h3 class="ds-card-title">指令替换技巧</h3>
+    <a href="/2026/03/23/%E6%AF%8D%E5%A5%B3%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BC%A0%E5%8A%9B/">
+      <h3 class="ds-card-title">母女关系的张力</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">指令替换技巧 from 《加密与解密》 功能 指令 机器码 指令长度(byte) 替换1字节 nop 90 1 替换2字节 nop nop 90 90 1 1 替换2字节 mov ed…</p>
+      <p class="ds-card-excerpt">主流对母女关系的分析往往会将母亲定义为一个失败的母亲大他者形象，着墨于母女的“共生幻想”以及“母女战争”。如沈玲在《双重凝视下母女形象的怪诞书写》试图从“凝视”与“动物意象”的隐喻入手，将母女关系简化为前俄狄浦斯时期的二元绞缠；何亮与吕慧芸在《近年来女性电影中“失父”家庭的母女伦理审视》将失父家庭的母女关系概括为“对立、错位、共生”三种伦理困境；杨…</p>
     
 
     <div class="ds-card-meta">
-      <span>2020-05-20</span>
-      <span>622 chars · 1m</span>
+      <span>2026-03-23</span>
+      <span>2.2k chars · 5m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E6%B5%81%E6%B0%93%E5%8F%99%E4%BA%8B.webp">
-  <a class="ds-card-cover" href="/2025/04/08/%E6%9C%89%E5%85%B3%E3%80%8A%E6%B5%81%E6%B0%93%E5%8F%99%E4%BA%8B%E3%80%8B/" tabindex="-1">
-    <img src="/cover/%E6%B5%81%E6%B0%93%E5%8F%99%E4%BA%8B.webp" alt="有关《流氓叙事》" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/02/26/ai-for-CVE-2025-6218/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="ai for CVE-2025-6218" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x90E2</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0x45DA</span>
+        <span class="ds-badge sec">REAL · #pwn</span>
       </div>
       
     </div>
 
-    <a href="/2025/04/08/%E6%9C%89%E5%85%B3%E3%80%8A%E6%B5%81%E6%B0%93%E5%8F%99%E4%BA%8B%E3%80%8B/">
-      <h3 class="ds-card-title">有关《流氓叙事》</h3>
+    <a href="/2026/02/26/ai-for-CVE-2025-6218/">
+      <h3 class="ds-card-title">ai for CVE-2025-6218</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">剧本杀《流氓叙事》的核心宗旨在于“追寻真理”，通过流氓一样的“虚假叙事”去得到要不断接近的“真理”，这里的悖论似乎非常明显——只有通过“谎言”才能得到的“真理”，通过新造的“谎言”打破…</p>
+      <p class="ds-card-excerpt">漏洞原理 一个逻辑处理错误导致的目录穿越漏洞，原理就是在处理路径时如果遇到了空格就直接跳过然后直接返回给解压的最终路径。 几个问题： 为什么没有空格就不会触发这个漏洞？ 修复的方案是什…</p>
     
 
     <div class="ds-card-meta">
-      <span>2025-04-08</span>
+      <span>2026-02-26</span>
+      <span>5.4k chars · 13m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E6%8B%89%E5%BA%B7%E8%AE%BA%E7%96%AF%E7%8B%82.webp">
+  <a class="ds-card-cover" href="/2026/01/14/LACAN-ON-MADNESS-MADNESS-YES-YOU-CAN-T/" tabindex="-1">
+    <img src="/cover/%E6%8B%89%E5%BA%B7%E8%AE%BA%E7%96%AF%E7%8B%82.webp" alt="LACAN ON MADNESS: MADNESS, YES YOU CAN&#39;T" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xC3AC</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/01/14/LACAN-ON-MADNESS-MADNESS-YES-YOU-CAN-T/">
+      <h3 class="ds-card-title">LACAN ON MADNESS: MADNESS, YES YOU CAN&#39;T</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">半题页 This new collection of essays by distinguished international scholars and clinicians wil…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-01-14</span>
+      <span>61.0w chars · 1453m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/11/22/%E7%88%B1%E7%9A%84%E5%B9%BB%E6%83%B3/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="爱的幻想" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xC2CE</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/11/22/%E7%88%B1%E7%9A%84%E5%B9%BB%E6%83%B3/">
+      <h3 class="ds-card-title">爱的幻想</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">爱的一种定义是“爱是给予你所没有的东西”，人们对这句话的解读往往是将东西在所指的层面上进行的：父母对孩子的爱就体现他很忙没有时间但是依然会选择花时间来陪伴孩子——时间成了切实的缺失的东…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-11-22</span>
       <span>1.3k chars · 3m</span>
     </div>
   </div>
@@ -194,240 +255,180 @@
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2022/03/07/%E6%81%B6%E6%84%8F%E8%BF%9B%E7%A8%8B%E7%89%B9%E5%BE%81%E6%8F%90%E5%8F%96%E6%9D%82%E8%B0%88/" tabindex="-1">
-    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="恶意进程特征提取杂谈" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E7%A0%94%E8%AE%A8%E7%8F%AD%E5%9B%9B.webp">
+  <a class="ds-card-cover" href="/2025/11/13/Seminar%E2%85%A3/" tabindex="-1">
+    <img src="/cover/%E7%A0%94%E8%AE%A8%E7%8F%AD%E5%9B%9B.webp" alt="SeminarⅣ" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x14CE</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x6449</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2022/03/07/%E6%81%B6%E6%84%8F%E8%BF%9B%E7%A8%8B%E7%89%B9%E5%BE%81%E6%8F%90%E5%8F%96%E6%9D%82%E8%B0%88/">
-      <h3 class="ds-card-title">恶意进程特征提取杂谈</h3>
+    <a href="/2025/11/13/Seminar%E2%85%A3/">
+      <h3 class="ds-card-title">SeminarⅣ</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">恶意进程特征提取 前段时间在做Linux系统下恶意进程扫描的相关工作，简单来说就是对进程内存进行正则匹配，然后将匹配到的进程揪出来，简化版本的代码如下： 进程内存特征的提取本质上和 病…</p>
+      <p class="ds-card-excerpt">导读 1-5 第一部分讨论的主要内容是“客体缺失的理论化”： 什么是缺失的客体； 三种类型的缺失以及它们的发展性展开； “恐惧症”和“恋物癖”中缺失的客体； 客体关系理论的人的思想：童…</p>
     
 
     <div class="ds-card-meta">
-      <span>2022-03-07</span>
-      <span>6.0k chars · 14m</span>
+      <span>2025-11-13</span>
+      <span>1.1w chars · 26m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E5%90%8E%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89.webp">
-  <a class="ds-card-cover" href="/2023/12/06/%E6%8B%89%E5%BA%B7%E4%B8%8E%E5%90%8E%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89/" tabindex="-1">
-    <img src="/cover/%E5%90%8E%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89.webp" alt="拉康与后女性主义" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E7%BB%9D%E5%AF%B9%E5%8F%8D%E5%86%B2.webp">
+  <a class="ds-card-cover" href="/2025/10/30/note-%E3%80%8A%E7%BB%9D%E5%AF%B9%E5%8F%8D%E5%86%B2%E3%80%8B/" tabindex="-1">
+    <img src="/cover/%E7%BB%9D%E5%AF%B9%E5%8F%8D%E5%86%B2.webp" alt="note-《绝对反冲》" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xC2A3</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0x46AC</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/12/06/%E6%8B%89%E5%BA%B7%E4%B8%8E%E5%90%8E%E5%A5%B3%E6%80%A7%E4%B8%BB%E4%B9%89/">
-      <h3 class="ds-card-title">拉康与后女性主义</h3>
+    <a href="/2025/10/30/note-%E3%80%8A%E7%BB%9D%E5%AF%B9%E5%8F%8D%E5%86%B2%E3%80%8B/">
+      <h3 class="ds-card-title">note-《绝对反冲》</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">前言 feminism发展大致有三阶段： 女权主义：女性争取基本的权利，比如受教育权、选举权等。 女性主义：相比于法律上的权利，这个阶段的女性争取的是思想上的权利。 后女性主义：更关注…</p>
+      <p class="ds-card-excerpt">导言 “毫无疑问这里有块骨头” 列宁引用的恩格斯的主张：唯物主义会随着每一项新的科学发现而改变其形式。因此对恩格斯唯物主义的修正并非“修正主义”而正是马克思主义的要求。 绝对反冲的概念…</p>
     
 
     <div class="ds-card-meta">
-      <span>2023-12-06</span>
-      <span>4.0k chars · 9m</span>
+      <span>2025-10-30</span>
+      <span>3.4k chars · 8m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/%E8%A5%BF%E7%93%9C%E4%B9%A6.webp">
-  <a class="ds-card-cover" href="/2023/11/01/%E3%80%8A%E8%A5%BF%E7%93%9C%E4%B9%A6%E3%80%8B%E7%AC%94%E8%AE%B0/" tabindex="-1">
-    <img src="/cover/%E8%A5%BF%E7%93%9C%E4%B9%A6.webp" alt="《西瓜书》笔记" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/10/13/%E8%81%8A%E8%81%8A%E6%9C%8D%E7%BE%8E%E5%BD%B9/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="聊聊服美役" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x4195</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x0371</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
       </div>
       
     </div>
 
-    <a href="/2023/11/01/%E3%80%8A%E8%A5%BF%E7%93%9C%E4%B9%A6%E3%80%8B%E7%AC%94%E8%AE%B0/">
-      <h3 class="ds-card-title">《西瓜书》笔记</h3>
+    <a href="/2025/10/13/%E8%81%8A%E8%81%8A%E6%9C%8D%E7%BE%8E%E5%BD%B9/">
+      <h3 class="ds-card-title">聊聊服美役</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">绪论 基本术语 将$D&amp;#x3D;{x_1,x_2,…,x_m}$定义为包含m个实例的数据集，每个实例$x_i$为包含d个属性描述，即$x_i&amp;#x3D;{x_{i1};x_{i2};…</p>
+      <p class="ds-card-excerpt">通俗理解的“服美役”即“女性为了符合社会主流的‘美’的标准，而投入大量时间、金钱与精力进行各种美容、瘦身、医美等行为”也许可以从《规训与惩罚》中引出，即社会中对于女性身体标准的需求的共…</p>
     
 
     <div class="ds-card-meta">
-      <span>2023-11-01</span>
-      <span>181 chars · 1m</span>
+      <span>2025-10-13</span>
+      <span>1.3k chars · 3m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="LOG" data-cover="/cover/%E4%BF%A1%E6%81%AF%E9%9A%90%E8%97%8F.webp">
-  <a class="ds-card-cover" href="/2023/10/16/%E4%B8%80%E7%A7%8D%E5%9F%BA%E4%BA%8EPE%E6%96%87%E4%BB%B6%E7%9A%84%E4%BF%A1%E6%81%AF%E9%9A%90%E8%97%8F%E6%96%B9%E6%B3%95%E7%9A%84%E7%A0%94%E7%A9%B6%E4%B8%8E%E5%AE%9E%E7%8E%B0/" tabindex="-1">
-    <img src="/cover/%E4%BF%A1%E6%81%AF%E9%9A%90%E8%97%8F.webp" alt="一种基于PE文件的信息隐藏方法的研究与实现（信息隐藏相关）" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/08/04/%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B%E4%B8%80%E4%BA%8B/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="聊聊杨景媛一事" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xB43D</span>
-        <span class="ds-badge log">[LOG] 随笔</span>
+        <span class="ds-hex">0x9E50</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/%E4%B8%80%E7%A7%8D%E5%9F%BA%E4%BA%8EPE%E6%96%87%E4%BB%B6%E7%9A%84%E4%BF%A1%E6%81%AF%E9%9A%90%E8%97%8F%E6%96%B9%E6%B3%95%E7%9A%84%E7%A0%94%E7%A9%B6%E4%B8%8E%E5%AE%9E%E7%8E%B0/">
-      <h3 class="ds-card-title">一种基于PE文件的信息隐藏方法的研究与实现（信息隐藏相关）</h3>
+    <a href="/2025/08/04/%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B%E4%B8%80%E4%BA%8B/">
+      <h3 class="ds-card-title">聊聊杨景媛一事</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">研读文献————一种基于PE文件的信息隐藏方法的研究与实现（信息隐藏相关） 研究原因 目前在信息隐藏方面研究最深入成果最丰富的是基于图像的信息隐藏技术而对文本图形动画视频等其他多媒体中…</p>
+      <p class="ds-card-excerpt">对杨景媛事件的主要批判会将其包装为“辱女狂欢”，批判者们认为在法律和规范的“表象”之下隐藏着对女性侮辱的秘辛，并通过假设“想必侮辱”的男性“主动式被动”地陷入同样的“侮辱”之中——批判…</p>
     
 
     <div class="ds-card-meta">
-      <span>2023-10-16</span>
-      <span>5.2k chars · 12m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PHI" data-cover="/cover/%E4%B8%AD%E5%9B%BD%E5%B7%AB%E6%9C%AF%E5%AF%BC%E8%AE%BA.webp">
-  <a class="ds-card-cover" href="/2025/02/03/%E4%B8%AD%E5%9B%BD%E5%B7%AB%E6%9C%AF%E5%AF%BC%E8%AE%BA/" tabindex="-1">
-    <img src="/cover/%E4%B8%AD%E5%9B%BD%E5%B7%AB%E6%9C%AF%E5%AF%BC%E8%AE%BA.webp" alt="中国巫术导论" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x89CF</span>
-        <span class="ds-badge phi">[PHI] 哲学</span>
-      </div>
-      
-    </div>
-
-    <a href="/2025/02/03/%E4%B8%AD%E5%9B%BD%E5%B7%AB%E6%9C%AF%E5%AF%BC%E8%AE%BA/">
-      <h3 class="ds-card-title">中国巫术导论</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">巫术研究综述 巫术概述 定义相关 巫术的定义很困难：因为在不同的背景下巫术都是不一样的（所指），巫术背景是很模糊的。 广义上：巫术是超自然力量或神秘力量相关的行为，通常被视为一种特殊能…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2025-02-03</span>
-      <span>1.6k chars · 4m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E5%A5%B3%E6%80%A7%E9%99%B7%E5%85%A5%E9%82%AA%E6%95%99.webp">
-  <a class="ds-card-cover" href="/2025/03/22/%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9C%E7%B2%BE%E8%8B%B1%E5%A5%B3%E6%80%A7%E2%80%9D%E4%BC%9A%E9%99%B7%E5%85%A5%E7%81%B5%E4%BF%AE%E9%82%AA%E6%95%99%E9%99%B7%E9%98%B1%EF%BC%9F/" tabindex="-1">
-    <img src="/cover/%E5%A5%B3%E6%80%A7%E9%99%B7%E5%85%A5%E9%82%AA%E6%95%99.webp" alt="为什么“精英女性”会陷入灵修/邪教陷阱？" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0xA7DA</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
-      </div>
-      
-    </div>
-
-    <a href="/2025/03/22/%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9C%E7%B2%BE%E8%8B%B1%E5%A5%B3%E6%80%A7%E2%80%9D%E4%BC%9A%E9%99%B7%E5%85%A5%E7%81%B5%E4%BF%AE%E9%82%AA%E6%95%99%E9%99%B7%E9%98%B1%EF%BC%9F/">
-      <h3 class="ds-card-title">为什么“精英女性”会陷入灵修/邪教陷阱？</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">接受过优质高等教育的“精英女性”陷入邪教&amp;#x2F;灵修陷阱的现象并非偶然，而是癔症结构在象征界断裂处与 伪大他者 必然的共舞——这场舞蹈以欲望的错位投射为旋律、以符号暴力的循环再生产…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2025-03-22</span>
-      <span>3.5k chars · 8m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E6%AD%BB%E5%B9%BB.webp">
-  <a class="ds-card-cover" href="/2023/12/09/%E4%B8%BB%E4%BD%93%E4%BB%8E%E5%88%86%E8%A3%82%E4%B8%AD%E9%86%92%E6%9D%A5/" tabindex="-1">
-    <img src="/cover/%E6%AD%BB%E5%B9%BB.webp" alt="主体在分裂中醒来——以《死者在幻夜中醒来》为例" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x632F</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/12/09/%E4%B8%BB%E4%BD%93%E4%BB%8E%E5%88%86%E8%A3%82%E4%B8%AD%E9%86%92%E6%9D%A5/">
-      <h3 class="ds-card-title">主体在分裂中醒来——以《死者在幻夜中醒来》为例</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">世界的缝合点 玩家在游玩《死者在幻夜中醒来》（后文以《死幻》简写）时最重要的一个环节的就是发现世界的分裂，将世界A以$W_1$表示，世界B用$W_2$表示，世界分裂就可以表示为： $\…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-12-09</span>
-      <span>1.9k chars · 5m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PHI" data-cover="/cover/%E4%BA%94%E6%9C%AF%E5%8D%A0%E5%8D%9C.webp">
-  <a class="ds-card-cover" href="/2023/11/19/%E4%BA%94%E6%9C%AF%E5%8D%A0%E5%8D%9C%E5%85%A8%E4%B9%A6/" tabindex="-1">
-    <img src="/cover/%E4%BA%94%E6%9C%AF%E5%8D%A0%E5%8D%9C.webp" alt="五术占卜全书" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0xF2CA</span>
-        <span class="ds-badge phi">[PHI] 哲学</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/11/19/%E4%BA%94%E6%9C%AF%E5%8D%A0%E5%8D%9C%E5%85%A8%E4%B9%A6/">
-      <h3 class="ds-card-title">五术占卜全书</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">序 这里依旧是以欲望为出发点的，继承了佛教的一些思想，即生命就是一团永恒的欲望。本书将人欲分为“金钱、生命、色情、名声、贪欲”，其实也就是“拜物教、终极关怀、菲勒斯原乐、象征关系、他者…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-11-19</span>
+      <span>2025-08-04</span>
       <span>1.4k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/07/22/%E8%81%8A%E8%81%8A%E6%80%A7%E8%87%AA%E7%94%B1/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="聊聊性自由" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x3ADF</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/07/22/%E8%81%8A%E8%81%8A%E6%80%A7%E8%87%AA%E7%94%B1/">
+      <h3 class="ds-card-title">聊聊性自由</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">从“性压抑”到“性自由”，“性”这个词语本身似乎早已化身为一个主人能指——通过预设一个空洞的、无根的能指，来获得一系列的后续有关“性”的知识，当人们一而再再而三地为“性自由”呐喊、为“…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-07-22</span>
+      <span>1.7k chars · 4m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2025/07/15/%E4%BD%BF%E7%94%A8io-uring%E9%80%83%E9%81%BF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B-%E9%92%88%E5%AF%B9%E6%80%A7%E7%9A%84%E6%A3%80%E6%B5%8B/" tabindex="-1">
+    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="使用io_uring逃避安全检测&amp;针对性的检测" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x2FEE</span>
+        <span class="ds-badge sec">REAL · #随笔</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/07/15/%E4%BD%BF%E7%94%A8io-uring%E9%80%83%E9%81%BF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B-%E9%92%88%E5%AF%B9%E6%80%A7%E7%9A%84%E6%A3%80%E6%B5%8B/">
+      <h3 class="ds-card-title">使用io_uring逃避安全检测&amp;针对性的检测</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">背景 ARMO 研究团队近日披露 Linux 运行时安全工具存在重大缺陷，证实 io_uring 接口可使 rootkit 绕过常规监控方案，包括 Falco、Tetragon 等等在…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-07-15</span>
+      <span>9.9k chars · 24m</span>
     </div>
   </div>
 </article>
@@ -446,6 +447,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

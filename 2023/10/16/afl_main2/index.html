@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x0F88</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">afl-fuzz.c细节分析之perform_dry_run函数分析</h1>
       <div class="ds-post-meta">
@@ -424,9 +425,9 @@
 
     <nav class="ds-post-nav" aria-label="Post Navigation">
       
-        <a class="ds-nav-card" href="/2023/10/16/afl-fuzz_main/">
+        <a class="ds-nav-card" href="/2023/10/16/afl_main3/">
           <div class="ds-nav-dir">← NEWER ENTRY</div>
-          <div class="ds-nav-title">afl-fuzz.c main函数简单流程</div>
+          <div class="ds-nav-title">afl-fuzz.c细节分析之主循环分析</div>
         </a>
       
 
@@ -440,8 +441,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#afl-fuzz-c%E7%BB%86%E8%8A%82%E5%88%86%E6%9E%90%E4%B9%8Bperform-dry-run%E5%87%BD%E6%95%B0%E5%88%86%E6%9E%90"><span class="toc-text">afl-fuzz.c细节分析之perform_dry_run函数分析</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#calibrate-case%E5%87%BD%E6%95%B0%E5%88%86%E6%9E%90"><span class="toc-text">calibrate_case函数分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#init-forkserver-%E7%B2%97%E6%9E%90"><span class="toc-text">init_forkserver()粗析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#write-to-testcase%E5%87%BD%E6%95%B0%E5%88%86%E6%9E%90"><span class="toc-text">write_to_testcase函数分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#run-target%E5%87%BD%E6%95%B0%E5%88%86%E6%9E%90"><span class="toc-text">run_target函数分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#count-bytes%E5%87%BD%E6%95%B0%E5%88%86%E6%9E%90"><span class="toc-text">count_bytes函数分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#has-new-bits%E5%87%BD%E6%95%B0%E5%88%86%E6%9E%90"><span class="toc-text">has_new_bits函数分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#update-bitmap-score%E5%87%BD%E6%95%B0%E5%88%86%E6%9E%90"><span class="toc-text">update_bitmap_score函数分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#classify-counts%E5%87%BD%E6%95%B0%E5%88%86%E6%9E%90"><span class="toc-text">classify_counts函数分析</span></a></li></ol></li></ol>
     </aside>
   
@@ -451,6 +452,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

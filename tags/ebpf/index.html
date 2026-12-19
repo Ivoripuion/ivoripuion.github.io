@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -115,15 +116,15 @@
 <div class="ds-feed">
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card is-wide" data-domain="REAL" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2025/07/15/%E4%BD%BF%E7%94%A8io-uring%E9%80%83%E9%81%BF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B-%E9%92%88%E5%AF%B9%E6%80%A7%E7%9A%84%E6%A3%80%E6%B5%8B/" tabindex="-1">
-    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="使用io_uring逃避安全检测&amp;针对性的检测" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="使用io_uring逃避安全检测&amp;针对性的检测" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x2FEE</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #随笔</span>
       </div>
       
     </div>
@@ -133,7 +134,7 @@
     </a>
 
     
-      <p class="ds-card-excerpt">背景 ARMO 研究团队近日披露 Linux 运行时安全工具存在重大缺陷，证实 io_uring 接口可使 rootkit 绕过常规监控方案，包括 Falco、Tetragon 等等在…</p>
+      <p class="ds-card-excerpt">背景 ARMO 研究团队近日披露 Linux 运行时安全工具存在重大缺陷，证实 io_uring 接口可使 rootkit 绕过常规监控方案，包括 Falco、Tetragon 等等在内的主流工具均无法检测利用该机制的攻击行为。并且 ARMO 团队也开源了基于 io_uring 的 rookit 工具——Curing： https://github…</p>
     
 
     <div class="ds-card-meta">
@@ -145,7 +146,7 @@
 
   
     
-<article class="ds-card " data-domain="SEC" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
   <a class="ds-card-cover" href="/2025/04/08/ssl%E6%98%8E%E6%96%87%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86%E6%96%B9%E6%A1%88/" tabindex="-1">
     <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="ssl明文信息采集方案" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -153,7 +154,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0xB5C2</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #随笔</span>
       </div>
       
     </div>
@@ -182,6 +183,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

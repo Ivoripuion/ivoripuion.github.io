@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -110,7 +111,7 @@
 
 
 
-<!-- ACT III: ARCHIVE STREAM (BENTO GRID ⇄ HOVER-PREVIEW INDEX) -->
+<!-- ACT II: ARCHIVE STREAM (TRUE FULL-SITE REALM NAV + BENTO/INDEX SWITCHER) -->
 <section id="archive-stream" aria-label="Archive Stream">
   <div class="ds-sec-head">
     <h2 class="ds-sec-title">ARCHIVE PAGE // 04</h2>
@@ -118,13 +119,13 @@
   </div>
 
   <div class="ds-filter-bar">
-    <div class="ds-tabs" id="ds-filter-tabs">
-      <button type="button" class="ds-tab active" data-filter="ALL">ALL</button>
-      <button type="button" class="ds-tab" data-filter="SEC">SEC · 网安</button>
-      <button type="button" class="ds-tab" data-filter="PSY">PSY · 精神分析</button>
-      <button type="button" class="ds-tab" data-filter="PHI">PHI · 哲学</button>
-      <button type="button" class="ds-tab" data-filter="LOG">LOG · 随笔</button>
-    </div>
+    <nav class="ds-tabs" aria-label="Archive Realms">
+      <a class="ds-tab active" href="/#archive-stream">ALL · 全部 (149)</a>
+      <a class="ds-tab" data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+      <a class="ds-tab" data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+      <a class="ds-tab" data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+      <a class="ds-tab" href="/categories/">全部分类与标签 ↗</a>
+    </nav>
     <div class="ds-view-switch" id="ds-view-switch">
       <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
       <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
@@ -134,300 +135,300 @@
   <div class="ds-feed" id="ds-feed">
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/wiz_cer.webp">
-  <a class="ds-card-cover" href="/2025/05/08/Wiz-CTF-shared/" tabindex="-1">
-    <img src="/cover/wiz_cer.webp" alt="WIZ CTF shared" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card is-featured" data-domain="REAL" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/03/15/win-fuzz-note/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="win_fuzz_note" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x5BC7</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x8950</span>
+        <span class="ds-badge sec">REAL · #安全技术</span>
       </div>
       
     </div>
 
-    <a href="/2025/05/08/Wiz-CTF-shared/">
-      <h3 class="ds-card-title">WIZ CTF shared</h3>
+    <a href="/2025/03/15/win-fuzz-note/">
+      <h3 class="ds-card-title">win_fuzz_note</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">发现WIZ举办了个在线的CTF比赛，下班回家玩了下，链接如下： https://www.cloudhuntinggames.com/ Challenge 1 发现日志里有不少的存在包含…</p>
+      <p class="ds-card-excerpt">编译dynamorio x86&amp;#x2F;x64 编译的时候将告警转换为报错的取消：在Makefile搜索 /WX 改成 /WX- 。 编译winafl 编译时候因为cmake限制报错，修改cmake版本最小需要即可，比如： 测试 测试代码：</p>
     
 
     <div class="ds-card-meta">
-      <span>2025-05-08</span>
-      <span>1.4w chars · 34m</span>
+      <span>2025-03-15</span>
+      <span>637 chars · 2m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/Windiows%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2025/03/20/win-kernel-exp-1/" tabindex="-1">
-    <img src="/cover/Windiows%E5%AE%89%E5%85%A8.webp" alt="win_kernel_exp_1" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/deeplearning.webp">
+  <a class="ds-card-cover" href="/2025/02/16/note-ResNet/" tabindex="-1">
+    <img src="/cover/deeplearning.webp" alt="note-ResNet" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xF501</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x17E1</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2025/03/20/win-kernel-exp-1/">
-      <h3 class="ds-card-title">win_kernel_exp_1</h3>
+    <a href="/2025/02/16/note-ResNet/">
+      <h3 class="ds-card-title">note-ResNet</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">环境配置 首先将目标机器调成debug模式： 用COM pipe串行端口配置双机调试。 在目标机器上配置好HEVD驱动后有个坑，windbg里的HEVD的符号表必须配置 C:\proj…</p>
+      <p class="ds-card-excerpt">工作：使用参差学习网络来让使得训练深的网络比之前容易得多。 问题：当网络特别深，梯度要么爆炸要么消失。 传统的解决办法： 权重在随机初始化的时候设置适中一点 在中间加一些BN，使得校验…</p>
     
 
     <div class="ds-card-meta">
-      <span>2025-03-20</span>
-      <span>2.2w chars · 53m</span>
+      <span>2025-02-16</span>
+      <span>528 chars · 1m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/Windiows%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2025/05/13/win-kernel-exp-2/" tabindex="-1">
-    <img src="/cover/Windiows%E5%AE%89%E5%85%A8.webp" alt="win-kernel-exp-2" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/deeplearning.webp">
+  <a class="ds-card-cover" href="/2025/02/16/note-AlexNet/" tabindex="-1">
+    <img src="/cover/deeplearning.webp" alt="note-AlexNet" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xF048</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x8D9B</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2025/05/13/win-kernel-exp-2/">
-      <h3 class="ds-card-title">win-kernel-exp-2</h3>
+    <a href="/2025/02/16/note-AlexNet/">
+      <h3 class="ds-card-title">note-AlexNet</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">栈溢出在win10x64的讨论 poc： 触发的函数还是老样子：</p>
+      <p class="ds-card-excerpt">AlexNet是深度学习的奠基论文，在此之前整个工业&amp;#x2F;学术界都是在做无监督学习，但是AlexNet结论是即便我们专注于有标号的数据，只要参数足够多，还是能赢无监督学习。 架构…</p>
     
 
     <div class="ds-card-meta">
-      <span>2025-05-13</span>
-      <span>2.6k chars · 6m</span>
+      <span>2025-02-16</span>
+      <span>423 chars · 1m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/cover/what-is-sex.webp">
-  <a class="ds-card-cover" href="/2026/10/20/what-is-sex/" tabindex="-1">
-    <img src="/cover/what-is-sex.webp" alt="What Is Sex? —— Alenka Zupančič" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/deeplearning.webp">
+  <a class="ds-card-cover" href="/2025/02/14/Attention-is-all-you-need-%E9%98%85%E8%AF%BB/" tabindex="-1">
+    <img src="/cover/deeplearning.webp" alt="Attention is all you need 阅读" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xE2E7</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0x18F2</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2026/10/20/what-is-sex/">
-      <h3 class="ds-card-title">What Is Sex? —— Alenka Zupančič</h3>
+    <a href="/2025/02/14/Attention-is-all-you-need-%E9%98%85%E8%AF%BB/">
+      <h3 class="ds-card-title">Attention is all you need 阅读</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">丛书前言 A short circuit occurs when there is a faulty connection in the network—faulty, of cour…</p>
+      <p class="ds-card-excerpt">一个应用场景：Attention is all you need提出来的Transformer模型最经典的案例就是翻译以及当下最火的生成式语言。 传统的RNN等神经网络模型都是 编码器…</p>
     
 
     <div class="ds-card-meta">
-      <span>2026-10-20</span>
-      <span>23.8w chars · 567m</span>
+      <span>2025-02-14</span>
+      <span>1.3k chars · 3m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/Windiows%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2025/03/17/tinyIns-note/" tabindex="-1">
-    <img src="/cover/Windiows%E5%AE%89%E5%85%A8.webp" alt="tinyIns_note" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E4%BA%92%E8%81%94%E7%BD%91%E5%A5%B3%E6%9D%83%E4%B8%BB%E4%B9%89.webp">
+  <a class="ds-card-cover" href="/2025/02/09/%E3%80%8A%E7%BD%91%E7%BB%9C%E5%A5%B3%E6%9D%83%E4%B8%BB%E4%B9%89%E2%80%94%E2%80%94%E9%81%93%E5%BE%B7%E6%89%B9%E5%88%A4%E5%A6%82%E4%BD%95%E6%B2%A6%E4%B8%BA%E7%88%B6%E6%9D%83%E5%88%B6%E7%9A%84%E6%B6%A6%E6%BB%91%E5%89%82%E3%80%8B/" tabindex="-1">
+    <img src="/cover/%E4%BA%92%E8%81%94%E7%BD%91%E5%A5%B3%E6%9D%83%E4%B8%BB%E4%B9%89.webp" alt="《互联网女权主义：道德批判如何沦为父权制的润滑剂》" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x27C0</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0xEADF</span>
+        <span class="ds-badge psy">SYMBOLIC · #理论笔记</span>
       </div>
       
     </div>
 
-    <a href="/2025/03/17/tinyIns-note/">
-      <h3 class="ds-card-title">tinyIns_note</h3>
+    <a href="/2025/02/09/%E3%80%8A%E7%BD%91%E7%BB%9C%E5%A5%B3%E6%9D%83%E4%B8%BB%E4%B9%89%E2%80%94%E2%80%94%E9%81%93%E5%BE%B7%E6%89%B9%E5%88%A4%E5%A6%82%E4%BD%95%E6%B2%A6%E4%B8%BA%E7%88%B6%E6%9D%83%E5%88%B6%E7%9A%84%E6%B6%A6%E6%BB%91%E5%89%82%E3%80%8B/">
+      <h3 class="ds-card-title">《互联网女权主义：道德批判如何沦为父权制的润滑剂》</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">TinyInst建立在自定义调试器之上。调试器通过监视目标进程的事件，例如加载模块、命中断点、引发异常等，实现对目标程序的完全访问和控制，进而实现插桩和覆盖率收集等功能。如果指定了目标…</p>
+      <p class="ds-card-excerpt">当反抗成为帮凶 当某女权主义影评人激烈抨击《漂白》中“虐女”场景的视觉剥削在社交平台遭受热议，《漂白》这部影视作品被推上批判的刑台而登上热搜榜，真正的赢家不是女性主体，而是资本与父权合…</p>
     
 
     <div class="ds-card-meta">
-      <span>2025-03-17</span>
-      <span>451 chars · 1m</span>
+      <span>2025-02-09</span>
+      <span>1.7k chars · 4m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/cover/Seminar1.webp">
-  <a class="ds-card-cover" href="/2024/02/16/Seminar-%E2%85%A0/" tabindex="-1">
-    <img src="/cover/Seminar1.webp" alt="Seminar-Ⅰ" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E4%B8%AD%E5%9B%BD%E5%B7%AB%E6%9C%AF%E5%AF%BC%E8%AE%BA.webp">
+  <a class="ds-card-cover" href="/2025/02/03/%E4%B8%AD%E5%9B%BD%E5%B7%AB%E6%9C%AF%E5%AF%BC%E8%AE%BA/" tabindex="-1">
+    <img src="/cover/%E4%B8%AD%E5%9B%BD%E5%B7%AB%E6%9C%AF%E5%AF%BC%E8%AE%BA.webp" alt="中国巫术导论" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x64E5</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0x89CF</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2024/02/16/Seminar-%E2%85%A0/">
-      <h3 class="ds-card-title">Seminar-Ⅰ</h3>
+    <a href="/2025/02/03/%E4%B8%AD%E5%9B%BD%E5%B7%AB%E6%9C%AF%E5%AF%BC%E8%AE%BA/">
+      <h3 class="ds-card-title">中国巫术导论</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">序言 科学主义的一元论是一种人们不愿把握复杂问题的结果，而弗洛伊德并没有认可这种前提或者其他什么前提，他关注偶然的事实。 我们是用概念理解世界的，这个概念也并非出自经验，而是语言。因此…</p>
+      <p class="ds-card-excerpt">巫术研究综述 巫术概述 定义相关 巫术的定义很困难：因为在不同的背景下巫术都是不一样的（所指），巫术背景是很模糊的。 广义上：巫术是超自然力量或神秘力量相关的行为，通常被视为一种特殊能…</p>
     
 
     <div class="ds-card-meta">
-      <span>2024-02-16</span>
-      <span>1.4w chars · 33m</span>
+      <span>2025-02-03</span>
+      <span>1.6k chars · 4m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E7%A0%94%E8%AE%A8%E7%8F%AD%E5%9B%9B.webp">
-  <a class="ds-card-cover" href="/2025/11/13/Seminar%E2%85%A3/" tabindex="-1">
-    <img src="/cover/%E7%A0%94%E8%AE%A8%E7%8F%AD%E5%9B%9B.webp" alt="SeminarⅣ" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/02/02/%E9%80%83%E7%A6%BB%E5%8E%9F%E7%94%9F%E5%AE%B6%E5%BA%AD%E5%B9%B6%E9%9D%9E%E5%A5%B3%E6%80%A7%E5%8F%B2%E8%AF%97/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="逃离原生家庭并非女性史诗" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x6449</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0x3B21</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
       </div>
       
     </div>
 
-    <a href="/2025/11/13/Seminar%E2%85%A3/">
-      <h3 class="ds-card-title">SeminarⅣ</h3>
+    <a href="/2025/02/02/%E9%80%83%E7%A6%BB%E5%8E%9F%E7%94%9F%E5%AE%B6%E5%BA%AD%E5%B9%B6%E9%9D%9E%E5%A5%B3%E6%80%A7%E5%8F%B2%E8%AF%97/">
+      <h3 class="ds-card-title">逃离原生家庭并非女性史诗</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">导读 1-5 第一部分讨论的主要内容是“客体缺失的理论化”： 什么是缺失的客体； 三种类型的缺失以及它们的发展性展开； “恐惧症”和“恋物癖”中缺失的客体； 客体关系理论的人的思想：童…</p>
+      <p class="ds-card-excerpt">当现在的女性主义者将“逃离原生家庭”塑造为专属于女性的史诗时，殊不知这种叙事本身已沦为父权制与资本主义合谋的意识形态陷阱，当倒置的父权主义被装饰为女性主义、真实的无产者的困境被偷换成可…</p>
     
 
     <div class="ds-card-meta">
-      <span>2025-11-13</span>
-      <span>1.1w chars · 26m</span>
+      <span>2025-02-02</span>
+      <span>1.2k chars · 3m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E6%8B%89%E5%BA%B7%E4%B8%B4%E5%BA%8A%E5%88%86%E6%9E%90%E5%AF%BC%E8%AE%BA.webp">
-  <a class="ds-card-cover" href="/2023/09/21/note%E2%80%94%E2%80%94%E3%80%8A%E6%8B%89%E5%BA%B7%E6%B4%BE%E4%B8%B4%E5%BA%8A%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90%E5%AF%BC%E8%AE%BA%E3%80%8B/" tabindex="-1">
-    <img src="/cover/%E6%8B%89%E5%BA%B7%E4%B8%B4%E5%BA%8A%E5%88%86%E6%9E%90%E5%AF%BC%E8%AE%BA.webp" alt="note——《拉康派临床精神分析导论》" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E7%9B%B8%E5%AD%A6%E5%85%A5%E9%97%A8.webp">
+  <a class="ds-card-cover" href="/2025/01/28/%E7%9B%B8%E5%AD%A6%E5%85%A5%E9%97%A8/" tabindex="-1">
+    <img src="/cover/%E7%9B%B8%E5%AD%A6%E5%85%A5%E9%97%A8.webp" alt="相学入门" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x5810</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0x4FBE</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/09/21/note%E2%80%94%E2%80%94%E3%80%8A%E6%8B%89%E5%BA%B7%E6%B4%BE%E4%B8%B4%E5%BA%8A%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90%E5%AF%BC%E8%AE%BA%E3%80%8B/">
-      <h3 class="ds-card-title">note——《拉康派临床精神分析导论》</h3>
+    <a href="/2025/01/28/%E7%9B%B8%E5%AD%A6%E5%85%A5%E9%97%A8/">
+      <h3 class="ds-card-title">相学入门</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">序言 在临床上，医生们更加关心的是具体病例中直接遇到的分析家的欲望、象征界、对象a之类的，而非文学探讨里的一些纯理论内容。本书介绍了一些基本概念：三界理论；需要和要求；爱；幻想；原乐；…</p>
+      <p class="ds-card-excerpt">面相 部位 性质 该看的年龄 好&amp;#x2F;坏的 男 女 额 智慧 15-30 喜光泽、饱满、高；宽：利于事业；窄：安静在家 标准高：四指；高则指挥高；不足则冲动，容易极端 标准：三指…</p>
     
 
     <div class="ds-card-meta">
-      <span>2023-09-21</span>
-      <span>4.0w chars · 96m</span>
+      <span>2025-01-28</span>
+      <span>973 chars · 2m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2023/10/16/sqlInjec_note/" tabindex="-1">
-    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="SQL Inject" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/01/20/%E8%81%8A%E8%81%8A%E5%8C%96%E5%A6%86/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="聊聊化妆" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x4BCF</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0xF40D</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/sqlInjec_note/">
-      <h3 class="ds-card-title">SQL Inject</h3>
+    <a href="/2025/01/20/%E8%81%8A%E8%81%8A%E5%8C%96%E5%A6%86/">
+      <h3 class="ds-card-title">聊聊化妆</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">有关SQL注入 查看开发者使用哪种查询 ?id&amp;#x3D;1’–+ ?id&amp;#x3D;1–+ ?id&amp;#x3D;1’)–+ ?id&amp;#x3D;1”)–+ ?id&amp;#x3D;1”))-+…</p>
+      <p class="ds-card-excerpt">男性和女性面对化妆后自己的态度往往是不同的： 男性：这不是我； 女性：这才是我； 这种态度的不同我们可以用精神分析理论简单地进行分析：被象征界抛弃的女性只能通过带着面具的方式来装饰自己…</p>
     
 
     <div class="ds-card-meta">
-      <span>2023-10-16</span>
-      <span>697 chars · 2m</span>
+      <span>2025-01-20</span>
+      <span>1.0k chars · 2m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2025/04/08/ssl%E6%98%8E%E6%96%87%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86%E6%96%B9%E6%A1%88/" tabindex="-1">
-    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="ssl明文信息采集方案" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2025/01/16/%E8%AF%AD%E6%B3%95%E6%B7%B7%E6%B7%86%E6%BC%8F%E6%B4%9E/" tabindex="-1">
+    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="语法混淆漏洞" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xB5C2</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0xCF7B</span>
+        <span class="ds-badge sec">REAL · #pwn</span>
       </div>
       
     </div>
 
-    <a href="/2025/04/08/ssl%E6%98%8E%E6%96%87%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86%E6%96%B9%E6%A1%88/">
-      <h3 class="ds-card-title">ssl明文信息采集方案</h3>
+    <a href="/2025/01/16/%E8%AF%AD%E6%B3%95%E6%B7%B7%E6%B7%86%E6%BC%8F%E6%B4%9E/">
+      <h3 class="ds-card-title">语法混淆漏洞</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">三种常见的ssl&amp;#x2F;tls用户态的库： OpenSSL BoringSSL GnuTLS hook的实现细节 在OpenSSL场景下，需要用到的uprobe： SSL_read…</p>
+      <p class="ds-card-excerpt">语法混淆漏洞：指系统中的两个或多个组件因语法规则的模糊或不一致而以不同方式解释同一输入时所发生的现象。 文件上传漏洞的经典案例 在 HTML 表单中上传文件时，即 enctype=&amp;q…</p>
     
 
     <div class="ds-card-meta">
-      <span>2025-04-08</span>
-      <span>6.4k chars · 15m</span>
+      <span>2025-01-16</span>
+      <span>1.8k chars · 4m</span>
     </div>
   </div>
 </article>
@@ -446,6 +447,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

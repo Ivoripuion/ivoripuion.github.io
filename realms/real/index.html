@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>实在界 · 漏洞与底层 | 米惜</title>
+  <meta name="description" content="安全工程师的个人博客，记录网络安全、二进制分析、精神分析与哲学阅读随笔">
+  <meta name="keywords" content="网络安全,二进制安全,漏洞分析,精神分析,拉康,哲学,博客">
+  <meta name="author" content="Ivoripuion">
+  <link rel="icon" href="/img/me.jpg">
+  <link rel="canonical" href="https://ivoripuion.github.io/realms/real/index.html">
+  <script>
+    (function(){
+      var saved = localStorage.getItem('ds_theme');
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+      if (localStorage.getItem('ds_ring0') === '1') {
+        document.documentElement.setAttribute('data-ring0', '1');
+      }
+    })();
+  </script>
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/(music_data|lrc|vendor|wasm|live2dw|search\\..*|sw\\.js)*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+  <link rel="stylesheet" href="/vendor/APlayer.min.css">
+  <link rel="stylesheet" href="/css/dasein.css">
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body>
+  <div class="ds-bg-grid" aria-hidden="true"></div>
+  <canvas id="ds-shader" aria-hidden="true"></canvas>
+  <div class="ds-aurora" aria-hidden="true"></div>
+  <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
+  <div class="ds-scanline" aria-hidden="true"></div>
+  <div id="ds-progress" aria-hidden="true"></div>
+  <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
+
+  
+<aside class="ds-rail" aria-label="Primary Navigation">
+  <a class="ds-rail-brand" href="/" title="米惜 // 首页">
+    $<span>0x00</span>
+  </a>
+
+  <nav class="ds-rail-nav">
+    <a class="ds-rail-item " href="/" title="首页">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>INDEX</span>
+    </a>
+    <a class="ds-rail-item " href="/archives/" title="文章隧道">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+      <span>LOGS</span>
+    </a>
+    <a class="ds-rail-item active" href="/categories/" title="三界与分类">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><circle cx="8.5" cy="15" r="4.5"/><circle cx="15.5" cy="15" r="4.5"/></svg>
+      <span>REALMS</span>
+    </a>
+    <a class="ds-rail-item " href="/essay/" title="闲言碎语">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>ESSAY</span>
+    </a>
+    <a class="ds-rail-item " href="/music/" title="音乐馆">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>AUDIO</span>
+    </a>
+    <a class="ds-rail-item " href="/about/" title="主体档案">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+      <span>SUBJECT</span>
+    </a>
+    <a class="ds-rail-item " href="/link/" title="友人帐">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>PEERS</span>
+    </a>
+  </nav>
+
+  <div class="ds-rail-tools">
+    <button type="button" class="ds-tool-btn" data-open-search title="WASM 全文检索 (⌘K 或 /)">/</button>
+    <button type="button" class="ds-tool-btn btn-cli" data-open-cli title="Dasein 终端 & CrackMe (快捷键 `)">&gt;_</button>
+    <button type="button" class="ds-tool-btn" data-toggle-sfx title="开关 Web Audio 合成交互音效">SFX</button>
+    <button type="button" class="ds-tool-btn" data-toggle-theme title="切换 深渊/手稿 模式">◐</button>
+  </div>
+</aside>
+
+<header class="ds-mobile-bar">
+  <a href="/" style="font-family:var(--ds-mono);font-weight:800;letter-spacing:.1em;display:flex;align-items:center;gap:6px;">
+    <span style="color:var(--ds-real)">[ $ ]</span><span>米惜</span>
+  </a>
+  <div class="ds-mobile-links">
+    <a href="/archives/">LOGS</a>
+    <a href="/essay/">ESSAY</a>
+    <a href="/music/">AUDIO</a>
+    <a href="/about/">ABOUT</a>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-open-search>/</button>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-toggle-theme>◐</button>
+  </div>
+</header>
+
+
+  <div class="ds-main">
+    <main class="ds-container">
+      
+
+<section class="ds-page-hero">
+  <div class="ds-page-kicker">REAL // 0x00 // SECURITY &amp; BINARY</div>
+  <h1 class="ds-page-title">实在界 · 漏洞与底层</h1>
+  <p class="ds-page-desc">0-Day 漏洞分析、二进制逆向、内核利用、Fuzzing、云安全与拒绝被协议收编的系统断点。（共 76 篇 · 第 1 / 8 页）</p>
+</section>
+
+<div class="ds-filter-bar">
+  <nav class="ds-tabs" aria-label="Realm Switcher">
+    <a class="ds-tab" href="/#archive-stream">ALL · 全部 (149)</a>
+    <a class="ds-tab active" data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+    <a class="ds-tab " data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+    <a class="ds-tab " data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+    <a class="ds-tab" href="/categories/">全部标签 ↗</a>
+  </nav>
+  <div class="ds-view-switch" id="ds-view-switch">
+    <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
+    <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
+  </div>
+</div>
+
+<div class="ds-feed" id="ds-feed">
+  
+    
+<article class="ds-card is-featured" data-domain="REAL" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/02/26/ai-for-CVE-2025-6218/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="ai for CVE-2025-6218" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x45DA</span>
+        <span class="ds-badge sec">REAL · #pwn</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/02/26/ai-for-CVE-2025-6218/">
+      <h3 class="ds-card-title">ai for CVE-2025-6218</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">漏洞原理 一个逻辑处理错误导致的目录穿越漏洞，原理就是在处理路径时如果遇到了空格就直接跳过然后直接返回给解压的最终路径。 几个问题： 为什么没有空格就不会触发这个漏洞？ 修复的方案是什么？ 简单分析 核心的路径校验分几个阶段： 在提取路径的函数中上来就会进行一次对 /../ 这类子串的去除： debug \..\..\AppData\Roaming…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-02-26</span>
+      <span>5.4k chars · 13m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2025/07/15/%E4%BD%BF%E7%94%A8io-uring%E9%80%83%E9%81%BF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B-%E9%92%88%E5%AF%B9%E6%80%A7%E7%9A%84%E6%A3%80%E6%B5%8B/" tabindex="-1">
+    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="使用io_uring逃避安全检测&amp;针对性的检测" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x2FEE</span>
+        <span class="ds-badge sec">REAL · #随笔</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/07/15/%E4%BD%BF%E7%94%A8io-uring%E9%80%83%E9%81%BF%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B-%E9%92%88%E5%AF%B9%E6%80%A7%E7%9A%84%E6%A3%80%E6%B5%8B/">
+      <h3 class="ds-card-title">使用io_uring逃避安全检测&amp;针对性的检测</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">背景 ARMO 研究团队近日披露 Linux 运行时安全工具存在重大缺陷，证实 io_uring 接口可使 rootkit 绕过常规监控方案，包括 Falco、Tetragon 等等在…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-07-15</span>
+      <span>9.9k chars · 24m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/Windiows%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2025/05/13/win-kernel-exp-2/" tabindex="-1">
+    <img src="/cover/Windiows%E5%AE%89%E5%85%A8.webp" alt="win-kernel-exp-2" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xF048</span>
+        <span class="ds-badge sec">REAL · #Windows</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/05/13/win-kernel-exp-2/">
+      <h3 class="ds-card-title">win-kernel-exp-2</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">栈溢出在win10x64的讨论 poc： 触发的函数还是老样子：</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-05-13</span>
+      <span>2.6k chars · 6m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/wiz_cer.webp">
+  <a class="ds-card-cover" href="/2025/05/08/Wiz-CTF-shared/" tabindex="-1">
+    <img src="/cover/wiz_cer.webp" alt="WIZ CTF shared" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x5BC7</span>
+        <span class="ds-badge sec">REAL · #云安全</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/05/08/Wiz-CTF-shared/">
+      <h3 class="ds-card-title">WIZ CTF shared</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">发现WIZ举办了个在线的CTF比赛，下班回家玩了下，链接如下： https://www.cloudhuntinggames.com/ Challenge 1 发现日志里有不少的存在包含…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-05-08</span>
+      <span>1.4w chars · 34m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2025/04/08/ssl%E6%98%8E%E6%96%87%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86%E6%96%B9%E6%A1%88/" tabindex="-1">
+    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="ssl明文信息采集方案" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xB5C2</span>
+        <span class="ds-badge sec">REAL · #随笔</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/04/08/ssl%E6%98%8E%E6%96%87%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86%E6%96%B9%E6%A1%88/">
+      <h3 class="ds-card-title">ssl明文信息采集方案</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">三种常见的ssl&amp;#x2F;tls用户态的库： OpenSSL BoringSSL GnuTLS hook的实现细节 在OpenSSL场景下，需要用到的uprobe： SSL_read…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-04-08</span>
+      <span>6.4k chars · 15m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/Windiows%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2025/03/20/win-kernel-exp-1/" tabindex="-1">
+    <img src="/cover/Windiows%E5%AE%89%E5%85%A8.webp" alt="win_kernel_exp_1" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xF501</span>
+        <span class="ds-badge sec">REAL · #Windows</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/03/20/win-kernel-exp-1/">
+      <h3 class="ds-card-title">win_kernel_exp_1</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">环境配置 首先将目标机器调成debug模式： 用COM pipe串行端口配置双机调试。 在目标机器上配置好HEVD驱动后有个坑，windbg里的HEVD的符号表必须配置 C:\proj…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-03-20</span>
+      <span>2.2w chars · 53m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/Windiows%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2025/03/17/tinyIns-note/" tabindex="-1">
+    <img src="/cover/Windiows%E5%AE%89%E5%85%A8.webp" alt="tinyIns_note" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x27C0</span>
+        <span class="ds-badge sec">REAL · #Windows</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/03/17/tinyIns-note/">
+      <h3 class="ds-card-title">tinyIns_note</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">TinyInst建立在自定义调试器之上。调试器通过监视目标进程的事件，例如加载模块、命中断点、引发异常等，实现对目标程序的完全访问和控制，进而实现插桩和覆盖率收集等功能。如果指定了目标…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-03-17</span>
+      <span>451 chars · 1m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2025/03/15/win-fuzz-note/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="win_fuzz_note" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x8950</span>
+        <span class="ds-badge sec">REAL · #安全技术</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/03/15/win-fuzz-note/">
+      <h3 class="ds-card-title">win_fuzz_note</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">编译dynamorio x86&amp;#x2F;x64 编译的时候将告警转换为报错的取消：在Makefile搜索 /WX 改成 /WX- 。 编译winafl 编译时候因为cmake限制报错…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-03-15</span>
+      <span>637 chars · 2m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/deeplearning.webp">
+  <a class="ds-card-cover" href="/2025/02/16/note-ResNet/" tabindex="-1">
+    <img src="/cover/deeplearning.webp" alt="note-ResNet" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x17E1</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/02/16/note-ResNet/">
+      <h3 class="ds-card-title">note-ResNet</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">工作：使用参差学习网络来让使得训练深的网络比之前容易得多。 问题：当网络特别深，梯度要么爆炸要么消失。 传统的解决办法： 权重在随机初始化的时候设置适中一点 在中间加一些BN，使得校验…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-02-16</span>
+      <span>528 chars · 1m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/deeplearning.webp">
+  <a class="ds-card-cover" href="/2025/02/16/note-AlexNet/" tabindex="-1">
+    <img src="/cover/deeplearning.webp" alt="note-AlexNet" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x8D9B</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2025/02/16/note-AlexNet/">
+      <h3 class="ds-card-title">note-AlexNet</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">AlexNet是深度学习的奠基论文，在此之前整个工业&amp;#x2F;学术界都是在做无监督学习，但是AlexNet结论是即便我们专注于有标号的数据，只要参数足够多，还是能赢无监督学习。 架构…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2025-02-16</span>
+      <span>423 chars · 1m</span>
+    </div>
+  </div>
+</article>
+
+  
+</div>
+
+
+  <nav class="ds-pagination" aria-label="Pagination">
+    <span class="page-number current">1</span><a class="page-number" href="/realms/real/page/2/">2</a><a class="page-number" href="/realms/real/page/3/">3</a><span class="space">&hellip;</span><a class="page-number" href="/realms/real/page/8/">8</a><a class="extend next" rel="next" href="/realms/real/page/2/">NEXT →</a>
+  </nav>
+
+
+    </main>
+
+    <footer class="ds-footer">
+      <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
+      <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
+    </footer>
+  </div>
+
+  <!-- Raycast-Grade Local Search Command Palette (⌘K or /) -->
+<div class="ds-modal-backdrop" id="ds-search-modal" role="dialog" aria-modal="true" aria-label="Full-Text Search">
+  <div class="ds-modal">
+    <div class="ds-search-head">
+      <span style="font-family:var(--ds-mono);color:var(--ds-sym);font-size:.82rem;">SEARCH://</span>
+      <input type="text" class="ds-search-input" id="ds-search-input" autocomplete="off" spellcheck="false" placeholder="全文检索 149 篇文章（标题、正文、标签）… 支持 ↑↓ 选择 / Enter 跳转">
+      <button type="button" class="ds-tool-btn" style="width:auto;height:26px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-search-results" id="ds-search-results">
+      <div style="padding:1.4rem;text-align:center;font-family:var(--ds-mono);font-size:.76rem;color:var(--ds-muted);">
+        输入关键词开始检索（如：拉康 / 漏洞 / eBPF / 存在主义 / Fuzz）
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dasein Interactive Terminal Overlay (Press `) -->
+<div class="ds-modal-backdrop" id="ds-cli-modal" role="dialog" aria-modal="true" aria-label="Dasein Terminal">
+  <div class="ds-modal">
+    <div class="ds-search-head" style="justify-content:space-between;padding:.65rem 1.1rem;">
+      <span style="font-family:var(--ds-mono);font-size:.74rem;color:#8f96a6;">
+        <span style="color:var(--ds-real)">●</span> dasein-sh — tty0 — ivoripuion.github.io
+      </span>
+      <button type="button" class="ds-tool-btn" style="width:auto;height:24px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-cli-out" id="ds-cli-out"></div>
+    <div class="ds-cli-in">
+      <span style="color:var(--ds-real)">cars<span style="color:var(--ds-sym)">@dasein</span>:~$</span>
+      <input type="text" class="ds-search-input" style="font-size:.84rem;" id="ds-cli-input" autocomplete="off" spellcheck="false" placeholder="输入 help 查看命令，如 search 拉康 / oracle / fx off / theme">
+    </div>
+  </div>
+</div>
+
+
+  <!-- Floating Cyber-Glass Mini Audio Dock -->
+  <div id="ds-music-dock" aria-label="Music Player">
+    <button type="button" id="ds-music-toggle" title="展开/收起音乐播放器">♪</button>
+    <div id="ds-global-aplayer"></div>
+  </div>
+
+  <script>
+    window.__DS_CONFIG__ = {
+      searchPath: "/search.xml",
+      searchBin: "/search.bin",
+      wasmUrl: "/wasm/dasein_core.wasm",
+      workerUrl: "/js/search-worker.js",
+      swUrl: "/sw.js",
+      musicJson: "/json/music.json",
+      postCount: 149,
+      root: "/"
+    };
+  </script>
+  <script defer src="/vendor/APlayer.min.js"></script>
+  <script defer src="/js/dasein.js"></script>
+  
+  
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?855d9db99474dd0e98e385c4b629eeee";
+      hm.async = true;
+      document.head.appendChild(hm);
+    })();
+  </script>
+  
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"right","width":190,"height":360},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body>
+</html>

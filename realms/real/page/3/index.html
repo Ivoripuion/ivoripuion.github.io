@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>实在界 · 漏洞与底层 | 米惜</title>
+  <meta name="description" content="安全工程师的个人博客，记录网络安全、二进制分析、精神分析与哲学阅读随笔">
+  <meta name="keywords" content="网络安全,二进制安全,漏洞分析,精神分析,拉康,哲学,博客">
+  <meta name="author" content="Ivoripuion">
+  <link rel="icon" href="/img/me.jpg">
+  <link rel="canonical" href="https://ivoripuion.github.io/realms/real/page/3/index.html">
+  <script>
+    (function(){
+      var saved = localStorage.getItem('ds_theme');
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+      if (localStorage.getItem('ds_ring0') === '1') {
+        document.documentElement.setAttribute('data-ring0', '1');
+      }
+    })();
+  </script>
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/(music_data|lrc|vendor|wasm|live2dw|search\\..*|sw\\.js)*" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+  <link rel="stylesheet" href="/vendor/APlayer.min.css">
+  <link rel="stylesheet" href="/css/dasein.css">
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body>
+  <div class="ds-bg-grid" aria-hidden="true"></div>
+  <canvas id="ds-shader" aria-hidden="true"></canvas>
+  <div class="ds-aurora" aria-hidden="true"></div>
+  <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
+  <div class="ds-scanline" aria-hidden="true"></div>
+  <div id="ds-progress" aria-hidden="true"></div>
+  <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
+
+  
+<aside class="ds-rail" aria-label="Primary Navigation">
+  <a class="ds-rail-brand" href="/" title="米惜 // 首页">
+    $<span>0x00</span>
+  </a>
+
+  <nav class="ds-rail-nav">
+    <a class="ds-rail-item " href="/" title="首页">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>INDEX</span>
+    </a>
+    <a class="ds-rail-item " href="/archives/" title="文章隧道">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+      <span>LOGS</span>
+    </a>
+    <a class="ds-rail-item active" href="/categories/" title="三界与分类">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5"/><circle cx="8.5" cy="15" r="4.5"/><circle cx="15.5" cy="15" r="4.5"/></svg>
+      <span>REALMS</span>
+    </a>
+    <a class="ds-rail-item " href="/essay/" title="闲言碎语">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>ESSAY</span>
+    </a>
+    <a class="ds-rail-item " href="/music/" title="音乐馆">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>AUDIO</span>
+    </a>
+    <a class="ds-rail-item " href="/about/" title="主体档案">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+      <span>SUBJECT</span>
+    </a>
+    <a class="ds-rail-item " href="/link/" title="友人帐">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>PEERS</span>
+    </a>
+  </nav>
+
+  <div class="ds-rail-tools">
+    <button type="button" class="ds-tool-btn" data-open-search title="WASM 全文检索 (⌘K 或 /)">/</button>
+    <button type="button" class="ds-tool-btn btn-cli" data-open-cli title="Dasein 终端 & CrackMe (快捷键 `)">&gt;_</button>
+    <button type="button" class="ds-tool-btn" data-toggle-sfx title="开关 Web Audio 合成交互音效">SFX</button>
+    <button type="button" class="ds-tool-btn" data-toggle-theme title="切换 深渊/手稿 模式">◐</button>
+  </div>
+</aside>
+
+<header class="ds-mobile-bar">
+  <a href="/" style="font-family:var(--ds-mono);font-weight:800;letter-spacing:.1em;display:flex;align-items:center;gap:6px;">
+    <span style="color:var(--ds-real)">[ $ ]</span><span>米惜</span>
+  </a>
+  <div class="ds-mobile-links">
+    <a href="/archives/">LOGS</a>
+    <a href="/essay/">ESSAY</a>
+    <a href="/music/">AUDIO</a>
+    <a href="/about/">ABOUT</a>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-open-search>/</button>
+    <button type="button" class="ds-tool-btn" style="width:32px;height:30px" data-toggle-theme>◐</button>
+  </div>
+</header>
+
+
+  <div class="ds-main">
+    <main class="ds-container">
+      
+
+<section class="ds-page-hero">
+  <div class="ds-page-kicker">REAL // 0x00 // SECURITY &amp; BINARY</div>
+  <h1 class="ds-page-title">实在界 · 漏洞与底层</h1>
+  <p class="ds-page-desc">0-Day 漏洞分析、二进制逆向、内核利用、Fuzzing、云安全与拒绝被协议收编的系统断点。（共 76 篇 · 第 3 / 8 页）</p>
+</section>
+
+<div class="ds-filter-bar">
+  <nav class="ds-tabs" aria-label="Realm Switcher">
+    <a class="ds-tab" href="/#archive-stream">ALL · 全部 (149)</a>
+    <a class="ds-tab active" data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+    <a class="ds-tab " data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+    <a class="ds-tab " data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+    <a class="ds-tab" href="/categories/">全部标签 ↗</a>
+  </nav>
+  <div class="ds-view-switch" id="ds-view-switch">
+    <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
+    <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
+  </div>
+</div>
+
+<div class="ds-feed" id="ds-feed">
+  
+    
+<article class="ds-card is-featured" data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-11/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 11" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x31B8</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-11/">
+      <h3 class="ds-card-title">note chapter 11</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about 0day chapter 11 from 11.1 简单回顾（SEH结构体）： Dword:Next SEH Header（低地址） SEH链表指针 Dword:Exception Handler（高地址） 异常处理函数句柄 safeSEH机制的几个校验： 检查异常处理链（SEH链表指针）在当前程序栈中，若不在则终止异常处理…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>9.8k chars · 23m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-12/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 12" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x3671</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-12/">
+      <h3 class="ds-card-title">note chapter 12</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about chapter 12 from 12.3 针对DEP，最好的攻击方法就是ret2libc，在可执行的模块里找到指令，构造出一条攻击链。这种方法操作难度极大，很难…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>6.9k chars · 16m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-13/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 13" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x34DE</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-13/">
+      <h3 class="ds-card-title">note chapter 13</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about chapter13 from 13.2 攻击未启用 ASLR 的模块 from 13.3 利用部分覆盖进行定位内存地址 codes: 覆盖完成后： eax-&amp;g…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>3.2k chars · 8m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-14/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 14" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x3997</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-14/">
+      <h3 class="ds-card-title">note chapter 14</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about chapter 14 from 14.1 开启SEHOP： 手工在注册表中HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>1.1k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-15/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 15" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x3804</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-15/">
+      <h3 class="ds-card-title">note chapter 15</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about 0day chapter 15 from 15.1 微软在之前堆的基础上增加了堆的安全校验： PEB random Safe Unlink Safe Unlin…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>5.4k chars · 13m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-2/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 2" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xF5A0</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-2/">
+      <h3 class="ds-card-title">note chapter 2</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about chapter 2 from 2.1 每一个C++类成员都有一个this指针，在win中，这个指针一般使用ecx进行保存： 2.2.1 expriment 这里…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>1.1k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-25/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 25" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x998F</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-25/">
+      <h3 class="ds-card-title">note chapter 25</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about chapter 25 from 25.2 下断点的技巧 畸形RetAddr断点 所谓畸形 RetAddr断点，就是将POC中溢出后覆盖的函数返回地址修改为一个非…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>689 chars · 2m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-3/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 3" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xF733</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-3/">
+      <h3 class="ds-card-title">note chapter 3</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes for chapter3 from 3.2 问题描述： 我们再之前的学习中使用的覆盖返回地址的方法不适用与普适情况，如当PE程序被重新加载时，栈桢可能发生移位的情况，这个时…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>6.1k chars · 14m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-4/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 4" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xFF12</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-4/">
+      <h3 class="ds-card-title">note chapter 4</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes abouter chapter 4 本章基本就是教怎么使用msfconsole的。 from 4.3 shellcode测试： from 4.4 Ruby 简要学习。 首先…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>2.8k chars · 7m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-5/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 5" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x00A5</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-5/">
+      <h3 class="ds-card-title">note chapter 5</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about chapter 5 from 5.1 堆的一些特征： 堆是一种在程序运行时动态分配的内存。动态内存即是程序设计时不能预先决定的，需要在程序时用户给出。 堆在使用…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>4.0k chars · 9m</span>
+    </div>
+  </div>
+</article>
+
+  
+</div>
+
+
+  <nav class="ds-pagination" aria-label="Pagination">
+    <a class="extend prev" rel="prev" href="/realms/real/page/2/">← PREV</a><a class="page-number" href="/realms/real/">1</a><a class="page-number" href="/realms/real/page/2/">2</a><span class="page-number current">3</span><a class="page-number" href="/realms/real/page/4/">4</a><a class="page-number" href="/realms/real/page/5/">5</a><span class="space">&hellip;</span><a class="page-number" href="/realms/real/page/8/">8</a><a class="extend next" rel="next" href="/realms/real/page/4/">NEXT →</a>
+  </nav>
+
+
+    </main>
+
+    <footer class="ds-footer">
+      <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
+      <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
+    </footer>
+  </div>
+
+  <!-- Raycast-Grade Local Search Command Palette (⌘K or /) -->
+<div class="ds-modal-backdrop" id="ds-search-modal" role="dialog" aria-modal="true" aria-label="Full-Text Search">
+  <div class="ds-modal">
+    <div class="ds-search-head">
+      <span style="font-family:var(--ds-mono);color:var(--ds-sym);font-size:.82rem;">SEARCH://</span>
+      <input type="text" class="ds-search-input" id="ds-search-input" autocomplete="off" spellcheck="false" placeholder="全文检索 149 篇文章（标题、正文、标签）… 支持 ↑↓ 选择 / Enter 跳转">
+      <button type="button" class="ds-tool-btn" style="width:auto;height:26px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-search-results" id="ds-search-results">
+      <div style="padding:1.4rem;text-align:center;font-family:var(--ds-mono);font-size:.76rem;color:var(--ds-muted);">
+        输入关键词开始检索（如：拉康 / 漏洞 / eBPF / 存在主义 / Fuzz）
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dasein Interactive Terminal Overlay (Press `) -->
+<div class="ds-modal-backdrop" id="ds-cli-modal" role="dialog" aria-modal="true" aria-label="Dasein Terminal">
+  <div class="ds-modal">
+    <div class="ds-search-head" style="justify-content:space-between;padding:.65rem 1.1rem;">
+      <span style="font-family:var(--ds-mono);font-size:.74rem;color:#8f96a6;">
+        <span style="color:var(--ds-real)">●</span> dasein-sh — tty0 — ivoripuion.github.io
+      </span>
+      <button type="button" class="ds-tool-btn" style="width:auto;height:24px;padding:0 8px;font-size:.66rem;" data-close-modals>ESC</button>
+    </div>
+    <div class="ds-cli-out" id="ds-cli-out"></div>
+    <div class="ds-cli-in">
+      <span style="color:var(--ds-real)">cars<span style="color:var(--ds-sym)">@dasein</span>:~$</span>
+      <input type="text" class="ds-search-input" style="font-size:.84rem;" id="ds-cli-input" autocomplete="off" spellcheck="false" placeholder="输入 help 查看命令，如 search 拉康 / oracle / fx off / theme">
+    </div>
+  </div>
+</div>
+
+
+  <!-- Floating Cyber-Glass Mini Audio Dock -->
+  <div id="ds-music-dock" aria-label="Music Player">
+    <button type="button" id="ds-music-toggle" title="展开/收起音乐播放器">♪</button>
+    <div id="ds-global-aplayer"></div>
+  </div>
+
+  <script>
+    window.__DS_CONFIG__ = {
+      searchPath: "/search.xml",
+      searchBin: "/search.bin",
+      wasmUrl: "/wasm/dasein_core.wasm",
+      workerUrl: "/js/search-worker.js",
+      swUrl: "/sw.js",
+      musicJson: "/json/music.json",
+      postCount: 149,
+      root: "/"
+    };
+  </script>
+  <script defer src="/vendor/APlayer.min.js"></script>
+  <script defer src="/js/dasein.js"></script>
+  
+  
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?855d9db99474dd0e98e385c4b629eeee";
+      hm.async = true;
+      document.head.appendChild(hm);
+    })();
+  </script>
+  
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginModelPath":"assets/","model":{"jsonPath":"/live2dw/assets/hijiki.model.json"},"display":{"position":"right","width":190,"height":360},"mobile":{"show":false},"log":false,"pluginJsPath":"lib/","pluginRootPath":"live2dw/","tagMode":false});</script></body>
+</html>

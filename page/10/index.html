@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -110,7 +111,7 @@
 
 
 
-<!-- ACT III: ARCHIVE STREAM (BENTO GRID ⇄ HOVER-PREVIEW INDEX) -->
+<!-- ACT II: ARCHIVE STREAM (TRUE FULL-SITE REALM NAV + BENTO/INDEX SWITCHER) -->
 <section id="archive-stream" aria-label="Archive Stream">
   <div class="ds-sec-head">
     <h2 class="ds-sec-title">ARCHIVE PAGE // 010</h2>
@@ -118,13 +119,13 @@
   </div>
 
   <div class="ds-filter-bar">
-    <div class="ds-tabs" id="ds-filter-tabs">
-      <button type="button" class="ds-tab active" data-filter="ALL">ALL</button>
-      <button type="button" class="ds-tab" data-filter="SEC">SEC · 网安</button>
-      <button type="button" class="ds-tab" data-filter="PSY">PSY · 精神分析</button>
-      <button type="button" class="ds-tab" data-filter="PHI">PHI · 哲学</button>
-      <button type="button" class="ds-tab" data-filter="LOG">LOG · 随笔</button>
-    </div>
+    <nav class="ds-tabs" aria-label="Archive Realms">
+      <a class="ds-tab active" href="/#archive-stream">ALL · 全部 (149)</a>
+      <a class="ds-tab" data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+      <a class="ds-tab" data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+      <a class="ds-tab" data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+      <a class="ds-tab" href="/categories/">全部分类与标签 ↗</a>
+    </nav>
     <div class="ds-view-switch" id="ds-view-switch">
       <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
       <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
@@ -134,247 +135,187 @@
   <div class="ds-feed" id="ds-feed">
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2023/10/16/0day-1/" tabindex="-1">
-    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 1" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card is-featured" data-domain="REAL" data-cover="/cover/afl.webp">
+  <a class="ds-card-cover" href="/2023/10/16/Fuzzing%20random%20programs%20without%20execve%E8%AF%91%E6%96%87/" tabindex="-1">
+    <img src="/cover/afl.webp" alt="Fuzzing random programs without execve() 译文" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xFA59</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x75F0</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/0day-1/">
-      <h3 class="ds-card-title">note chapter 1</h3>
+    <a href="/2023/10/16/Fuzzing%20random%20programs%20without%20execve%E8%AF%91%E6%96%87/">
+      <h3 class="ds-card-title">Fuzzing random programs without execve() 译文</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">Notes for chapter one 一些概念from 1.2： 静态反汇编工具汇编工具看到的PE文件中的地址都是文件偏移（文件地址），这个是文件在磁盘上存放的相对于文件开头的偏…</p>
+      <p class="ds-card-excerpt">Fuzzing random programs without execve() 原作者： lcamtuf 原文： https://lcamtuf.blogspot.com/2014/10/fuzzing-binaries-without-execve.html 对数据分析库进行fuzz的最常用方法就是找到一个能运行可疑函数的简单的二进制文件，并且…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>749 chars · 2m</span>
+      <span>3.9k chars · 9m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="LOG" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2024/05/04/%E6%9C%89%E5%85%B3%E8%83%96%E7%8C%AB%E7%9A%84%E4%BA%8B/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="有关胖猫的事" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/afl.webp">
+  <a class="ds-card-cover" href="/2023/10/16/afl-as/" tabindex="-1">
+    <img src="/cover/afl.webp" alt="afl-as粗析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x8207</span>
-        <span class="ds-badge log">[LOG] 随笔</span>
+        <span class="ds-hex">0x0649</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2024/05/04/%E6%9C%89%E5%85%B3%E8%83%96%E7%8C%AB%E7%9A%84%E4%BA%8B/">
-      <h3 class="ds-card-title">有关胖猫的事</h3>
+    <a href="/2023/10/16/afl-as/">
+      <h3 class="ds-card-title">afl-as粗析</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">主流对胖猫事件的评价大致分为三种： 支持胖猫，反对谭竹：胖猫是这么一个纯情的人，居然被谭竹这样的女人PUA骗钱最终导致自杀。 反对胖猫，反对谭竹：谭竹骗钱骗命有错，而胖猫会被这样一个女…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2024-05-04</span>
-      <span>1.9k chars · 4m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="LOG" data-cover="/cover/%E6%B0%B4%E6%B5%92%E4%BC%A0.avif">
-  <a class="ds-card-cover" href="/2023/10/16/%E7%94%9F%E8%BE%B0%E7%BA%B2%E6%A1%88/" tabindex="-1">
-    <img src="/cover/%E6%B0%B4%E6%B5%92%E4%BC%A0.avif" alt="生辰纲案" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x6970</span>
-        <span class="ds-badge log">[LOG] 随笔</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/10/16/%E7%94%9F%E8%BE%B0%E7%BA%B2%E6%A1%88/">
-      <h3 class="ds-card-title">生辰纲案</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">晁盖等八人抢劫生辰纲案 大一时写的一篇论文，感觉挺有意思，今天整理博客，一并上传。 关键词 ： 刑事案件 黑社会组织 抢劫 有持续的社会危害 基本案情 晁盖是山东郓城县东溪村人，乃东溪…</p>
+      <p class="ds-card-excerpt">afl-as.c粗析 查看 main 函数，关键的就一句： 即在汇编文件中添加插桩代码。 该函数中关键部分： 即通过汇编判断当前是不是一个分支语句或者函数，然后根据环境是x86还是x8…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>3.3k chars · 8m</span>
+      <span>3.0k chars · 7m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2023/10/16/%E7%88%86%E7%A0%B4proxifier/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="爆破全局代理工具proxifier" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/afl.webp">
+  <a class="ds-card-cover" href="/2023/10/16/afl-fuzz_main/" tabindex="-1">
+    <img src="/cover/afl.webp" alt="afl-fuzz.c main函数简单流程" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xB643</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x98BC</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/%E7%88%86%E7%A0%B4proxifier/">
-      <h3 class="ds-card-title">爆破全局代理工具proxifier</h3>
+    <a href="/2023/10/16/afl-fuzz_main/">
+      <h3 class="ds-card-title">afl-fuzz.c main函数简单流程</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">爆破全局代理工具proxifier 最近白嫖了一个gta5，联网模式得开全局代理配合v2ray之类的代理工具才能流畅游玩，结果打开电脑里老的proxifier说什么试用过期，得重新注册…</p>
+      <p class="ds-card-excerpt">afl-fuzz.c main函数简单流程（关键步骤省略） 预处理 打印afl程序信息； 检查文件是否存在； 设置一个种子，方便后续随机量的设置； 根据命令行初始化并检查一些参数； i…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>670 chars · 2m</span>
+      <span>3.2k chars · 8m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2023/10/16/%E3%80%8A%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BB%A3%E7%A0%81%E8%B7%AF%E5%BE%84%E6%B7%B7%E6%B7%86%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6%E3%80%8B%E9%98%85%E8%AF%BB%E7%AC%94%E8%AE%B0/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="《二进制代码路径混淆技术研究》阅读笔记" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/afl.webp">
+  <a class="ds-card-cover" href="/2023/10/16/afl_main3/" tabindex="-1">
+    <img src="/cover/afl.webp" alt="afl-fuzz.c细节分析之主循环分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x757C</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x111B</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/%E3%80%8A%E4%BA%8C%E8%BF%9B%E5%88%B6%E4%BB%A3%E7%A0%81%E8%B7%AF%E5%BE%84%E6%B7%B7%E6%B7%86%E6%8A%80%E6%9C%AF%E7%A0%94%E7%A9%B6%E3%80%8B%E9%98%85%E8%AF%BB%E7%AC%94%E8%AE%B0/">
-      <h3 class="ds-card-title">《二进制代码路径混淆技术研究》阅读笔记</h3>
+    <a href="/2023/10/16/afl_main3/">
+      <h3 class="ds-card-title">afl-fuzz.c细节分析之主循环分析</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">《二进制代码路径混淆技术研究》阅读笔记 代码混淆技术的分类 布局混淆 删除或者混淆软件源代码或者中间代码中与执行无关的辅助文本信息，增加攻击者阅读和理解代码的难度。 删除注释之类的，改…</p>
+      <p class="ds-card-excerpt">afl-fuzz.c细节分析之主循环分析 cull_queue阶段 afl的dry run环节结束后就会进入 cull_queue() ： cull_queue函数分析 该函数用于精简…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>1.5k chars · 4m</span>
+      <span>2.2w chars · 53m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2023/10/16/%E4%B8%80%E4%BE%8BRAT%E6%9C%A8%E9%A9%AC%E5%88%86%E6%9E%90/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="一例RAT木马分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/afl.webp">
+  <a class="ds-card-cover" href="/2023/10/16/afl_main2/" tabindex="-1">
+    <img src="/cover/afl.webp" alt="afl-fuzz.c细节分析之perform_dry_run函数分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x4DD5</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x0F88</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/%E4%B8%80%E4%BE%8BRAT%E6%9C%A8%E9%A9%AC%E5%88%86%E6%9E%90/">
-      <h3 class="ds-card-title">一例RAT木马分析</h3>
+    <a href="/2023/10/16/afl_main2/">
+      <h3 class="ds-card-title">afl-fuzz.c细节分析之perform_dry_run函数分析</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">样本分析 在处理日常的任务中发现可疑IP：172.247.132.146，简单查看是一个保存文件的站点，只保存了shoves.exe文件： 该文件疑似远控木马，现做简要分析。 沙箱分析…</p>
+      <p class="ds-card-excerpt">afl-fuzz.c细节分析之perform_dry_run函数分析 取队列，并设置 cal_failures 为0： 读取环境变量 AFL_SKIP_CRASHES 为 skip_c…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>7.1k chars · 17m</span>
+      <span>1.2w chars · 28m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/blackhat2023.png">
-  <a class="ds-card-cover" href="/2024/11/11/You%20can%20Run,%20but%20you%20can&#39;t%20Hide/" tabindex="-1">
-    <img src="/cover/blackhat2023.png" alt="You can Run, but you can&#39;t Hide." loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/wechat.webp">
+  <a class="ds-card-cover" href="/2023/10/16/blast_wechat/" tabindex="-1">
+    <img src="/cover/wechat.webp" alt="破解微信单项实例" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x5BD8</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x2F90</span>
+        <span class="ds-badge sec">REAL · #实战</span>
       </div>
       
     </div>
 
-    <a href="/2024/11/11/You%20can%20Run,%20but%20you%20can&#39;t%20Hide/">
-      <h3 class="ds-card-title">You can Run, but you can&#39;t Hide.</h3>
+    <a href="/2023/10/16/blast_wechat/">
+      <h3 class="ds-card-title">破解微信单项实例</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">You can Run, but you can’t Hide blackhat asia 2023 May 11-12由Elastic的EDR安全工程师john uhlmann分享的…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2024-11-11</span>
-      <span>4.6k chars · 11m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="SEC" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2023/10/16/noinfowp/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="noinfoleak" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0xD00D</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/10/16/noinfowp/">
-      <h3 class="ds-card-title">noinfoleak</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">简要分析 漏洞存在在del这个函数，该函数将保存chunk的地址作为参数free掉： free之后没有置NULL，存在UAF漏洞。 而malloc的chunk最大为(127+1+8)#…</p>
+      <p class="ds-card-excerpt">破解微信单项实例 微信只能运行一个实在有点繁琐，所以简单爆破一下。 分析关键函数 一般控制软件只运行单个实例会使用找进程名称(FindWindow)，设置锁(CreateMutex)之…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>6.2k chars · 15m</span>
+      <span>623 chars · 1m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/img/default_cover.jpg">
+<article class="ds-card " data-domain="REAL" data-cover="/img/default_cover.jpg">
   <a class="ds-card-cover" href="/2023/10/16/glibcHeapExp/" tabindex="-1">
     <img src="/img/default_cover.jpg" alt="Glibc Heap Exp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -382,7 +323,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x2C9F</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">REAL · #漏洞分析</span>
       </div>
       
     </div>
@@ -404,30 +345,90 @@
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/CVE.png">
-  <a class="ds-card-cover" href="/2023/10/16/CVE-2020-0601%E5%88%86%E6%9E%90/" tabindex="-1">
-    <img src="/cover/CVE.png" alt="CVE-20200601分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
+  <a class="ds-card-cover" href="/2023/10/16/lab10/" tabindex="-1">
+    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab10" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xA65E</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x2DFD</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/CVE-2020-0601%E5%88%86%E6%9E%90/">
-      <h3 class="ds-card-title">CVE-20200601分析</h3>
+    <a href="/2023/10/16/lab10/">
+      <h3 class="ds-card-title">恶意代码分析实战 Lab10</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">CVE-20200601分析 最近在处理任务中经常看到利用此漏洞的情景，着重研究下。 介绍 CVE对该漏洞的简述： Windows CryptoAPI（Crypt32.dll）验证EC…</p>
+      <p class="ds-card-excerpt">Lab10-01 静态分析 查看程序的导入函数： 该程序创建一个服务，控制一个服务，启动一个服务。 存在获取程序命令行参数，写文件，载入库，内存管理等相关操作。 驱动的导入函数： 存在…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>7.5k chars · 18m</span>
+      <span>1.9w chars · 46m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="REAL" data-cover="/cover/afl.webp">
+  <a class="ds-card-cover" href="/2023/10/16/efuzz/" tabindex="-1">
+    <img src="/cover/afl.webp" alt="efuzz论文笔记" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x2335</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/efuzz/">
+      <h3 class="ds-card-title">efuzz论文笔记</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">efuzz论文阅读(能量调度部分) 引子 ：王志等分析僵尸网络控制命令时，提出了BBL覆盖率的概念，用来描述一个BBL被执行路径覆盖的频繁程度。 BBL覆盖率————描述一个BBL被执…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>1.6k chars · 4m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
+  <a class="ds-card-cover" href="/2023/10/16/lab12/" tabindex="-1">
+    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab12" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x2AD7</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/lab12/">
+      <h3 class="ds-card-title">恶意代码分析实战 Lab12</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">Lab12-01 简要分析 Lab12-01.exe首先导入了psapi.dll中的一些函数的地址 EnumProcessModules ， GetModuleBaseNameA 以及…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>1.9w chars · 45m</span>
     </div>
   </div>
 </article>
@@ -446,6 +447,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

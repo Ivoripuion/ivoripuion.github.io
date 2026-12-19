@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0xB2C8</span>
-        <span class="ds-badge phi">[PHI] 哲学</span>
+        <span class="ds-badge psy">[SYMBOLIC] 拉康 · 哲学</span>
       </div>
       <h1 class="ds-post-title">《发达资本主义时代的抒情诗人》</h1>
       <div class="ds-post-meta">
@@ -322,8 +323,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%B3%A2%E5%BE%B7%E8%8E%B1%E5%B0%94%E7%AC%94%E4%B8%8B%E7%9A%84%E7%AC%AC%E4%BA%8C%E5%B8%9D%E5%9B%BD%E7%9A%84%E5%B7%B4%E9%BB%8E"><span class="toc-text">波德莱尔笔下的第二帝国的巴黎</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B3%A2%E8%A5%BF%E7%B1%B3%E4%BA%9A%E4%BA%BA"><span class="toc-text">波西米亚人</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B8%B8%E8%8D%A1%E8%80%85"><span class="toc-text">游荡者</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8E%B0%E4%BB%A3%E4%B8%BB%E4%B9%89"><span class="toc-text">现代主义</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AE%BA%E5%94%AF%E7%89%A9%E4%B8%BB%E4%B9%89%E6%96%B9%E6%B3%95"><span class="toc-text">论唯物主义方法</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AE%BA%E8%B6%A3%E5%91%B3"><span class="toc-text">论趣味</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AE%BA%E6%B3%A2%E5%BE%B7%E8%8E%B1%E5%B0%94%E7%9A%84%E5%87%A0%E4%B8%AA%E6%AF%8D%E9%A2%98"><span class="toc-text">论波德莱尔的几个母题</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80"><span class="toc-text">一</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C"><span class="toc-text">二</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89"><span class="toc-text">三</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B"><span class="toc-text">四</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94"><span class="toc-text">五</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD"><span class="toc-text">六</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83"><span class="toc-text">七</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB"><span class="toc-text">八</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D"><span class="toc-text">九</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81"><span class="toc-text">十</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80"><span class="toc-text">十一</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C"><span class="toc-text">十二</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B7%B4%E9%BB%8E%EF%BC%8C19%E4%B8%96%E7%BA%AA%E7%9A%84%E9%83%BD%E5%9F%8E"><span class="toc-text">巴黎，19世纪的都城</span></a></li></ol>
     </aside>
   
@@ -333,6 +334,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

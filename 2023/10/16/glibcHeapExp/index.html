@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x2C9F</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">Glibc Heap Exp</h1>
       <div class="ds-post-meta">
@@ -372,7 +373,7 @@
 <li>如果有overflow可以覆盖到某个chunk q的pre size,free q时可以控制unlink(p)的p</li>
 <li>使得o的内容也可控</li>
 <li>利用unlink机制造成dword shoot：<ul>
-<li>FD&#x3D;p-&gt;fd&#x3D;<a href="mailto:&#102;&#x72;&#x65;&#101;&#64;&#x67;&#x6f;&#116;&#46;&#112;&#108;&#116;&#45;&#48;&#120;&#49;&#x38;">&#102;&#x72;&#x65;&#101;&#64;&#x67;&#x6f;&#116;&#46;&#112;&#108;&#116;&#45;&#48;&#120;&#49;&#x38;</a></li>
+<li>FD&#x3D;p-&gt;fd&#x3D;<a href="mailto:&#x66;&#x72;&#101;&#101;&#x40;&#x67;&#111;&#116;&#46;&#112;&#x6c;&#116;&#45;&#48;&#120;&#49;&#x38;">&#x66;&#x72;&#101;&#101;&#x40;&#x67;&#111;&#116;&#46;&#112;&#x6c;&#116;&#45;&#48;&#120;&#49;&#x38;</a></li>
 <li>BK&#x3D;p-&gt;bk&#x3D;shellcode</li>
 </ul>
 </li>
@@ -422,9 +423,9 @@
 
     <nav class="ds-post-nav" aria-label="Post Navigation">
       
-        <a class="ds-nav-card" href="/2023/10/16/efuzz/">
+        <a class="ds-nav-card" href="/2023/10/16/blast_wechat/">
           <div class="ds-nav-dir">← NEWER ENTRY</div>
-          <div class="ds-nav-title">efuzz论文笔记</div>
+          <div class="ds-nav-title">破解微信单项实例</div>
         </a>
       
 
@@ -438,8 +439,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Glibc-Heap-Exp"><span class="toc-text">Glibc Heap Exp</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Glibc-Heap-Overview"><span class="toc-text">Glibc Heap Overview</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#GLibc-Heap"><span class="toc-text">GLibc Heap</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Heap%E7%9B%B8%E5%85%B3%E7%9A%84%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8"><span class="toc-text">Heap相关的漏洞利用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Glibc-Heap%E7%9B%B8%E5%85%B3%E6%A6%82%E5%BF%B5"><span class="toc-text">Glibc Heap相关概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BC%96%E8%AF%91glibc2-23%E6%97%B6%E7%9A%84%E4%B8%80%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="toc-text">编译glibc2.23时的一个问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8docker%E6%97%B6%E7%9A%84%E4%B8%80%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="toc-text">使用docker时的一个问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Chunk"><span class="toc-text">Chunk</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Chunk-Header%E6%A0%87%E5%BF%97%E4%BD%8D"><span class="toc-text">Chunk Header标志位</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Size-64-bit"><span class="toc-text">Size(64 bit)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Heap%E6%93%8D%E4%BD%9C"><span class="toc-text">Heap操作</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Exploit-UAF"><span class="toc-text">Exploit:UAF</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A9%E7%94%A8chunk%E7%9A%84%E5%9B%9E%E6%94%B6%E7%89%B9%E6%80%A7"><span class="toc-text">利用chunk的回收特性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Fastbin-Corruption"><span class="toc-text">Fastbin Corruption</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#fastbin"><span class="toc-text">fastbin</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#fastbin-corruption"><span class="toc-text">fastbin corruption</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Fastbin-Sanity-Check"><span class="toc-text">Fastbin Sanity Check</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#fastbin-double-free"><span class="toc-text">fastbin double free</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Overflow-Freed-chunk"><span class="toc-text">Overflow Freed chunk</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Free-Arbitrary-Address-House-of-Spirit"><span class="toc-text">Free Arbitrary Address(House of Spirit)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Unlink-Exploitation"><span class="toc-text">Unlink Exploitation</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%88%E5%B9%B6-freed-chunks"><span class="toc-text">合并 freed chunks</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#unlink-Macro"><span class="toc-text">unlink() Macro</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A9%E7%94%A8"><span class="toc-text">利用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Overwrite-Heap-Pointer"><span class="toc-text">Overwrite Heap Pointer</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#mmap-chunks"><span class="toc-text">mmap chunks</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BC%AA%E9%80%A0arena"><span class="toc-text">伪造arena</span></a></li></ol></li></ol></li></ol>
     </aside>
   
@@ -449,6 +450,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -110,7 +111,7 @@
 
 
 
-<!-- ACT III: ARCHIVE STREAM (BENTO GRID ⇄ HOVER-PREVIEW INDEX) -->
+<!-- ACT II: ARCHIVE STREAM (TRUE FULL-SITE REALM NAV + BENTO/INDEX SWITCHER) -->
 <section id="archive-stream" aria-label="Archive Stream">
   <div class="ds-sec-head">
     <h2 class="ds-sec-title">ARCHIVE PAGE // 08</h2>
@@ -118,13 +119,13 @@
   </div>
 
   <div class="ds-filter-bar">
-    <div class="ds-tabs" id="ds-filter-tabs">
-      <button type="button" class="ds-tab active" data-filter="ALL">ALL</button>
-      <button type="button" class="ds-tab" data-filter="SEC">SEC · 网安</button>
-      <button type="button" class="ds-tab" data-filter="PSY">PSY · 精神分析</button>
-      <button type="button" class="ds-tab" data-filter="PHI">PHI · 哲学</button>
-      <button type="button" class="ds-tab" data-filter="LOG">LOG · 随笔</button>
-    </div>
+    <nav class="ds-tabs" aria-label="Archive Realms">
+      <a class="ds-tab active" href="/#archive-stream">ALL · 全部 (149)</a>
+      <a class="ds-tab" data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+      <a class="ds-tab" data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+      <a class="ds-tab" data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+      <a class="ds-tab" href="/categories/">全部分类与标签 ↗</a>
+    </nav>
     <div class="ds-view-switch" id="ds-view-switch">
       <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
       <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
@@ -134,175 +135,175 @@
   <div class="ds-feed" id="ds-feed">
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/deeplearning.webp">
-  <a class="ds-card-cover" href="/2025/02/14/Attention-is-all-you-need-%E9%98%85%E8%AF%BB/" tabindex="-1">
-    <img src="/cover/deeplearning.webp" alt="Attention is all you need 阅读" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card is-featured" data-domain="REAL" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/22/%E7%94%B1XSS%E5%88%B0%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/" tabindex="-1">
+    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="由XSS到网络安全" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x18F2</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x9C92</span>
+        <span class="ds-badge sec">REAL · #随笔</span>
       </div>
       
     </div>
 
-    <a href="/2025/02/14/Attention-is-all-you-need-%E9%98%85%E8%AF%BB/">
-      <h3 class="ds-card-title">Attention is all you need 阅读</h3>
+    <a href="/2023/10/22/%E7%94%B1XSS%E5%88%B0%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">
+      <h3 class="ds-card-title">由XSS到网络安全</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">一个应用场景：Attention is all you need提出来的Transformer模型最经典的案例就是翻译以及当下最火的生成式语言。 传统的RNN等神经网络模型都是 编码器…</p>
+      <p class="ds-card-excerpt">这是本人大一上期末水的一篇期末作业，当时刚接触网络安全，整体思想以及技术水平还是比较稚嫩的，但是文末对安全的理解，即“完全的公开或者是相对的保密”是作为我的安全方向的本体论贯穿我的整个学习以及工作生涯的。 今天整理博客一并上传。 内容摘要 ：XSS(Cross Site Script)作为一种常见的漏洞早已在网络中泛滥成灾，虽然一些安全厂商在这种简…</p>
     
 
     <div class="ds-card-meta">
-      <span>2025-02-14</span>
-      <span>1.3k chars · 3m</span>
+      <span>2023-10-22</span>
+      <span>5.2k chars · 12m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/wechat.webp">
-  <a class="ds-card-cover" href="/2023/10/16/blast_wechat/" tabindex="-1">
-    <img src="/cover/wechat.webp" alt="破解微信单项实例" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-1/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 1" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x2F90</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0xFA59</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/blast_wechat/">
-      <h3 class="ds-card-title">破解微信单项实例</h3>
+    <a href="/2023/10/16/0day-1/">
+      <h3 class="ds-card-title">note chapter 1</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">破解微信单项实例 微信只能运行一个实在有点繁琐，所以简单爆破一下。 分析关键函数 一般控制软件只运行单个实例会使用找进程名称(FindWindow)，设置锁(CreateMutex)之…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-10-16</span>
-      <span>623 chars · 1m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="SEC" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2023/10/16/APT%E5%88%86%E6%9E%90%E5%8F%8ATTPs%E6%8F%90%E5%8F%96/" tabindex="-1">
-    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="APT分析及TTPs提取" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x247B</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/10/16/APT%E5%88%86%E6%9E%90%E5%8F%8ATTPs%E6%8F%90%E5%8F%96/">
-      <h3 class="ds-card-title">APT分析及TTPs提取</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">APT分析及TTPs提取 转自 project # ，写的很不错，做个笔记（抄一下加深印象）。 攻击事件 这里专指网络空间安全领域的攻击事件，即在 未经授权情况下 对计算机系统或计算机…</p>
+      <p class="ds-card-excerpt">Notes for chapter one 一些概念from 1.2： 静态反汇编工具汇编工具看到的PE文件中的地址都是文件偏移（文件地址），这个是文件在磁盘上存放的相对于文件开头的偏…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>6.6k chars · 16m</span>
+      <span>749 chars · 2m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/afl.webp">
-  <a class="ds-card-cover" href="/2023/10/16/afl_main3/" tabindex="-1">
-    <img src="/cover/afl.webp" alt="afl-fuzz.c细节分析之主循环分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-10/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 10" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x111B</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x334B</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/afl_main3/">
-      <h3 class="ds-card-title">afl-fuzz.c细节分析之主循环分析</h3>
+    <a href="/2023/10/16/0day-10/">
+      <h3 class="ds-card-title">note chapter 10</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">afl-fuzz.c细节分析之主循环分析 cull_queue阶段 afl的dry run环节结束后就会进入 cull_queue() ： cull_queue函数分析 该函数用于精简…</p>
+      <p class="ds-card-excerpt">notes about chapter 10 第九章：概述 from 10.1 以下情况不会应用GS。 （1）函数不包含缓冲区。 （2）函数被定义为具有变量参数列表。 （3）函数使用无…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>2.2w chars · 53m</span>
+      <span>1.1k chars · 3m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/afl.webp">
-  <a class="ds-card-cover" href="/2023/10/16/afl-as/" tabindex="-1">
-    <img src="/cover/afl.webp" alt="afl-as粗析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-11/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 11" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x0649</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x31B8</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/afl-as/">
-      <h3 class="ds-card-title">afl-as粗析</h3>
+    <a href="/2023/10/16/0day-11/">
+      <h3 class="ds-card-title">note chapter 11</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">afl-as.c粗析 查看 main 函数，关键的就一句： 即在汇编文件中添加插桩代码。 该函数中关键部分： 即通过汇编判断当前是不是一个分支语句或者函数，然后根据环境是x86还是x8…</p>
+      <p class="ds-card-excerpt">notes about 0day chapter 11 from 11.1 简单回顾（SEH结构体）： Dword:Next SEH Header（低地址） SEH链表指针 Dword…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>3.0k chars · 7m</span>
+      <span>9.8k chars · 23m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/afl.webp">
-  <a class="ds-card-cover" href="/2023/10/16/afl-fuzz_main/" tabindex="-1">
-    <img src="/cover/afl.webp" alt="afl-fuzz.c main函数简单流程" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-12/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 12" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x98BC</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x3671</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/afl-fuzz_main/">
-      <h3 class="ds-card-title">afl-fuzz.c main函数简单流程</h3>
+    <a href="/2023/10/16/0day-12/">
+      <h3 class="ds-card-title">note chapter 12</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">afl-fuzz.c main函数简单流程（关键步骤省略） 预处理 打印afl程序信息； 检查文件是否存在； 设置一个种子，方便后续随机量的设置； 根据命令行初始化并检查一些参数； i…</p>
+      <p class="ds-card-excerpt">notes about chapter 12 from 12.3 针对DEP，最好的攻击方法就是ret2libc，在可执行的模块里找到指令，构造出一条攻击链。这种方法操作难度极大，很难…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>6.9k chars · 16m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-13/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 13" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x34DE</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/0day-13/">
+      <h3 class="ds-card-title">note chapter 13</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about chapter13 from 13.2 攻击未启用 ASLR 的模块 from 13.3 利用部分覆盖进行定位内存地址 codes: 覆盖完成后： eax-&amp;g…</p>
     
 
     <div class="ds-card-meta">
@@ -314,120 +315,120 @@
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/afl.webp">
-  <a class="ds-card-cover" href="/2023/10/16/afl_main2/" tabindex="-1">
-    <img src="/cover/afl.webp" alt="afl-fuzz.c细节分析之perform_dry_run函数分析" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-14/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 14" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x0F88</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x3997</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/afl_main2/">
-      <h3 class="ds-card-title">afl-fuzz.c细节分析之perform_dry_run函数分析</h3>
+    <a href="/2023/10/16/0day-14/">
+      <h3 class="ds-card-title">note chapter 14</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">afl-fuzz.c细节分析之perform_dry_run函数分析 取队列，并设置 cal_failures 为0： 读取环境变量 AFL_SKIP_CRASHES 为 skip_c…</p>
+      <p class="ds-card-excerpt">notes about chapter 14 from 14.1 开启SEHOP： 手工在注册表中HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>1.2w chars · 28m</span>
+      <span>1.1k chars · 3m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2023/10/16/0day-6/" tabindex="-1">
-    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 6" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-15/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 15" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xFBEC</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x3804</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/0day-6/">
-      <h3 class="ds-card-title">note chapter 6</h3>
+    <a href="/2023/10/16/0day-15/">
+      <h3 class="ds-card-title">note chapter 15</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">notes about chapter 6 from 6.1 Windows针对异常会使用异常处理结构体SEH： Dword:Next SEH Header（低地址） SEH链表指针 …</p>
+      <p class="ds-card-excerpt">notes about 0day chapter 15 from 15.1 微软在之前堆的基础上增加了堆的安全校验： PEB random Safe Unlink Safe Unlin…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>3.6k chars · 9m</span>
+      <span>5.4k chars · 13m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2023/10/16/0day-5/" tabindex="-1">
-    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 5" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-2/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 2" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x00A5</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0xF5A0</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/0day-5/">
-      <h3 class="ds-card-title">note chapter 5</h3>
+    <a href="/2023/10/16/0day-2/">
+      <h3 class="ds-card-title">note chapter 2</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">notes about chapter 5 from 5.1 堆的一些特征： 堆是一种在程序运行时动态分配的内存。动态内存即是程序设计时不能预先决定的，需要在程序时用户给出。 堆在使用…</p>
+      <p class="ds-card-excerpt">notes about chapter 2 from 2.1 每一个C++类成员都有一个this指针，在win中，这个指针一般使用ecx进行保存： 2.2.1 expriment 这里…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>4.0k chars · 9m</span>
+      <span>1.1k chars · 3m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2023/10/16/0day-8/" tabindex="-1">
-    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 8" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="REAL" data-cover="/cover/0day%E5%AE%89%E5%85%A8.webp">
+  <a class="ds-card-cover" href="/2023/10/16/0day-25/" tabindex="-1">
+    <img src="/cover/0day%E5%AE%89%E5%85%A8.webp" alt="note chapter 25" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x055E</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x998F</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/0day-8/">
-      <h3 class="ds-card-title">note chapter 8</h3>
+    <a href="/2023/10/16/0day-25/">
+      <h3 class="ds-card-title">note chapter 25</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">note about chapter 8 from 8.1 format string 测试程序的堆栈情况： 此时首先入栈的格式化字符串读取前面进入栈的两个数：44（0x2C），77（…</p>
+      <p class="ds-card-excerpt">notes about chapter 25 from 25.2 下断点的技巧 畸形RetAddr断点 所谓畸形 RetAddr断点，就是将POC中溢出后覆盖的函数返回地址修改为一个非…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>910 chars · 2m</span>
+      <span>689 chars · 2m</span>
     </div>
   </div>
 </article>
@@ -446,6 +447,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

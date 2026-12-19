@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0xCF7B</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">语法混淆漏洞</h1>
       <div class="ds-post-meta">
@@ -271,8 +272,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E7%BB%8F%E5%85%B8%E6%A1%88%E4%BE%8B"><span class="toc-text">文件上传漏洞的经典案例</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#C-%E4%BA%8C%E5%AD%97%E7%AC%A6%E7%BB%84"><span class="toc-text">C++二字符组</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BD%9C%E8%80%85%E6%8C%96%E6%BC%8F%E6%B4%9E%E7%9A%84%E6%B5%81%E7%A8%8B"><span class="toc-text">作者挖漏洞的流程</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Python%E5%92%8CPerl%E7%9A%84%E4%BE%8B%E5%AD%90"><span class="toc-text">Python和Perl的例子</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#sudo%E7%9A%84%E4%BE%8B%E5%AD%90"><span class="toc-text">sudo的例子</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#urllib-parse%E7%9A%84%E4%BE%8B%E5%AD%90"><span class="toc-text">urllib.parse的例子</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BD%9C%E8%80%85%E7%9A%84%E5%8F%91%E7%8E%B0"><span class="toc-text">作者的发现</span></a></li></ol>
     </aside>
   
@@ -282,6 +283,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

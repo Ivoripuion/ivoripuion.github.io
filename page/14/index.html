@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -110,7 +111,7 @@
 
 
 
-<!-- ACT III: ARCHIVE STREAM (BENTO GRID ⇄ HOVER-PREVIEW INDEX) -->
+<!-- ACT II: ARCHIVE STREAM (TRUE FULL-SITE REALM NAV + BENTO/INDEX SWITCHER) -->
 <section id="archive-stream" aria-label="Archive Stream">
   <div class="ds-sec-head">
     <h2 class="ds-sec-title">ARCHIVE PAGE // 014</h2>
@@ -118,13 +119,13 @@
   </div>
 
   <div class="ds-filter-bar">
-    <div class="ds-tabs" id="ds-filter-tabs">
-      <button type="button" class="ds-tab active" data-filter="ALL">ALL</button>
-      <button type="button" class="ds-tab" data-filter="SEC">SEC · 网安</button>
-      <button type="button" class="ds-tab" data-filter="PSY">PSY · 精神分析</button>
-      <button type="button" class="ds-tab" data-filter="PHI">PHI · 哲学</button>
-      <button type="button" class="ds-tab" data-filter="LOG">LOG · 随笔</button>
-    </div>
+    <nav class="ds-tabs" aria-label="Archive Realms">
+      <a class="ds-tab active" href="/#archive-stream">ALL · 全部 (149)</a>
+      <a class="ds-tab" data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+      <a class="ds-tab" data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+      <a class="ds-tab" data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+      <a class="ds-tab" href="/categories/">全部分类与标签 ↗</a>
+    </nav>
     <div class="ds-view-switch" id="ds-view-switch">
       <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
       <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
@@ -134,247 +135,67 @@
   <div class="ds-feed" id="ds-feed">
     
       
-<article class="ds-card " data-domain="SEC" data-cover="/cover/android_reverse.png">
-  <a class="ds-card-cover" href="/2023/12/03/%E6%89%8B%E6%9C%BA%E9%80%86%E5%90%91/" tabindex="-1">
-    <img src="/cover/android_reverse.png" alt="安卓逆向笔记" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card is-featured" data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2023/07/02/%E3%80%8A%E7%BA%A2%E8%B1%86%E3%80%8B%E9%99%B6%E4%BA%91%E6%BD%9C%E2%80%94%E2%80%94%E4%B8%89%E9%87%8D%E5%88%9B%E4%BC%A4%E4%B8%8B%E7%9A%84%E4%B8%BB%E4%BD%93%E6%80%A7%E5%9B%9E%E5%BD%92/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="《红豆》陶云潜——三重创伤下的主体性回归" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x89C9</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-hex">0x4772</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
       </div>
       
     </div>
 
-    <a href="/2023/12/03/%E6%89%8B%E6%9C%BA%E9%80%86%E5%90%91/">
-      <h3 class="ds-card-title">安卓逆向笔记</h3>
+    <a href="/2023/07/02/%E3%80%8A%E7%BA%A2%E8%B1%86%E3%80%8B%E9%99%B6%E4%BA%91%E6%BD%9C%E2%80%94%E2%80%94%E4%B8%89%E9%87%8D%E5%88%9B%E4%BC%A4%E4%B8%8B%E7%9A%84%E4%B8%BB%E4%BD%93%E6%80%A7%E5%9B%9E%E5%BD%92/">
+      <h3 class="ds-card-title">《红豆》陶云潜——三重创伤下的主体性回归</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">Lesson 5 动态调试入门 开启调试的方法（jeb好像也会自动开启目标进程的调试模式）： 在AndroidManifest.xml加一行配置： android:debuggable…</p>
+      <p class="ds-card-excerpt">《红豆》陶云潜——三重创伤下的主体性回归 对精神分析而言，《红豆》中的三子陶云潜是一个绝佳的分析案例：童年时期的和兄长的二元欲望关系，兄长战死后的第一重创伤、简望舒道明心声后的二重创伤、白思尧死亡后的三重创伤的相互作用。对陶云潜而言，根本性的创伤仍旧是兄长死亡的第一重创伤，并且在关键的二重创伤和重放式的三重创伤后，陶云潜的欲望与大他者的欲望彻底分离…</p>
     
 
     <div class="ds-card-meta">
-      <span>2023-12-03</span>
-      <span>615 chars · 1m</span>
+      <span>2023-07-02</span>
+      <span>1.7k chars · 4m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2024/01/11/%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E6%81%8B%E8%B6%B3/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="为什么是恋足" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/lookawry.webp">
+  <a class="ds-card-cover" href="/2023/06/29/%E3%80%8ALooking-Awry-An-Introduction-to-Jacques-Lacan-through-Popular-Culture%E3%80%8B/" tabindex="-1">
+    <img src="/cover/lookawry.webp" alt="《Looking Awry: An Introduction to Jacques Lacan through Popular Culture》" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x5C0C</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0x2B18</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2024/01/11/%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E6%81%8B%E8%B6%B3/">
-      <h3 class="ds-card-title">为什么是恋足</h3>
+    <a href="/2023/06/29/%E3%80%8ALooking-Awry-An-Introduction-to-Jacques-Lacan-through-Popular-Culture%E3%80%8B/">
+      <h3 class="ds-card-title">《Looking Awry: An Introduction to Jacques Lacan through Popular Culture》</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">一般对恋足的分析会将其归类为恋物癖的一种，也就是在俄狄浦斯第二阶段中，儿童拒绝承认母亲的阉割——也许有什么可能性，母亲无论如何都拥有阳具，继而将别的什么东西作为阴茎的替代贴给女人，恋物…</p>
+      <p class="ds-card-excerpt">Preface Walter Benjamin pointed out that Mozart and Kant had the same idea of marriage, whic…</p>
     
 
     <div class="ds-card-meta">
-      <span>2024-01-11</span>
-      <span>1.4k chars · 3m</span>
+      <span>2023-06-29</span>
+      <span>438 chars · 1m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="LOG" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2023/12/03/%E8%B5%84%E6%9C%AC%E4%B8%BB%E4%B9%89%E8%A7%86%E8%A7%92%E7%9A%84%E5%BF%83%E7%90%86%E5%AD%A6%E8%AF%8D%E6%B1%87/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="令人作呕的生理学（心理学）词汇" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0xC85C</span>
-        <span class="ds-badge log">[LOG] 随笔</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/12/03/%E8%B5%84%E6%9C%AC%E4%B8%BB%E4%B9%89%E8%A7%86%E8%A7%92%E7%9A%84%E5%BF%83%E7%90%86%E5%AD%A6%E8%AF%8D%E6%B1%87/">
-      <h3 class="ds-card-title">令人作呕的生理学（心理学）词汇</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">令人作呕的生理学（心理学）词汇 最近一段时间看到不少所谓的心理学术语，其实不过是父权主义、罗格斯中心主义视角下拜物教包装出来的玩意，其内核依旧是资本主义，因此沿用本雅明的“生理学”来描…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-12-03</span>
-      <span>741 chars · 2m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="LOG" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2023/12/26/%E4%B8%BA%E4%BB%80%E4%B9%88%E6%88%91%E4%BB%AC%E6%80%BB%E6%98%AF%E5%9C%A8%E7%AD%89%E4%B8%80%E4%B8%AA%E6%95%91%E4%B8%96%E4%B8%BB/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="为什么我们总是在等一个救世主" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x656D</span>
-        <span class="ds-badge log">[LOG] 随笔</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/12/26/%E4%B8%BA%E4%BB%80%E4%B9%88%E6%88%91%E4%BB%AC%E6%80%BB%E6%98%AF%E5%9C%A8%E7%AD%89%E4%B8%80%E4%B8%AA%E6%95%91%E4%B8%96%E4%B8%BB/">
-      <h3 class="ds-card-title">为什么我们总是在等一个救世主</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">海德格尔将“常人”定义为此在操劳着消散于世的非本真状态，而要从非本真通往其所谓的本真状态就需要一种本真能在的此在式的见证，即决心：向来因为落后于自己的可能性而有罪责的此在终于在良知的评…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-12-26</span>
-      <span>1.1k chars · 3m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="LOG" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2023/12/24/Three%20types%20of%20misogyny%20instead%20of%20two%20levels/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="Three types of misogyny instead of two levels" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x136C</span>
-        <span class="ds-badge log">[LOG] 随笔</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/12/24/Three%20types%20of%20misogyny%20instead%20of%20two%20levels/">
-      <h3 class="ds-card-title">Three types of misogyny instead of two levels</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">There is always a platitude that exists two levels of misogyny, wherein the first level is l…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-12-24</span>
-      <span>204 chars · 1m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E6%B2%B3%E8%BE%B9%E7%9A%84%E9%94%99%E8%AF%AF.jpg">
-  <a class="ds-card-cover" href="/2023/11/02/%E6%B2%B3%E8%BE%B9%E7%9A%84%E5%8E%9F%E4%B9%90/" tabindex="-1">
-    <img src="/cover/%E6%B2%B3%E8%BE%B9%E7%9A%84%E9%94%99%E8%AF%AF.jpg" alt="河边的原乐" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x5910</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/11/02/%E6%B2%B3%E8%BE%B9%E7%9A%84%E5%8E%9F%E4%B9%90/">
-      <h3 class="ds-card-title">河边的原乐</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">从超我的二重性中我们不难推导出一个所谓和谐稳定的社会向来预设了一个能毁灭一切的原初凶手，这也是弗洛伊德在《图腾与禁忌》中提及的原初父亲——这样一个前神话中的享有原乐的父亲没有经过阉割而…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-11-02</span>
-      <span>1.6k chars · 4m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PSY" data-cover="/img/default_cover.jpg">
-  <a class="ds-card-cover" href="/2023/10/15/%E4%BB%8E%E4%B8%80%E4%B8%AA%E5%B0%8F%E6%B8%B8%E6%88%8F%E8%AE%B2%E8%B5%B7/" tabindex="-1">
-    <img src="/img/default_cover.jpg" alt="从一个小游戏讲起" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x6482</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/10/15/%E4%BB%8E%E4%B8%80%E4%B8%AA%E5%B0%8F%E6%B8%B8%E6%88%8F%E8%AE%B2%E8%B5%B7/">
-      <h3 class="ds-card-title">从一个小游戏讲起</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">我们可以设想这么一个游戏：在黑板上随意写一些数字，比如 0、1、2 ，然后让人在黑板上写一个没有写在黑板上的数字。这时悖论发生了：当一个“没有写在黑板上的数字”铭刻在黑板上的那一刻（比…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-10-15</span>
-      <span>1.8k chars · 4m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="SEC" data-cover="/cover/yara.png">
-  <a class="ds-card-cover" href="/2023/04/22/yara%E5%BC%95%E6%93%8E%E8%B0%83%E7%A0%94/" tabindex="-1">
-    <img src="/cover/yara.png" alt="yara引擎调研" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x35A6</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/04/22/yara%E5%BC%95%E6%93%8E%E8%B0%83%E7%A0%94/">
-      <h3 class="ds-card-title">yara引擎调研</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">yara引擎调研 规则通用性问题 使用CS4.0生成如下的payload，其中powershell脚本10个，pe后门12个，dll文件2个，共计24个样本： 且这些样本的md5值均不…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-04-22</span>
-      <span>10.0k chars · 24m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PHI" data-cover="/cover/%E8%BE%A9%E8%AF%81%E6%B3%95%E7%9A%84%E5%8E%86%E9%99%A9.jpg">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E8%BE%A9%E8%AF%81%E6%B3%95%E7%9A%84%E5%8E%86%E9%99%A9.jpg">
   <a class="ds-card-cover" href="/2023/05/28/Adventures-of-the-Dialectic/" tabindex="-1">
     <img src="/cover/%E8%BE%A9%E8%AF%81%E6%B3%95%E7%9A%84%E5%8E%86%E9%99%A9.jpg" alt="Adventures of the Dialectic" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -382,7 +203,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x61FF</span>
-        <span class="ds-badge phi">[PHI] 哲学</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
       </div>
       
     </div>
@@ -404,7 +225,127 @@
 
     
       
-<article class="ds-card " data-domain="PHI" data-cover="/cover/%E5%AD%98%E5%9C%A8%E4%B8%8E%E6%97%B6%E9%97%B4.jpg">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E5%AD%98%E5%9C%A8%E4%B8%BB%E4%B9%89%E6%98%AF%E4%B8%80%E7%A7%8D%E4%BA%BA%E9%81%93%E4%B8%BB%E4%B9%89.png">
+  <a class="ds-card-cover" href="/2023/05/28/note%E2%80%94%E2%80%94%E3%80%8A%E5%AD%98%E5%9C%A8%E4%B8%BB%E4%B9%89%E6%98%AF%E4%B8%80%E7%A7%8D%E4%BA%BA%E9%81%93%E4%B8%BB%E4%B9%89%E3%80%8B/" tabindex="-1">
+    <img src="/cover/%E5%AD%98%E5%9C%A8%E4%B8%BB%E4%B9%89%E6%98%AF%E4%B8%80%E7%A7%8D%E4%BA%BA%E9%81%93%E4%B8%BB%E4%B9%89.png" alt="note——《存在主义是一种人道主义》" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x789B</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/05/28/note%E2%80%94%E2%80%94%E3%80%8A%E5%AD%98%E5%9C%A8%E4%B8%BB%E4%B9%89%E6%98%AF%E4%B8%80%E7%A7%8D%E4%BA%BA%E9%81%93%E4%B8%BB%E4%B9%89%E3%80%8B/">
+      <h3 class="ds-card-title">note——《存在主义是一种人道主义》</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">演讲的前因后果 出自萨特的养女阿尔莱特·阿尔坎——这篇演讲的起因： 社会层面，《自由之路》出版背景下，媒体对其思想的断章取义导致公众对其思想的误会； 学术圈里，由于很多知识分子对萨特思…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-05-28</span>
+      <span>2.5k chars · 6m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E5%AF%BC%E8%AF%BB%E6%8B%89%E5%BA%B7.webp">
+  <a class="ds-card-cover" href="/2023/05/08/%E3%80%8A%E5%AF%BC%E8%AF%BB%E6%8B%89%E5%BA%B7%E3%80%8B%E7%AC%94%E8%AE%B0/" tabindex="-1">
+    <img src="/cover/%E5%AF%BC%E8%AF%BB%E6%8B%89%E5%BA%B7.webp" alt="《导读拉康》笔记" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xC1B9</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/05/08/%E3%80%8A%E5%AF%BC%E8%AF%BB%E6%8B%89%E5%BA%B7%E3%80%8B%E7%AC%94%E8%AE%B0/">
+      <h3 class="ds-card-title">《导读拉康》笔记</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">为什么是拉康 深刻影响到拉康的人：斯宾诺莎（幼年时期，近乎无）、达利、弗洛伊德。 虽然法国当时反对精神分析思潮很严重，但是超现实主义给拉康的精神分析思想的发展提供了环境，他的博士论文是…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-05-08</span>
+      <span>1.7w chars · 41m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="REAL" data-cover="/cover/yara.png">
+  <a class="ds-card-cover" href="/2023/04/22/yara%E5%BC%95%E6%93%8E%E8%B0%83%E7%A0%94/" tabindex="-1">
+    <img src="/cover/yara.png" alt="yara引擎调研" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x35A6</span>
+        <span class="ds-badge sec">REAL · #病毒检测</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/04/22/yara%E5%BC%95%E6%93%8E%E8%B0%83%E7%A0%94/">
+      <h3 class="ds-card-title">yara引擎调研</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">yara引擎调研 规则通用性问题 使用CS4.0生成如下的payload，其中powershell脚本10个，pe后门12个，dll文件2个，共计24个样本： 且这些样本的md5值均不…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-04-22</span>
+      <span>10.0k chars · 24m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="REAL" data-cover="/cover/caldera.png">
+  <a class="ds-card-cover" href="/2022/12/04/BAS-CALDERA%E4%BD%93%E9%AA%8C/" tabindex="-1">
+    <img src="/cover/caldera.png" alt="BAS_CALDERA体验" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x88D5</span>
+        <span class="ds-badge sec">REAL · #BAS</span>
+      </div>
+      
+    </div>
+
+    <a href="/2022/12/04/BAS-CALDERA%E4%BD%93%E9%AA%8C/">
+      <h3 class="ds-card-title">BAS_CALDERA体验</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">caldera试用 简介 caldera由MITRE团队开发，成立于2015年，第一版发行于2017年，主要用于攻击模拟，主要用于： 自动化突防和模拟训练 在网络侧识别脆弱点 降低培训…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2022-12-04</span>
+      <span>1.2k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E5%AD%98%E5%9C%A8%E4%B8%8E%E6%97%B6%E9%97%B4.jpg">
   <a class="ds-card-cover" href="/2022/11/21/%E7%AC%94%E8%AE%B0%EF%BC%9A%E5%AD%98%E5%9C%A8%E4%B8%8E%E6%97%B6%E9%97%B4/" tabindex="-1">
     <img src="/cover/%E5%AD%98%E5%9C%A8%E4%B8%8E%E6%97%B6%E9%97%B4.jpg" alt="笔记：存在与时间" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -412,7 +353,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x628F</span>
-        <span class="ds-badge phi">[PHI] 哲学</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
       </div>
       
     </div>
@@ -433,6 +374,66 @@
 </article>
 
     
+      
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E5%AD%98%E5%9C%A8%E4%B8%8E%E8%99%9A%E6%97%A0.webp">
+  <a class="ds-card-cover" href="/2022/11/20/%E7%AC%94%E8%AE%B0%EF%BC%9A%E5%AD%98%E5%9C%A8%E4%B8%8E%E8%99%9A%E6%97%A0/" tabindex="-1">
+    <img src="/cover/%E5%AD%98%E5%9C%A8%E4%B8%8E%E8%99%9A%E6%97%A0.webp" alt="笔记：存在与虚无" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x604F</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2022/11/20/%E7%AC%94%E8%AE%B0%EF%BC%9A%E5%AD%98%E5%9C%A8%E4%B8%8E%E8%99%9A%E6%97%A0/">
+      <h3 class="ds-card-title">笔记：存在与虚无</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">一些词语 aventure——奇遇 avenir——未来 导言 现象的观念 近代思想把存在还原为一系列显露存在物的显象：这里应该还是从认识论的角度理解的，由黑格尔开始的一种思想，既然在…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2022-11-20</span>
+      <span>740 chars · 2m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E5%BE%B7%E5%9B%BD%E5%93%B2%E5%AD%A6.webp">
+  <a class="ds-card-cover" href="/2022/09/06/%E5%BE%B7%E5%9B%BD%E5%93%B2%E5%AD%A6%E9%80%89%E8%AF%BB/" tabindex="-1">
+    <img src="/cover/%E5%BE%B7%E5%9B%BD%E5%93%B2%E5%AD%A6.webp" alt="德国哲学选读" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x9335</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2022/09/06/%E5%BE%B7%E5%9B%BD%E5%93%B2%E5%AD%A6%E9%80%89%E8%AF%BB/">
+      <h3 class="ds-card-title">德国哲学选读</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">哲学是什么？ 学哲学的难点：并非自然科学；需要系统的哲学史学习；没有统一的范式，不存在谁对谁错。 学习哲学史的意义 哲学史这个学科是从黑格尔才开始的，号称发现了哲学发展的内在规律。 黑…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2022-09-06</span>
+      <span>3.4w chars · 80m</span>
+    </div>
+  </div>
+</article>
+
+    
   </div>
 
   
@@ -446,6 +447,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

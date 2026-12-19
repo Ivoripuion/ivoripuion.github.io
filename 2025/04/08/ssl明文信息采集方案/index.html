@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0xB5C2</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">ssl明文信息采集方案</h1>
       <div class="ds-post-meta">
@@ -126,9 +127,9 @@
       
         <div class="ds-post-tags">
           
-            <a class="ds-tag-chip" href="/tags/%E4%BA%91%E5%AE%89%E5%85%A8/"># 云安全</a>
-          
             <a class="ds-tag-chip" href="/tags/%E9%9A%8F%E7%AC%94/"># 随笔</a>
+          
+            <a class="ds-tag-chip" href="/tags/%E4%BA%91%E5%AE%89%E5%85%A8/"># 云安全</a>
           
             <a class="ds-tag-chip" href="/tags/ebpf/"># ebpf</a>
           
@@ -250,8 +251,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#hook%E7%9A%84%E5%AE%9E%E7%8E%B0%E7%BB%86%E8%8A%82"><span class="toc-text">hook的实现细节</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#SSL-read-SSL-write"><span class="toc-text">SSL_read&amp;SSL_write</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%A1%88"><span class="toc-text">实现方案</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#BPF%E5%AE%9E%E7%8E%B0%EF%BC%8C%E5%85%B3%E9%94%AE%E7%9A%84Hook%E7%82%B9"><span class="toc-text">BPF实现，关键的Hook点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8%E6%88%B7%E6%80%81%E7%9A%84%E5%A4%84%E7%90%86"><span class="toc-text">用户态的处理</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%B5%8B%E8%AF%95"><span class="toc-text">测试</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#python%E8%B0%83%E7%94%A8%E7%9A%84ssl%E6%98%8E%E6%96%87%E4%BF%A1%E6%81%AF%E6%8D%95%E8%8E%B7"><span class="toc-text">python调用的ssl明文信息捕获</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95"><span class="toc-text">稳定性测试</span></a></li></ol></li></ol>
     </aside>
   
@@ -261,6 +262,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

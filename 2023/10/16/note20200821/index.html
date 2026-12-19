@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0xE284</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">note20200821</h1>
       <div class="ds-post-meta">
@@ -336,8 +337,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Hook%E7%9A%84%E5%88%86%E7%B1%BB"><span class="toc-text">Hook的分类</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Address-Hook"><span class="toc-text">Address Hook</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%84%E7%B1%BB%E8%A1%A8%E4%B8%AD%E7%9A%84%E5%9C%B0%E5%9D%80"><span class="toc-text">各类表中的地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%84%E7%90%86%E4%BE%8B%E7%A8%8B%E5%9C%B0%E5%9D%80"><span class="toc-text">处理例程地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%89%B9%E6%AE%8A%E5%9F%BA%E7%A1%80%E5%99%A8%E4%B8%AD%E7%9A%84%E5%9C%B0%E5%9D%80"><span class="toc-text">特殊基础器中的地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%89%B9%E5%AE%9A%E7%9A%84%E5%87%BD%E6%95%B0%E6%8C%87%E9%92%88"><span class="toc-text">特定的函数指针</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Inline-Hook"><span class="toc-text">Inline Hook</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#jmp-xxxxxxxx-5%E5%AD%97%E8%8A%82"><span class="toc-text">jmp xxxxxxxx(5字节)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#push-xxxxxxxx-ret-6%E5%AD%97%E8%8A%82"><span class="toc-text">push xxxxxxxx&#x2F;ret(6字节)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#mov-eax-xxxxxxx-jmp-eax-7%E5%AD%97%E8%8A%82"><span class="toc-text">mov eax,xxxxxxx&#x2F;jmp eax(7字节)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#call-Hook-%E6%9B%B4%E6%8D%A2%E6%8C%87%E4%BB%A4%E6%88%96%E8%BE%93%E5%85%A5%E8%A1%A8"><span class="toc-text">call Hook(更换指令或输入表)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#HotPatch-Hook"><span class="toc-text">HotPatch Hook</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8E%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86%E7%9A%84Hook"><span class="toc-text">基于异常处理的Hook</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%BA%9B%E4%B8%8D%E6%98%AFHook%E7%9A%84Hook"><span class="toc-text">一些不是Hook的Hook</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#PE%E6%96%87%E4%BB%B6%E8%A2%AB%E6%84%9F%E6%9F%93%EF%BC%8C%E5%AF%BC%E8%87%B4OEP%E8%A2%AB%E4%BF%AE%E6%94%B9"><span class="toc-text">PE文件被感染，导致OEP被修改</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E5%9B%9E%E8%B0%83%E6%9C%BA%E5%88%B6%E5%92%8C%E5%88%86%E5%B1%82%E6%A8%A1%E5%9E%8B"><span class="toc-text">系统回调机制和分层模型</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Hook%E4%BD%8D%E7%BD%AE%E7%9A%84%E6%8C%91%E9%80%89"><span class="toc-text">Hook位置的挑选</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Hook%E7%9A%84%E5%85%B8%E5%9E%8B%E8%BF%87%E7%A8%8B"><span class="toc-text">Hook的典型过程</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Address-Hook%E5%AE%9E%E6%96%BD%E8%BF%87%E7%A8%8B"><span class="toc-text">Address Hook实施过程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#IAT-Hook"><span class="toc-text">IAT Hook</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%99%9A%E5%87%BD%E6%95%B0Hook"><span class="toc-text">虚函数Hook</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SSDT-Hook"><span class="toc-text">SSDT Hook</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Inline-Hook%E5%AE%9E%E6%96%BD%E8%BF%87%E7%A8%8B"><span class="toc-text">Inline Hook实施过程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B7%E4%BD%93%E8%BF%87%E7%A8%8B"><span class="toc-text">具体过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#tips"><span class="toc-text">tips</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Hook%E7%9A%84%E6%A3%80%E6%B5%8B"><span class="toc-text">Hook的检测</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Address-Hook%E6%A3%80%E6%B5%8B"><span class="toc-text">Address Hook检测</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Inline-Hook%E6%A3%80%E6%B5%8B"><span class="toc-text">Inline Hook检测</span></a></li></ol></li></ol>
     </aside>
   
@@ -347,6 +348,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

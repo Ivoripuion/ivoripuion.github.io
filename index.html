@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -109,7 +110,7 @@
       
 
 
-<!-- ACT I: MINIMALIST CINEMATIC BORROMEAN HERO STAGE -->
+<!-- ACT I: MONUMENTAL 3D BORROMEAN KNOT CENTERPIECE HERO -->
 <section class="ds-hero-wrap">
   <div class="ds-hero ds-hero-minimal">
     <div class="ds-hero-grid">
@@ -129,130 +130,137 @@
           <span id="ds-quote-text">「无意识像一种协议那样被结构化。」</span>
         </div>
 
+        <div style="margin:-1rem 0 1.65rem;font-family:var(--ds-mono);font-size:.72rem;color:var(--ds-muted);">
+          REPRESSED // <span class="redacted" tabindex="0" title="悬停或点击解密被压抑的能指">Il n'y a pas d'Autre de l'Autre</span>
+        </div>
+
         <div class="ds-cta-row" style="margin-bottom:0;">
           <a href="#archive-stream" class="ds-btn primary"><span>ARCHIVE</span><span>↓</span></a>
           <button type="button" class="ds-btn" data-open-search><span>SEARCH</span><span style="opacity:.55">/</span></button>
+          <button type="button" class="ds-btn" data-open-cli><span>&gt;_ CLI</span><span style="opacity:.55">`</span></button>
         </div>
       </div>
 
-      <!-- Interactive 3D Borromean Knot Centerpiece (True Over/Under Weave + Click Expand + objet petit a) -->
+      <!-- Monumental Mathematically Authentic 3-Fold Over/Under Borromean Knot -->
       <div class="ds-holo-stage">
         <div class="ds-holo-open" id="ds-holo-card" data-expanded="0">
-          <svg class="ds-holo-svg" id="ds-knot-svg" viewBox="0 0 260 260" role="img" aria-label="Interactive Borromean Knot with objet petit a">
+          <svg class="ds-holo-svg" id="ds-knot-svg" viewBox="0 0 300 300" role="img" aria-label="Interactive Borromean Knot with objet petit a">
             <defs>
-              <filter id="ds-glow-r" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              <filter id="ds-glow-r" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
-              <filter id="ds-glow-s" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              <filter id="ds-glow-s" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
-              <filter id="ds-glow-i" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              <filter id="ds-glow-i" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur stdDeviation="3.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
+              <radialGradient id="ds-a-vortex" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--ds-real)" stop-opacity="0.34"/>
+                <stop offset="65%" stop-color="var(--ds-sym)" stop-opacity="0.09"/>
+                <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+              </radialGradient>
             </defs>
 
-            <!-- Outer Orbital Reticles -->
-            <circle class="ds-ring r1" cx="130" cy="130" r="118" />
-            <circle class="ds-ring r2" cx="130" cy="130" r="98" />
-
-            <!-- Pulse Shockwave Rings (fire on click!) -->
-            <circle class="ds-knot-wave" id="ds-knot-wave-1" cx="130" cy="132" r="18" />
-            <circle class="ds-knot-wave wave-2" id="ds-knot-wave-2" cx="130" cy="132" r="18" />
-
-            <!-- REAL RING (Top) -->
-            <g class="ds-knot-group grp-real" data-ring="real" data-href="/tags/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/">
-              <circle class="ds-ring-hit" cx="130" cy="94" r="52" />
-              <circle class="ds-ring k-real" cx="130" cy="94" r="52" filter="url(#ds-glow-r)" />
-              <circle class="ds-ring-flow flow-real" cx="130" cy="94" r="52" />
-              <text class="ds-holo-lbl lbl-real" x="130" y="57">REAL</text>
-              <text class="ds-holo-sub" x="130" y="68">漏洞 · 0x00</text>
+            <!-- Outer Orbital Schematic Rings & Axis Ticks -->
+            <circle class="ds-ring r1" cx="150" cy="154" r="138" />
+            <circle class="ds-ring r2" cx="150" cy="154" r="118" />
+            <g class="ds-knot-axes" aria-hidden="true">
+              <line x1="150" y1="8" x2="150" y2="20" />
+              <line x1="150" y1="286" x2="150" y2="296" />
+              <line x1="6" y1="154" x2="18" y2="154" />
+              <line x1="282" y1="154" x2="294" y2="154" />
             </g>
 
-            <!-- SYMBOLIC RING (Bottom-Left) -->
-            <g class="ds-knot-group grp-sym" data-ring="sym" data-href="/tags/%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90/">
-              <circle class="ds-ring-hit" cx="96" cy="152" r="52" />
-              <circle class="ds-ring k-sym" cx="96" cy="152" r="52" filter="url(#ds-glow-s)" />
-              <circle class="ds-ring-flow flow-sym" cx="96" cy="152" r="52" />
-              <text class="ds-holo-lbl lbl-sym" x="67" y="182">SYMBOLIC</text>
-              <text class="ds-holo-sub" x="67" y="193">拉康 · 哲学</text>
+            <!-- Central Vortex Aura & Triple Shockwave Rings -->
+            <circle cx="150" cy="154" r="46" fill="url(#ds-a-vortex)" class="ds-vortex-glow" />
+            <circle class="ds-knot-wave" id="ds-knot-wave-1" cx="150" cy="154" r="20" />
+            <circle class="ds-knot-wave wave-2" id="ds-knot-wave-2" cx="150" cy="154" r="20" />
+            <circle class="ds-knot-wave wave-3" id="ds-knot-wave-3" cx="150" cy="154" r="20" />
+
+            <!-- 1. REAL RING (Top: cx=150, cy=108, r=64) -->
+            <g class="ds-knot-group grp-real" data-ring="real" data-href="/realms/real/">
+              <circle class="ds-ring-hit" cx="150" cy="108" r="64" />
+              <circle class="ds-ring-halo halo-real" cx="150" cy="108" r="64" />
+              <circle class="ds-ring k-real" cx="150" cy="108" r="64" filter="url(#ds-glow-r)" />
+              <circle class="ds-ring-flow flow-real" cx="150" cy="108" r="64" />
+              <text class="ds-holo-lbl lbl-real" x="150" y="64">REAL</text>
+              <text class="ds-holo-sub" x="150" y="77">实在界 · 76</text>
             </g>
 
-            <!-- IMAGINARY RING (Bottom-Right) -->
-            <g class="ds-knot-group grp-img" data-ring="img" data-href="/tags/%E9%9A%8F%E7%AC%94/">
-              <circle class="ds-ring-hit" cx="164" cy="152" r="52" />
-              <circle class="ds-ring k-img" cx="164" cy="152" r="52" filter="url(#ds-glow-i)" />
-              <circle class="ds-ring-flow flow-img" cx="164" cy="152" r="52" />
-              <text class="ds-holo-lbl lbl-img" x="193" y="182">IMAGINARY</text>
-              <text class="ds-holo-sub" x="193" y="193">镜像 · 随笔</text>
+            <!-- 2. SYMBOLIC RING (Bottom-Left: cx=110, cy=177, r=64) -->
+            <g class="ds-knot-group grp-sym" data-ring="sym" data-href="/realms/symbolic/">
+              <circle class="ds-ring-hit" cx="110" cy="177" r="64" />
+              <circle class="ds-ring-halo halo-sym" cx="110" cy="177" r="64" />
+              <circle class="ds-ring k-sym" cx="110" cy="177" r="64" filter="url(#ds-glow-s)" />
+              <circle class="ds-ring-flow flow-sym" cx="110" cy="177" r="64" />
+              <text class="ds-holo-lbl lbl-sym" x="76" y="209">SYMBOLIC</text>
+              <text class="ds-holo-sub" x="76" y="222">象征界 · 38</text>
             </g>
 
-            <!-- True Borromean Over-Weave Bridge (REAL passes OVER IMAGINARY at right crossing) -->
-            <path class="ds-weave-bridge" d="M 164 132 A 52 52 0 0 0 179 112" />
+            <!-- 3. IMAGINARY RING (Bottom-Right: cx=190, cy=177, r=64) -->
+            <g class="ds-knot-group grp-img" data-ring="img" data-href="/realms/imaginary/">
+              <circle class="ds-ring-hit" cx="190" cy="177" r="64" />
+              <circle class="ds-ring-halo halo-img" cx="190" cy="177" r="64" />
+              <circle class="ds-ring k-img" cx="190" cy="177" r="64" filter="url(#ds-glow-i)" />
+              <circle class="ds-ring-flow flow-img" cx="190" cy="177" r="64" />
+              <text class="ds-holo-lbl lbl-img" x="224" y="209">IMAGINARY</text>
+              <text class="ds-holo-sub" x="224" y="222">想象界 · 35</text>
+            </g>
 
-            <!-- Hidden Lacanian Intersections (Reveal when expanded!) -->
+            <!-- Exact 3-Fold Symmetric Over/Under Borromean Weave Bridges (Knockout + Core) -->
+            <g class="ds-weave-layer" aria-hidden="true">
+              <!-- R over S (outer upper-left) -->
+              <path class="ds-weave-cut" d="M 92.2 135.49 A 64 64 0 0 1 86.71 98.47" />
+              <path class="ds-weave-bridge br-real" d="M 92.2 135.49 A 64 64 0 0 1 86.71 98.47" />
+              <!-- S over I (outer bottom) -->
+              <path class="ds-weave-cut" d="M 162.86 213.08 A 64 64 0 0 1 133.65 236.47" />
+              <path class="ds-weave-bridge br-sym" d="M 162.86 213.08 A 64 64 0 0 1 133.65 236.47" />
+              <!-- R over I (inner center-left) -->
+              <path class="ds-weave-cut" d="M 145.14 171.81 A 64 64 0 0 1 110.28 158.19" />
+              <path class="ds-weave-bridge br-real" d="M 145.14 171.81 A 64 64 0 0 1 110.28 158.19" />
+            </g>
+
+            <!-- Hidden Lacanian Jouissance & Sens Intersections (Reveal when expanded!) -->
             <g class="ds-knot-intersections" aria-hidden="true">
-              <text class="ds-inter-lbl" x="104" y="114">JΦ</text>
-              <text class="ds-inter-lbl" x="156" y="114">JA</text>
-              <text class="ds-inter-lbl" x="130" y="164">Sens</text>
+              <text class="ds-inter-lbl" x="115" y="134">JΦ</text>
+              <text class="ds-inter-sub" x="115" y="143">阳具享乐</text>
+              <text class="ds-inter-lbl" x="185" y="134">JA</text>
+              <text class="ds-inter-sub" x="185" y="143">他者享乐</text>
+              <text class="ds-inter-lbl" x="150" y="196">Sens</text>
+              <text class="ds-inter-sub" x="150" y="205">意义</text>
             </g>
 
-            <!-- Central objet petit a Trigger (Click to Explode / Zoom / Re-knot!) -->
+            <!-- Central objet petit a Vortex Trigger (Click to Explode / Zoom / Re-knot!) -->
             <g class="ds-objet-trigger" id="ds-objet-a-btn" role="button" tabindex="0" aria-label="展开或收拢博罗米结">
-              <circle class="ds-objet-aura" cx="130" cy="132" r="19" />
-              <text class="ds-holo-core ds-objet-a" x="130" y="133">a</text>
+              <circle class="ds-objet-outer" cx="150" cy="154" r="27" />
+              <circle class="ds-objet-aura" cx="150" cy="154" r="20" />
+              <text class="ds-holo-core ds-objet-a" x="150" y="155">a</text>
             </g>
           </svg>
-          <div class="ds-knot-caption" id="ds-knot-caption">点击中央 <i>a</i> 展开拓扑 · 点击三环进入领域</div>
+          <div class="ds-knot-readout" id="ds-knot-caption">点击中央 <i>a</i> 展开拓扑 · 点击三环直达三界（76 / 38 / 35）</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ACT II: THE THREE REALMS (BORROMEAN PORTALS) -->
-<section aria-label="Three Realms">
-  <div class="ds-sec-head">
-    <h2 class="ds-sec-title">01 // THE THREE REALMS — 博罗米三界入口</h2>
-    <span class="ds-sec-sub">REAL · SYMBOLIC · IMAGINARY</span>
-  </div>
-  <div class="ds-realms-grid">
-    <a class="ds-realm-card r-real ds-spotlight" href="/tags/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/">
-      <div class="ds-realm-top"><span>REAL // 0x00</span><span>SECURITY</span></div>
-      <h3 class="ds-realm-name">实在界 · 漏洞与底层</h3>
-      <p class="ds-realm-desc">0-Day 漏洞分析、二进制逆向、内核利用、Fuzzing、云安全与拒绝被协议收编的系统断点。</p>
-      <div class="ds-realm-foot"><span>73 ENTRIES</span><span>AUDIT ↗</span></div>
-    </a>
-    <a class="ds-realm-card r-sym ds-spotlight" href="/tags/%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90/">
-      <div class="ds-realm-top"><span>SYMBOLIC // S₁→S₂</span><span>THEORY</span></div>
-      <h3 class="ds-realm-name">象征界 · 拉康与哲学</h3>
-      <p class="ds-realm-desc">拉康研讨班精读、临床精神分析、存在主义、马克思主义与意识形态批判——直面大他者与能指链。</p>
-      <div class="ds-realm-foot"><span>64 ENTRIES</span><span>TRAVERSE ↗</span></div>
-    </a>
-    <a class="ds-realm-card r-img ds-spotlight" href="/tags/%E9%9A%8F%E7%AC%94/">
-      <div class="ds-realm-top"><span>IMAGINARY // i(a)</span><span>MIRROR &amp; ESSAY</span></div>
-      <h3 class="ds-realm-name">想象界 · 镜像与随笔</h3>
-      <p class="ds-realm-desc">流行文化与剧本杀解构、亲密关系、社会热点凝视、自我幻象剖析与日常闲言碎语。</p>
-      <div class="ds-realm-foot"><span>41 ENTRIES</span><span>REFLECT ↗</span></div>
-    </a>
-  </div>
-</section>
 
-
-<!-- ACT III: ARCHIVE STREAM (BENTO GRID ⇄ HOVER-PREVIEW INDEX) -->
+<!-- ACT II: ARCHIVE STREAM (TRUE FULL-SITE REALM NAV + BENTO/INDEX SWITCHER) -->
 <section id="archive-stream" aria-label="Archive Stream">
   <div class="ds-sec-head">
-    <h2 class="ds-sec-title">02 // ARCHIVE STREAM — 最新记录</h2>
+    <h2 class="ds-sec-title">01 // ARCHIVE STREAM — 最新记录</h2>
     <span class="ds-sec-sub">PAGE 1 / 15</span>
   </div>
 
   <div class="ds-filter-bar">
-    <div class="ds-tabs" id="ds-filter-tabs">
-      <button type="button" class="ds-tab active" data-filter="ALL">ALL</button>
-      <button type="button" class="ds-tab" data-filter="SEC">SEC · 网安</button>
-      <button type="button" class="ds-tab" data-filter="PSY">PSY · 精神分析</button>
-      <button type="button" class="ds-tab" data-filter="PHI">PHI · 哲学</button>
-      <button type="button" class="ds-tab" data-filter="LOG">LOG · 随笔</button>
-    </div>
+    <nav class="ds-tabs" aria-label="Archive Realms">
+      <a class="ds-tab active" href="/#archive-stream">ALL · 全部 (149)</a>
+      <a class="ds-tab" data-filter="REAL" href="/realms/real/">实在界 · 技术 (76)</a>
+      <a class="ds-tab" data-filter="SYMBOLIC" href="/realms/symbolic/">象征界 · 理论 (38)</a>
+      <a class="ds-tab" data-filter="IMAGINARY" href="/realms/imaginary/">想象界 · 随笔 (35)</a>
+      <a class="ds-tab" href="/categories/">全部分类与标签 ↗</a>
+    </nav>
     <div class="ds-view-switch" id="ds-view-switch">
       <button type="button" class="ds-view-btn active" data-view="bento">BENTO</button>
       <button type="button" class="ds-view-btn" data-view="list">INDEX</button>
@@ -262,7 +270,7 @@
   <div class="ds-feed" id="ds-feed">
     
       
-<article class="ds-card is-featured" data-domain="PSY" data-cover="/img/default_cover.jpg">
+<article class="ds-card is-featured" data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
   <a class="ds-card-cover" href="/2026/12/14/%E8%AE%B8%E6%84%BF%E6%9C%BA%E5%90%8E%E7%9A%84%E8%8D%92%E6%BC%A0/" tabindex="-1">
     <img src="/img/default_cover.jpg" alt="许愿机后的荒漠" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -270,10 +278,10 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0xBC46</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
       </div>
       
-        <span style="font-family:var(--ds-mono);font-size:.66rem;color:var(--ds-real);letter-spacing:.12em;">● LATEST ENTRY</span>
+        <span style="font-family:var(--ds-mono);font-size:.66rem;color:var(--ds-real);letter-spacing:.12em;">● FEATURED</span>
       
     </div>
 
@@ -294,7 +302,187 @@
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E5%B7%B4%E8%A5%BF%E6%BC%94%E8%AE%B2.webp">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/11/27/The-Clinical-Case-in-Psychoanalysis/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="The Clinical Case in Psychoanalysis - A Lacanian Perspective" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x1460</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/11/27/The-Clinical-Case-in-Psychoanalysis/">
+      <h3 class="ds-card-title">The Clinical Case in Psychoanalysis - A Lacanian Perspective</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">副扉页 The Clinical Case in Psychoanalysis explores the question of what makes a “case” in psyc…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-11-27</span>
+      <span>5.0w chars · 120m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/what-is-sex.webp">
+  <a class="ds-card-cover" href="/2026/10/20/what-is-sex/" tabindex="-1">
+    <img src="/cover/what-is-sex.webp" alt="What Is Sex? —— Alenka Zupančič" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xE2E7</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/10/20/what-is-sex/">
+      <h3 class="ds-card-title">What Is Sex? —— Alenka Zupančič</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">丛书前言 A short circuit occurs when there is a faulty connection in the network—faulty, of cour…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-10-20</span>
+      <span>23.8w chars · 567m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/09/18/%E7%BB%A7%E7%BB%AD%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="继续聊聊杨景媛" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x0F05</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/09/18/%E7%BB%A7%E7%BB%AD%E8%81%8A%E8%81%8A%E6%9D%A8%E6%99%AF%E5%AA%9B/">
+      <h3 class="ds-card-title">继续聊聊杨景媛</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">对杨景媛及其后续事情的批判往往会将其定义为后现代的猎巫行动——它们都是群体以绝对的正义之名，将具体的个人剥离出法律与理性的保护，用道德审判和集体暴力完成一场合法化私刑，展现了在互联网去…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-09-18</span>
+      <span>1.0k chars · 2m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/08/02/%E7%AE%80%E5%8D%95%E8%81%8A%E8%81%8A%E4%B8%AD%E8%A5%BF%E5%9C%9F%E5%9C%B0%E8%A7%82%E7%9A%84%E5%B7%AE%E5%BC%82/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="简单聊聊中西土地观的差异" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0xC01B</span>
+        <span class="ds-badge phi">IMAGINARY · #随笔</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/08/02/%E7%AE%80%E5%8D%95%E8%81%8A%E8%81%8A%E4%B8%AD%E8%A5%BF%E5%9C%9F%E5%9C%B0%E8%A7%82%E7%9A%84%E5%B7%AE%E5%BC%82/">
+      <h3 class="ds-card-title">简单聊聊中西土地观的差异</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">中国在两千多年前通过“礼崩乐坏”走向了世俗人文主义；而两希则在经历类似的危机后，走向了彻底的超验一神教。面对同样的文明困境，中国向大地扎根，西方则望向了彼岸。 两希文明的精神底层奠基于…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-08-02</span>
+      <span>1.5k chars · 4m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/07/10/note%E2%80%94%E2%80%94%E3%80%8A%E8%B6%85%E8%B6%8A%E7%A6%8F%E6%9F%AF%E3%80%8B/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="note——《超越福柯》" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x50BD</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/07/10/note%E2%80%94%E2%80%94%E3%80%8A%E8%B6%85%E8%B6%8A%E7%A6%8F%E6%9F%AF%E3%80%8B/">
+      <h3 class="ds-card-title">note——《超越福柯》</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">第一部分：话语分析或意识形态批判？ 福柯的“话语分析”在批评圈是非常主流的，以至于有人认为它可以代替意识形态批判范式。 福柯分析话语： 话语概念 历史主义话语分析 为什么是话语？ 福柯…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-07-10</span>
+      <span>1.2w chars · 29m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/07/02/%E4%BB%8E%E2%80%98%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%E2%80%99%E8%AF%B4%E8%B5%B7/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="从‘恋与深空’说起" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x5959</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
+      </div>
+      
+    </div>
+
+    <a href="/2026/07/02/%E4%BB%8E%E2%80%98%E6%81%8B%E4%B8%8E%E6%B7%B1%E7%A9%BA%E2%80%99%E8%AF%B4%E8%B5%B7/">
+      <h3 class="ds-card-title">从‘恋与深空’说起</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">以男性夜魔作为爱和欲望底色而建构出色情狂式爱恋结构、躲在面具后面的女性特质在面对可以永恒推延欲望满足的、极致物化形态的、向来已经死去的“男人”时，理所当然地会陷入由匮乏所驱动的、发源于…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2026-07-02</span>
+      <span>1.2k chars · 3m</span>
+    </div>
+  </div>
+</article>
+
+    
+      
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/cover/%E5%B7%B4%E8%A5%BF%E6%BC%94%E8%AE%B2.webp">
   <a class="ds-card-cover" href="/2026/06/16/%E9%98%90%E9%87%8A%E6%8B%89%E5%BA%B7%EF%BC%9A%E5%9C%A8%E5%B7%B4%E8%A5%BF%E7%9A%84%E6%BC%94%E8%AE%B2/" tabindex="-1">
     <img src="/cover/%E5%B7%B4%E8%A5%BF%E6%BC%94%E8%AE%B2.webp" alt="阐释拉康：在巴西的演讲" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -302,7 +490,7 @@
     <div class="ds-card-top">
       <div class="ds-badges">
         <span class="ds-hex">0x2F1A</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
       </div>
       
     </div>
@@ -324,240 +512,60 @@
 
     
       
-<article class="ds-card " data-domain="PHI" data-cover="/cover/%E7%9B%B8%E5%AD%A6%E5%85%A5%E9%97%A8.webp">
-  <a class="ds-card-cover" href="/2025/01/28/%E7%9B%B8%E5%AD%A6%E5%85%A5%E9%97%A8/" tabindex="-1">
-    <img src="/cover/%E7%9B%B8%E5%AD%A6%E5%85%A5%E9%97%A8.webp" alt="相学入门" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="IMAGINARY" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/05/18/%E4%B9%9F%E8%AE%B8%E5%A4%B1%E8%B4%A5%EF%BC%8C%E4%B9%9F%E8%AE%B8%E6%9B%B4%E5%A4%9A%EF%BC%9A%E5%85%B3%E4%BA%8Eexo-king/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="也许失败，也许更多：关于EXO King" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x4FBE</span>
-        <span class="ds-badge phi">[PHI] 哲学</span>
+        <span class="ds-hex">0x4E6A</span>
+        <span class="ds-badge phi">IMAGINARY · #精神分析</span>
       </div>
       
     </div>
 
-    <a href="/2025/01/28/%E7%9B%B8%E5%AD%A6%E5%85%A5%E9%97%A8/">
-      <h3 class="ds-card-title">相学入门</h3>
+    <a href="/2026/05/18/%E4%B9%9F%E8%AE%B8%E5%A4%B1%E8%B4%A5%EF%BC%8C%E4%B9%9F%E8%AE%B8%E6%9B%B4%E5%A4%9A%EF%BC%9A%E5%85%B3%E4%BA%8Eexo-king/">
+      <h3 class="ds-card-title">也许失败，也许更多：关于EXO King</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">面相 部位 性质 该看的年龄 好&amp;#x2F;坏的 男 女 额 智慧 15-30 喜光泽、饱满、高；宽：利于事业；窄：安静在家 标准高：四指；高则指挥高；不足则冲动，容易极端 标准：三指…</p>
+      <p class="ds-card-excerpt">EXO King是教科书式的回溯性建构的事件：一个云南工人的偶然出镜，在AIGC技术的加持与数百万网民的共创中，被塑造成了K-pop历史上“被资本抹杀的第13人”。这是一次注定失败的解…</p>
     
 
     <div class="ds-card-meta">
-      <span>2025-01-28</span>
-      <span>973 chars · 2m</span>
+      <span>2026-05-18</span>
+      <span>1.1k chars · 3m</span>
     </div>
   </div>
 </article>
 
     
       
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E7%96%BE%E9%A3%8E%E6%80%92%E6%B6%9B.webp">
-  <a class="ds-card-cover" href="/2024/01/16/%E7%96%BE%E9%A3%8E%E6%80%92%E6%B6%9B%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90%E5%85%A5%E9%97%A8/" tabindex="-1">
-    <img src="/cover/%E7%96%BE%E9%A3%8E%E6%80%92%E6%B6%9B.webp" alt="疾风怒涛精神分析入门" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+<article class="ds-card " data-domain="SYMBOLIC" data-cover="/img/default_cover.jpg">
+  <a class="ds-card-cover" href="/2026/04/07/note%E2%80%94%E2%80%94Meat-or-How-to-Kill-Oedipus-in-Cyberspace/" tabindex="-1">
+    <img src="/img/default_cover.jpg" alt="note——Meat (or How to Kill Oedipus in Cyberspace)" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0xEADD</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-hex">0xD1B8</span>
+        <span class="ds-badge psy">SYMBOLIC · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2024/01/16/%E7%96%BE%E9%A3%8E%E6%80%92%E6%B6%9B%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90%E5%85%A5%E9%97%A8/">
-      <h3 class="ds-card-title">疾风怒涛精神分析入门</h3>
+    <a href="/2026/04/07/note%E2%80%94%E2%80%94Meat-or-How-to-Kill-Oedipus-in-Cyberspace/">
+      <h3 class="ds-card-title">note——Meat (or How to Kill Oedipus in Cyberspace)</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">非常不错易懂的拉康入门文章，春节期间一口气看完了，笔记分享给诸位。 那么，写给需要精神分析的人——精神分析为何而存在？ 精神分析是一种临床实践 精神分析不是精神科医疗、心理咨询治疗的疗…</p>
+      <p class="ds-card-excerpt">That fall, all that the Mission talked about was control: arms control, information control,…</p>
     
 
     <div class="ds-card-meta">
-      <span>2024-01-16</span>
-      <span>1.8w chars · 44m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E7%9A%84%E5%9F%BA%E7%A1%80.webp">
-  <a class="ds-card-cover" href="/2025/06/13/%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E7%9A%84%E5%9F%BA%E7%A1%80/" tabindex="-1">
-    <img src="/cover/%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E7%9A%84%E5%9F%BA%E7%A1%80.webp" alt="精神分析技术的基础" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x7758</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
-      </div>
-      
-    </div>
-
-    <a href="/2025/06/13/%E7%B2%BE%E7%A5%9E%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E7%9A%84%E5%9F%BA%E7%A1%80/">
-      <h3 class="ds-card-title">精神分析技术的基础</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">倾听与听见 我们通常的倾听方式忽视或者拒绝了他人的相异性，换言之，我们的倾听有立场&amp;#x2F;预设&amp;#x2F;偏见&amp;#x2F;习惯性地用之前的经验去理解。分析家也不能屈从于共情，因为这…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2025-06-13</span>
-      <span>1.5w chars · 36m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="SEC" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2025/01/16/%E8%AF%AD%E6%B3%95%E6%B7%B7%E6%B7%86%E6%BC%8F%E6%B4%9E/" tabindex="-1">
-    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="语法混淆漏洞" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0xCF7B</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
-      </div>
-      
-    </div>
-
-    <a href="/2025/01/16/%E8%AF%AD%E6%B3%95%E6%B7%B7%E6%B7%86%E6%BC%8F%E6%B4%9E/">
-      <h3 class="ds-card-title">语法混淆漏洞</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">语法混淆漏洞：指系统中的两个或多个组件因语法规则的模糊或不一致而以不同方式解释同一输入时所发生的现象。 文件上传漏洞的经典案例 在 HTML 表单中上传文件时，即 enctype=&amp;q…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2025-01-16</span>
-      <span>1.8k chars · 4m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PHI" data-cover="/cover/%E8%A5%BF%E6%96%B9%E5%93%B2%E5%AD%A6%E5%8F%B2.webp">
-  <a class="ds-card-cover" href="/2022/07/20/%E8%A5%BF%E6%96%B9%E5%93%B2%E5%AD%A6%E5%8F%B2-%E7%AC%94%E8%AE%B0/" tabindex="-1">
-    <img src="/cover/%E8%A5%BF%E6%96%B9%E5%93%B2%E5%AD%A6%E5%8F%B2.webp" alt="西方哲学史_笔记" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x1730</span>
-        <span class="ds-badge phi">[PHI] 哲学</span>
-      </div>
-      
-    </div>
-
-    <a href="/2022/07/20/%E8%A5%BF%E6%96%B9%E5%93%B2%E5%AD%A6%E5%8F%B2-%E7%AC%94%E8%AE%B0/">
-      <h3 class="ds-card-title">西方哲学史_笔记</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">哲学的诞生 希腊文明的历史背景 希腊哲学发端于公元前6世纪，终止于公元6世纪。 公元529年，皈依了基督教的东罗马帝国皇帝查士丁尼封闭最后一所柏拉图学院，一般以此作为希腊哲学终结的标志…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2022-07-20</span>
-      <span>3.5w chars · 83m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E6%B0%B8%E4%B8%8D%E8%A4%AA%E8%89%B2%E7%9A%84%E5%B1%B1%E6%A5%82%E6%9E%97.webp">
-  <a class="ds-card-cover" href="/2023/09/18/%E6%B0%B8%E4%B8%8D%E8%A4%AA%E8%89%B2%E7%9A%84%E8%AF%AD%E9%9F%B3/" tabindex="-1">
-    <img src="/cover/%E6%B0%B8%E4%B8%8D%E8%A4%AA%E8%89%B2%E7%9A%84%E5%B1%B1%E6%A5%82%E6%9E%97.webp" alt="永不褪色的语音" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x4722</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/09/18/%E6%B0%B8%E4%B8%8D%E8%A4%AA%E8%89%B2%E7%9A%84%E8%AF%AD%E9%9F%B3/">
-      <h3 class="ds-card-title">永不褪色的语音</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">在《永不褪色的山楂林》中有这样一个桥段：秦阳为了隐秘地表达对学生马塞的爱意，告诉马塞俄语中“你好”的表达是“Я люблю тебя”并期待马塞以相同的语音回复，而实际上这句话的含义是…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-09-18</span>
-      <span>989 chars · 2m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="SEC" data-cover="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp">
-  <a class="ds-card-cover" href="/2023/10/22/%E7%94%B1XSS%E5%88%B0%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/" tabindex="-1">
-    <img src="/cover/%E4%BA%91%E5%AE%89%E5%85%A8.webp" alt="由XSS到网络安全" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x9C92</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/10/22/%E7%94%B1XSS%E5%88%B0%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">
-      <h3 class="ds-card-title">由XSS到网络安全</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">这是本人大一上期末水的一篇期末作业，当时刚接触网络安全，整体思想以及技术水平还是比较稚嫩的，但是文末对安全的理解，即“完全的公开或者是相对的保密”是作为我的安全方向的本体论贯穿我的整个…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-10-22</span>
-      <span>5.2k chars · 12m</span>
-    </div>
-  </div>
-</article>
-
-    
-      
-<article class="ds-card " data-domain="PSY" data-cover="/cover/%E6%8B%89%E5%BA%B7%E8%AE%BA%E7%88%B1.webp">
-  <a class="ds-card-cover" href="/2025/06/23/%E6%8B%89%E5%BA%B7%E8%AE%BA%E7%88%B1/" tabindex="-1">
-    <img src="/cover/%E6%8B%89%E5%BA%B7%E8%AE%BA%E7%88%B1.webp" alt="拉康论爱" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0xB308</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
-      </div>
-      
-    </div>
-
-    <a href="/2025/06/23/%E6%8B%89%E5%BA%B7%E8%AE%BA%E7%88%B1/">
-      <h3 class="ds-card-title">拉康论爱</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">导言 爱是开端 祖师爷弗洛伊德就是通过分析他的一个女性病人的转移之爱发现这些情感能够被利用并使其作为治疗过程中的发动力。 爱的抱怨 一部分人对于灵魂伴侣的追求实则就是追求一个完美的镜像…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2025-06-23</span>
-      <span>1.2w chars · 28m</span>
+      <span>2026-04-07</span>
+      <span>4.1w chars · 98m</span>
     </div>
   </div>
 </article>
@@ -576,6 +584,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

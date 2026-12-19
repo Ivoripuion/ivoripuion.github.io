@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x247B</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">APT分析及TTPs提取</h1>
       <div class="ds-post-meta">
@@ -368,24 +369,24 @@
 
     <nav class="ds-post-nav" aria-label="Post Navigation">
       
-        <a class="ds-nav-card" href="/2023/10/16/2020-4-21/">
+        <a class="ds-nav-card" href="/2023/10/16/0day-8/">
           <div class="ds-nav-dir">← NEWER ENTRY</div>
-          <div class="ds-nav-title">一道笔试题</div>
+          <div class="ds-nav-title">note chapter 8</div>
         </a>
       
 
       
-        <a class="ds-nav-card" href="/2023/10/16/CVE-2010-2883/" style="text-align:right;">
+        <a class="ds-nav-card" href="/2023/10/16/2020-4-21/" style="text-align:right;">
           <div class="ds-nav-dir">OLDER ENTRY →</div>
-          <div class="ds-nav-title">CVE-2010-2883分析</div>
+          <div class="ds-nav-title">一道笔试题</div>
         </a>
       
     </nav>
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#APT%E5%88%86%E6%9E%90%E5%8F%8ATTPs%E6%8F%90%E5%8F%96"><span class="toc-text">APT分析及TTPs提取</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%94%BB%E5%87%BB%E4%BA%8B%E4%BB%B6"><span class="toc-text">攻击事件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%94%BB%E5%87%BB%E4%BA%8B%E4%BB%B6%E7%9A%84%E6%A0%B8%E5%BF%83%E5%85%83%E7%B4%A0"><span class="toc-text">攻击事件的核心元素</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#APT"><span class="toc-text">APT</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#APT%E7%9A%84%E6%94%BB%E5%87%BB%E7%89%B9%E7%82%B9"><span class="toc-text">APT的攻击特点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#APT%E5%85%A5%E4%BE%B5%E7%9A%84%E6%96%B9%E5%BC%8F"><span class="toc-text">APT入侵的方式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#APT%E4%BA%8B%E4%BB%B6%E5%88%86%E6%9E%90"><span class="toc-text">APT事件分析</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#APT%E4%BA%8B%E4%BB%B6%E5%88%86%E6%9E%90%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E5%BC%8F"><span class="toc-text">APT事件分析的两种方式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#IoC%E5%B1%82%E7%BA%A7"><span class="toc-text">IoC层级</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#TTPs%E6%8F%90%E5%8F%96"><span class="toc-text">TTPs提取</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8F%90%E5%8F%96%E9%9A%BE%E7%82%B9"><span class="toc-text">提取难点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%89%B9%E5%BE%81%E7%9F%A9%E9%98%B5"><span class="toc-text">特征矩阵</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8B%E4%BB%B6%E9%93%BE%E5%9B%BE"><span class="toc-text">事件链图</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#TTPs%E4%BD%BF%E7%94%A8%E5%8F%8A%E5%85%B6%E5%BD%92%E5%9B%A0%E5%88%A4%E6%96%AD"><span class="toc-text">TTPs使用及其归因判断</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%90%BD%E5%9C%B0%E6%80%9D%E8%80%83"><span class="toc-text">落地思考</span></a></li></ol></li></ol>
     </aside>
   
@@ -395,6 +396,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

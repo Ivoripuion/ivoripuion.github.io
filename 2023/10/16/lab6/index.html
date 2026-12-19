@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x0766</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">恶意代码分析实战 Lab6</h1>
       <div class="ds-post-meta">
@@ -250,17 +251,17 @@
       
 
       
-        <a class="ds-nav-card" href="/2023/10/16/lab7/" style="text-align:right;">
+        <a class="ds-nav-card" href="/2023/10/16/lab11/" style="text-align:right;">
           <div class="ds-nav-dir">OLDER ENTRY →</div>
-          <div class="ds-nav-title">恶意代码分析实战 Lab7</div>
+          <div class="ds-nav-title">恶意代码分析实战 Lab11</div>
         </a>
       
     </nav>
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Lab6-1"><span class="toc-text">Lab6-1</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Q1%EF%BC%9A%E5%9C%A8main%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E7%9A%84%E5%94%AF%E4%B8%80%E5%AD%90%E8%BF%87%E7%A8%8B%E4%B8%AD%E5%8F%91%E7%8E%B0%E7%9A%84%E4%B8%BB%E8%A6%81%E4%BB%A3%E7%A0%81%E7%BB%93%E6%9E%84%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q1：在main函数调用的唯一子过程中发现的主要代码结构是什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q2%EF%BC%9A%E4%BD%8D%E4%BA%8E0x40105F%E7%9A%84%E5%AD%90%E8%BF%87%E7%A8%8B%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q2：位于0x40105F的子过程是什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q3%EF%BC%9A%E8%BF%99%E4%B8%AA%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%9B%AE%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q3：这个程序的目的是什么？</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Lab6-2"><span class="toc-text">Lab6-2</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Q1%EF%BC%9Amain%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%AD%90%E8%BF%87%E7%A8%8B%E6%89%A7%E8%A1%8C%E4%BA%86%E4%BB%80%E4%B9%88%E6%93%8D%E4%BD%9C%EF%BC%9F"><span class="toc-text">Q1：main函数调用的第一个子过程执行了什么操作？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q2%EF%BC%9A%E4%BD%8D%E4%BA%8E0x40117F%E7%9A%84%E5%AD%90%E8%BF%87%E7%A8%8B%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q2：位于0x40117F的子过程是什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q3%EF%BC%9A%E8%A2%ABmain%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E7%9A%84%E7%AC%AC%E4%BA%8C%E4%B8%AA%E5%AD%90%E8%BF%87%E7%A8%8B%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q3：被main函数调用的第二个子过程做了什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q4%EF%BC%9A%E5%9C%A8%E8%BF%99%E4%B8%AA%E5%AD%90%E8%BF%87%E7%A8%8B%E4%B8%AD%E4%BD%BF%E7%94%A8%E4%BA%86%E4%BB%80%E4%B9%88%E7%B1%BB%E5%9E%8B%E7%9A%84%E4%BB%A3%E7%A0%81%E7%BB%93%E6%9E%84%EF%BC%9F"><span class="toc-text">Q4：在这个子过程中使用了什么类型的代码结构？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q5%EF%BC%9A%E5%9C%A8%E8%BF%99%E4%B8%AA%E7%A8%8B%E5%BA%8F%E4%B8%AD%E6%9C%89%E4%BB%BB%E4%BD%95%E5%9F%BA%E4%BA%8E%E7%BD%91%E7%BB%9C%E7%9A%84%E7%89%B9%E5%BE%81%E7%9A%84%E6%8C%87%E7%A4%BA%E5%90%97%EF%BC%9F"><span class="toc-text">Q5：在这个程序中有任何基于网络的特征的指示吗？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E7%9A%84%E7%9B%AE%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">这个恶意代码的目的是什么？</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Lab6-3"><span class="toc-text">Lab6-3</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Q1%EF%BC%9A%E6%AF%94%E8%BE%83%E5%9C%A8main%E5%87%BD%E6%95%B0%E4%BA%8E%E5%AE%9E%E9%AA%8C6-2%E7%9A%84mian%E5%87%BD%E6%95%B0%E7%9A%84%E8%B0%83%E7%94%A8%E3%80%82%E4%BB%8Emain%E4%B8%AD%E8%B0%83%E7%94%A8%E7%9A%84%E6%96%B0%E7%9A%84%E5%87%BD%E6%95%B0%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q1：比较在main函数于实验6-2的mian函数的调用。从main中调用的新的函数是什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q2%EF%BC%9A%E8%BF%99%E4%B8%AA%E6%96%B0%E7%9A%84%E5%87%BD%E6%95%B0%E4%BD%BF%E7%94%A8%E7%9A%84%E5%8F%82%E6%95%B0%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q2：这个新的函数使用的参数是什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q3%EF%BC%9A%E8%BF%99%E4%B8%AA%E5%87%BD%E6%95%B0%E5%8C%85%E5%90%AB%E7%9A%84%E4%B8%BB%E8%A6%81%E4%BB%A3%E7%A0%81%E7%BB%93%E6%9E%84%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q3：这个函数包含的主要代码结构是什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q4%EF%BC%9A%E8%BF%99%E4%B8%AA%E5%87%BD%E6%95%B0%E8%83%BD%E5%A4%9F%E5%81%9A%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q4：这个函数能够做什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q5%EF%BC%9A%E5%9C%A8%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E4%B8%AD%E6%9C%89%E4%BB%80%E4%B9%88%E6%9C%AC%E5%9C%B0%E7%89%B9%E5%BE%81%EF%BC%9F"><span class="toc-text">Q5：在这个恶意代码中有什么本地特征？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q6%EF%BC%9A%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E7%9A%84%E7%9B%AE%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q6：这个恶意代码的目的是什么？</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Lab6-4"><span class="toc-text">Lab6-4</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Q1%EF%BC%9A%E5%9C%A8%E5%AE%9E%E9%AA%8C6-3%E5%92%8C6-4%E7%9A%84main%E5%87%BD%E6%95%B0%E4%B8%AD%E7%9A%84%E8%B0%83%E7%94%A8%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB%E7%9A%84%E5%8C%BA%E5%88%AB%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-text">Q1：在实验6-3和6-4的main函数中的调用之间的关系的区别是什么？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q2%EF%BC%9A%E4%BB%80%E4%B9%88%E6%96%B0%E7%9A%84%E4%BB%A3%E7%A0%81%E7%BB%93%E6%9E%84%E5%B7%B2%E7%BB%8F%E8%A2%AB%E6%B7%BB%E5%8A%A0%E5%88%B0main%E4%B8%AD%EF%BC%9F"><span class="toc-text">Q2：什么新的代码结构已经被添加到main中？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q3%EF%BC%9A%E8%BF%99%E4%B8%AA%E5%AE%9E%E9%AA%8C%E7%9A%84%E8%A7%A3%E6%9E%90HTML%E7%9A%84%E5%87%BD%E6%95%B0%E5%92%8C%E5%89%8D%E9%9D%A2%E5%AE%9E%E9%AA%8C%E4%B8%AD%E7%9A%84%E9%82%A3%E4%BA%9B%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="toc-text">Q3：这个实验的解析HTML的函数和前面实验中的那些有什么区别？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q4%EF%BC%9A%E8%BF%99%E4%B8%AA%E7%A8%8B%E5%BA%8F%E4%BC%9A%E8%BF%90%E8%A1%8C%E5%A4%9A%E4%B9%85%EF%BC%9F%EF%BC%88%E5%81%87%E8%AE%BE%E5%AE%83%E5%B7%B2%E7%BB%8F%E8%BF%9E%E6%8E%A5%E5%88%B0%E4%BA%92%E8%81%94%E7%BD%91%E3%80%82%EF%BC%89"><span class="toc-text">Q4：这个程序会运行多久？（假设它已经连接到互联网。）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q5%EF%BC%9A%E5%9C%A8%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E4%B8%AD%E6%9C%89%E4%BB%80%E4%B9%88%E6%96%B0%E7%9A%84%E5%9F%BA%E4%BA%8E%E7%BD%91%E7%BB%9C%E7%9A%84%E8%BF%B9%E8%B1%A1%E5%90%97%EF%BC%9F"><span class="toc-text">Q5：在这个恶意代码中有什么新的基于网络的迹象吗？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Q6%EF%BC%9A%E8%BF%99%E4%B8%AA%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E7%9A%84%E7%9B%AE%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F-1"><span class="toc-text">Q6：这个恶意代码的目的是什么？</span></a></li></ol></li></ol>
     </aside>
   
@@ -270,6 +271,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

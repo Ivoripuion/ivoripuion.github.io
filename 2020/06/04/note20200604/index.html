@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0xC2B7</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">note20200604</h1>
       <div class="ds-post-meta">
@@ -258,8 +259,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#notes-from-chapter-4"><span class="toc-text">notes from chapter 4</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#x86-64%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A"><span class="toc-text">x86-64函数调用约定</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%99%9A%E5%87%BD%E6%95%B0%E7%9B%B8%E5%85%B3"><span class="toc-text">虚函数相关</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#notes-from-chapter-5"><span class="toc-text">notes from chapter 5</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%BA%9B%E9%AA%8C%E8%AF%81%E4%BA%A7%E5%93%81%E5%BA%8F%E5%88%97%E5%8F%B7%E7%9A%84%E6%96%B9%E6%B3%95"><span class="toc-text">一些验证产品序列号的方法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%86%E7%94%A8%E6%88%B7%E5%90%8D%E7%AD%89%E4%BF%A1%E6%81%AF%E4%BD%9C%E4%B8%BA%E8%87%AA%E5%8F%98%E9%87%8F%EF%BC%8C%E9%80%9A%E8%BF%87%E5%87%BD%E6%95%B0F%E5%8F%98%E6%8D%A2%E4%B9%8B%E5%90%8E%E5%BE%97%E5%88%B0%E6%B3%A8%E5%86%8C%E7%A0%81"><span class="toc-text">将用户名等信息作为自变量，通过函数F变换之后得到注册码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%9A%E8%BF%87%E6%B3%A8%E5%86%8C%E7%A0%81%E9%AA%8C%E8%AF%81%E7%94%A8%E6%88%B7%E5%90%8D%E7%9A%84%E6%AD%A3%E7%A1%AE%E6%80%A7"><span class="toc-text">通过注册码验证用户名的正确性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%9A%E8%BF%87%E5%AF%B9%E7%AD%89%E5%87%BD%E6%95%B0%E6%A3%80%E6%9F%A5%E6%B3%A8%E5%86%8C%E7%A0%81"><span class="toc-text">通过对等函数检查注册码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%8C%E6%97%B6%E5%B0%86%E7%94%A8%E6%88%B7%E5%90%8D%E5%92%8C%E6%B3%A8%E5%86%8C%E7%A0%81%E4%BD%9C%E4%B8%BA%E8%87%AA%E5%8F%98%E9%87%8F%EF%BC%88%E5%8D%B3%E9%87%87%E7%94%A8%E4%BA%8C%E5%85%83%E5%87%BD%E6%95%B0%EF%BC%89"><span class="toc-text">同时将用户名和注册码作为自变量（即采用二元函数）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E6%94%BB%E5%87%BB%E5%BA%8F%E5%88%97%E5%8F%B7%E4%BF%9D%E6%8A%A4%E6%9C%BA%E5%88%B6"><span class="toc-text">如何攻击序列号保护机制</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E7%BA%A6%E6%9D%9F%E6%80%A7%E5%8E%9F%E5%88%99"><span class="toc-text">数据约束性原则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#hmemecpy%E5%87%BD%E6%95%B0"><span class="toc-text">hmemecpy函数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A9%E7%94%A8%E6%8F%90%E7%A4%BA%E4%BF%A1%E6%81%AF"><span class="toc-text">利用提示信息</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B3%A8%E5%86%8C%E6%9C%BA%E5%88%B6%E4%BD%9C"><span class="toc-text">注册机制作</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#keymake"><span class="toc-text">keymake</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#F1-%E7%94%A8%E6%88%B7%E5%90%8D-F2-%E5%AF%86%E7%A0%81-%E5%9E%8B%E6%B3%A8%E5%86%8C%E6%9C%BA%E6%97%B6"><span class="toc-text">F1(用户名)&#x3D;F2(密码)型注册机时</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A0%B4%E8%A7%A3nag"><span class="toc-text">破解nag</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%8F%9C%E5%8D%95%E5%8A%9F%E8%83%BD%E9%99%90%E5%88%B6"><span class="toc-text">菜单功能限制</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#KeyFile"><span class="toc-text">KeyFile</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A0%B4%E8%A7%A3%E6%80%9D%E8%B7%AF"><span class="toc-text">破解思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A0%B4%E8%A7%A3%E8%BF%87%E7%A8%8B"><span class="toc-text">破解过程</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%AA%E8%BF%90%E8%A1%8C%E8%BF%90%E8%A1%8C%E4%B8%80%E4%B8%AA%E5%AE%9E%E4%BE%8B"><span class="toc-text">只运行运行一个实例</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%B3%95"><span class="toc-text">实现方法</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-9-%E5%B8%B8%E7%94%A8%E6%96%AD%E7%82%B9%E9%9B%86%E5%90%88"><span class="toc-text">5.9 常用断点集合</span></a></li></ol></li></ol>
     </aside>
   
@@ -269,6 +270,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

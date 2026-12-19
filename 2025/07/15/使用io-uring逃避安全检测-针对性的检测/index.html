@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x2FEE</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">使用io_uring逃避安全检测&amp;针对性的检测</h1>
       <div class="ds-post-meta">
@@ -126,9 +127,9 @@
       
         <div class="ds-post-tags">
           
-            <a class="ds-tag-chip" href="/tags/%E4%BA%91%E5%AE%89%E5%85%A8/"># 云安全</a>
-          
             <a class="ds-tag-chip" href="/tags/%E9%9A%8F%E7%AC%94/"># 随笔</a>
+          
+            <a class="ds-tag-chip" href="/tags/%E4%BA%91%E5%AE%89%E5%85%A8/"># 云安全</a>
           
             <a class="ds-tag-chip" href="/tags/ebpf/"># ebpf</a>
           
@@ -228,8 +229,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-text">背景</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%B3%E4%BA%8Eio-uring"><span class="toc-text">关于io_uring</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#io-uring%E6%B6%89%E5%8F%8A%E7%9A%84%E5%85%B3%E9%94%AE%E7%9A%84%E8%B0%83%E7%94%A8"><span class="toc-text">io_uring涉及的关键的调用</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#syscall"><span class="toc-text">syscall</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E6%88%B7%E6%80%81%E5%BA%93liburing%E7%9A%84%E4%B8%80%E4%BA%9BAPI"><span class="toc-text">用户态库liburing的一些API</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#DEMO"><span class="toc-text">DEMO</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Curing%EF%BC%9A%E9%80%83%E9%81%BF%E5%AE%89%E5%85%A8%E4%BA%A7%E5%93%81%E6%A3%80%E6%B5%8B"><span class="toc-text">Curing：逃避安全产品检测</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%92%88%E5%AF%B9%E6%80%A7%E7%9A%84%E6%A3%80%E6%B5%8B"><span class="toc-text">针对性的检测</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol>
     </aside>
   
@@ -239,6 +240,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

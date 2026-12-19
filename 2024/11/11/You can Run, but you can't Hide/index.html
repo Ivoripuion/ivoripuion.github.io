@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x5BD8</span>
-        <span class="ds-badge sec">[SEC] 网安</span>
+        <span class="ds-badge sec">[REAL] 安全 · 技术</span>
       </div>
       <h1 class="ds-post-title">You can Run, but you can&#39;t Hide.</h1>
       <div class="ds-post-meta">
@@ -252,8 +253,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#You-can-Run-but-you-can%E2%80%99t-Hide"><span class="toc-text">You can Run, but you can’t Hide</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Why-do-security-products-scan-memory"><span class="toc-text">Why do security products scan memory?</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Overview-of-memory-scanners"><span class="toc-text">Overview of memory scanners</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Evasion-recap"><span class="toc-text">Evasion recap</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Kyle-Avery-Avoiding-Memory-Scanners-Customizing-Malware-to-Evade-YARA-PE-sieve-and-More"><span class="toc-text">Kyle Avery - Avoiding Memory Scanners: Customizing Malware to Evade YARA, PE-sieve, and More</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Gargoyle"><span class="toc-text">Gargoyle</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Niche-memory-scanners"><span class="toc-text">Niche memory scanners</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Immutable-code-page-principle-violations"><span class="toc-text">Immutable code page principle violations</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#An-interesting-discovery"><span class="toc-text">An interesting discovery</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Control-Flow-Guard-bitmap-recap"><span class="toc-text">Control Flow Guard bitmap recap</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#CFG-bitmap-anomalies"><span class="toc-text">CFG bitmap anomalies</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Evasion-opportunities"><span class="toc-text">Evasion opportunities</span></a></li></ol></li></ol>
     </aside>
   
@@ -263,6 +264,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>

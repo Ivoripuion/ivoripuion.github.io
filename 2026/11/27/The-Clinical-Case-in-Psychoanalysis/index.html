@@ -40,6 +40,7 @@
   <canvas id="ds-shader" aria-hidden="true"></canvas>
   <div class="ds-aurora" aria-hidden="true"></div>
   <canvas id="ds-field" aria-hidden="true"></canvas>
+  <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
   <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
@@ -114,7 +115,7 @@
     <header class="ds-post-header">
       <div class="ds-badges">
         <span class="ds-hex">0x1460</span>
-        <span class="ds-badge psy">[PSY] 精神分析</span>
+        <span class="ds-badge psy">[SYMBOLIC] 拉康 · 哲学</span>
       </div>
       <h1 class="ds-post-title">The Clinical Case in Psychoanalysis - A Lacanian Perspective</h1>
       <div class="ds-post-meta">
@@ -384,8 +385,8 @@
   </article>
 
   
-    <aside class="ds-toc-aside" id="ds-toc" aria-label="Table of Contents">
-      <div class="ds-toc-title">OUTLINE // TOC</div>
+    <aside class="ds-toc-aside" id="ds-toc" aria-label="Call Stack TOC">
+      <div class="ds-toc-title">CALL STACK // RIP ▸</div>
       <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%AF%E6%89%89%E9%A1%B5"><span class="toc-text">副扉页</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8D"><span class="toc-text">介绍</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E7%A7%8D%E4%B8%8E%E4%BC%97%E4%B8%8D%E5%90%8C%E7%9A%84%E4%B8%B4%E5%BA%8A"><span class="toc-text">一种与众不同的临床</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E7%A7%8D%E9%97%B2%E8%81%8A%E5%AE%9E%E8%B7%B5"><span class="toc-text">一种闲聊实践</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%8B%AC%E7%89%B9%E6%80%A7%E5%92%8C%E7%8B%AC%E4%B8%80%E6%80%A7"><span class="toc-text">独特性和独一性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9E%E5%9C%A8%E7%95%8C%E7%9A%84%E4%B8%B4%E5%BA%8A"><span class="toc-text">实在界的临床</span></a></li></ol></li></ol></li></ol>
     </aside>
   
@@ -395,6 +396,10 @@
 
     <footer class="ds-footer">
       <span>[ $ ] 米惜 // Ivoripuion · 2020–2026</span>
+      <span class="ds-exist-gauge" id="ds-exist-gauge" title="Sein-zum-Tode // 向死而在 · 年度时间流逝遥测">
+        <span id="ds-exist-text">YEAR // 00.00000% ELAPSED</span>
+        <span class="ds-exist-track"><i id="ds-exist-fill"></i></span>
+      </span>
       <span>INFOSEC × LACANISM × EXISTENTIALISM · <a href="javascript:void(0)" data-open-cli style="color:var(--ds-sym)">&gt;_ dasein-sh</a></span>
     </footer>
   </div>
