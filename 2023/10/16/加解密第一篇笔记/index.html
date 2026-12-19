@@ -189,11 +189,11 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;idc.idc&gt;</span><br><span class="line">static decrypt(from, size, key ) &#123; </span><br><span class="line">   auto i, x; </span><br><span class="line">   for ( i=0; i &lt; size; i=i+1 ) &#123; </span><br><span class="line">      x = Byte(from); </span><br><span class="line">      x = (x^key); </span><br><span class="line">      PatchByte(from,x); </span><br><span class="line">      from = from + 1;</span><br><span class="line">   &#125; </span><br><span class="line"> Message(&quot;\n&quot; + &quot;Decrypt Complete\n&quot;);</span><br><span class="line">&#125; </span><br><span class="line"></span><br><span class="line"> </span><br></pre></td></tr></table></figure>
     </div>
 
-    <!-- WASM f32 Cosine Similarity Related Signifiers -->
+    <!-- Related Signifiers -->
     <section class="ds-related" id="ds-related" data-current-url="/2023/10/16/%E5%8A%A0%E8%A7%A3%E5%AF%86%E7%AC%AC%E4%B8%80%E7%AF%87%E7%AC%94%E8%AE%B0/" aria-label="Related Signifiers">
       <div class="ds-related-head">
         <span class="ds-related-k">RELATED SIGNIFIERS // 关联能指</span>
-        <span class="ds-related-meta" id="ds-related-meta">WASM f32 COSINE · COMPUTING...</span>
+        <span class="ds-related-meta" id="ds-related-meta">FURTHER READING</span>
       </div>
       <div class="ds-related-grid" id="ds-related-grid"></div>
     </section>
@@ -365,7 +365,7 @@
     };
   </script>
   <script defer src="/vendor/APlayer.min.js"></script>
-  <script defer src="/js/dasein.js?v=2026v9"></script></script>
+  <script defer src="/js/dasein.js?v=2026v10"></script></script>
   
   
   <script>

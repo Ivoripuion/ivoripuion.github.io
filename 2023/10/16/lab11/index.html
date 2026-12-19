@@ -189,7 +189,7 @@
 <p><code>sub_10001097</code>将读取的内容进行数学运算：</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> __cdecl <span class="title">sub_10001097</span><span class="params">(<span class="type">char</span> a1, <span class="type">unsigned</span> __int8 a2)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">  <span class="keyword">return</span> a1 ^ (<span class="number">666</span> * a2 &gt;&gt; <span class="number">4</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>将Lab11-02.ini中的内容按照上述逻辑解密得出”<a href="mailto:&#x62;&#105;&#108;&#x6c;&#121;&#64;&#x6d;&#x61;&#x6c;&#x77;&#x61;&#114;&#101;&#x61;&#x6e;&#97;&#108;&#x79;&#115;&#105;&#x73;&#98;&#x6f;&#111;&#107;&#46;&#99;&#111;&#109;">&#x62;&#105;&#108;&#x6c;&#121;&#64;&#x6d;&#x61;&#x6c;&#x77;&#x61;&#114;&#101;&#x61;&#x6e;&#97;&#108;&#x79;&#115;&#105;&#x73;&#98;&#x6f;&#111;&#107;&#46;&#99;&#111;&#109;</a>“： </p>
+<p>将Lab11-02.ini中的内容按照上述逻辑解密得出”<a href="mailto:&#98;&#x69;&#108;&#108;&#x79;&#64;&#109;&#97;&#x6c;&#119;&#97;&#114;&#x65;&#x61;&#x6e;&#97;&#x6c;&#121;&#115;&#105;&#x73;&#x62;&#111;&#111;&#107;&#46;&#99;&#x6f;&#109;">&#98;&#x69;&#108;&#108;&#x79;&#64;&#109;&#97;&#x6c;&#119;&#97;&#114;&#x65;&#x61;&#x6e;&#97;&#x6c;&#121;&#115;&#105;&#x73;&#x62;&#111;&#111;&#107;&#46;&#99;&#x6f;&#109;</a>“： </p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;cstring&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="function"><span class="type">char</span> <span class="title">test</span><span class="params">(<span class="type">char</span> a1,<span class="type">int</span> a2)</span> </span>&#123;</span><br><span class="line">	<span class="keyword">return</span> a1 ^ (<span class="number">666</span> * a2 &gt;&gt; <span class="number">4</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">	<span class="type">char</span> *ptr = <span class="string">&quot;CHMMXaL@MV@SD@O@MXRHRCNNJBNL&quot;</span>;</span><br><span class="line">	<span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="built_in">strlen</span>(ptr); ++i) &#123;</span><br><span class="line">		cout &lt;&lt; <span class="built_in">test</span>(ptr[i], <span class="number">0x32</span>);</span><br><span class="line">	&#125;</span><br><span class="line">	cout &lt;&lt; endl;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p><img src="/2023/10/16/lab11/dbg3.JPG"></p>
@@ -231,7 +231,7 @@
 <p><code>sub_1000113D</code>函数首先判断<code>send</code>的字符串中是否有”RCPT TO:”的字符串，即调用<code>send</code>的方法是否为一个SMTP协议的方法：</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> ( <span class="built_in">strstr</span>(Str, SubStr) )                    <span class="comment">// RCPT TO:</span></span><br><span class="line">  &#123;</span><br><span class="line">    v4 = <span class="built_in">strlen</span>(::Str);</span><br><span class="line">    <span class="built_in">memcpy</span>(Dst, aRcptTo_1, v4);</span><br><span class="line">    v5 = <span class="built_in">strlen</span>(aRcptTo_2);</span><br><span class="line">    <span class="built_in">memcpy</span>(&amp;Dst[v5], email_address_100034A0, <span class="number">0x101</span>u);</span><br><span class="line">    <span class="built_in">strcat</span>(Dst, Source);</span><br><span class="line">    v6 = <span class="built_in">strlen</span>(Dst);</span><br><span class="line">    <span class="built_in">trampoline_10003484</span>(a1, Dst, v6, a4);</span><br><span class="line">  &#125;</span><br></pre></td></tr></table></figure>
 
-<p>然后会向先前解密得到的地址”<a href="mailto:&#98;&#x69;&#x6c;&#108;&#x79;&#64;&#x6d;&#x61;&#108;&#119;&#97;&#x72;&#x65;&#x61;&#110;&#97;&#108;&#x79;&#115;&#105;&#115;&#98;&#111;&#111;&#x6b;&#46;&#x63;&#x6f;&#109;">&#98;&#x69;&#x6c;&#108;&#x79;&#64;&#x6d;&#x61;&#108;&#119;&#97;&#x72;&#x65;&#x61;&#110;&#97;&#108;&#x79;&#115;&#105;&#115;&#98;&#111;&#111;&#x6b;&#46;&#x63;&#x6f;&#109;</a>“发送<code>send</code>发送的邮件。</p>
+<p>然后会向先前解密得到的地址”<a href="mailto:&#98;&#105;&#x6c;&#x6c;&#121;&#x40;&#x6d;&#x61;&#108;&#x77;&#x61;&#114;&#101;&#x61;&#110;&#x61;&#108;&#x79;&#x73;&#105;&#115;&#x62;&#111;&#x6f;&#x6b;&#46;&#x63;&#x6f;&#x6d;">&#98;&#105;&#x6c;&#x6c;&#121;&#x40;&#x6d;&#x61;&#108;&#x77;&#x61;&#114;&#101;&#x61;&#110;&#x61;&#108;&#x79;&#x73;&#105;&#115;&#x62;&#111;&#x6f;&#x6b;&#46;&#x63;&#x6f;&#x6d;</a>“发送<code>send</code>发送的邮件。</p>
 <p>然后调用跳板指令调用正确的<code>send</code>函数：</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">return</span> <span class="built_in">trampoline_10003484</span>(a1, Str, a3, a4);</span><br></pre></td></tr></table></figure>
 
@@ -240,9 +240,9 @@
 <h2 id="为了使这个恶意代码正确安装，Lab11-02-ini必须放置在何处？"><a href="#为了使这个恶意代码正确安装，Lab11-02-ini必须放置在何处？" class="headerlink" title="为了使这个恶意代码正确安装，Lab11-02.ini必须放置在何处？"></a>为了使这个恶意代码正确安装，Lab11-02.ini必须放置在何处？</h2><p>放在系统目录C:\WINDOWS\system32\。</p>
 <h2 id="这个安装的恶意代码如何驻留？"><a href="#这个安装的恶意代码如何驻留？" class="headerlink" title="这个安装的恶意代码如何驻留？"></a>这个安装的恶意代码如何驻留？</h2><p>注册表中的AppInit_Dlls值使得系统调用User32.dll时会加载spoolvxx32.dll来保持驻留。</p>
 <h2 id="这个恶意代码采用的用户态Rootkit技术是什么？"><a href="#这个恶意代码采用的用户态Rootkit技术是什么？" class="headerlink" title="这个恶意代码采用的用户态Rootkit技术是什么？"></a>这个恶意代码采用的用户态Rootkit技术是什么？</h2><p>使用hook技术在系统调用 wsock32.dll中的<code>send</code>函数之前插入一段指令。</p>
-<h2 id="挂钩代码做了什么？"><a href="#挂钩代码做了什么？" class="headerlink" title="挂钩代码做了什么？"></a>挂钩代码做了什么？</h2><p>会检查出系统向外发出的带有”RCPT TO:”的数据包，将数据包发送给”<a href="mailto:&#98;&#x69;&#x6c;&#108;&#x79;&#64;&#x6d;&#x61;&#x6c;&#119;&#x61;&#114;&#x65;&#97;&#110;&#x61;&#108;&#121;&#115;&#105;&#115;&#x62;&#111;&#x6f;&#107;&#46;&#x63;&#111;&#x6d;">&#98;&#x69;&#x6c;&#108;&#x79;&#64;&#x6d;&#x61;&#x6c;&#119;&#x61;&#114;&#x65;&#97;&#110;&#x61;&#108;&#121;&#115;&#105;&#115;&#x62;&#111;&#x6f;&#107;&#46;&#x63;&#111;&#x6d;</a>“。</p>
+<h2 id="挂钩代码做了什么？"><a href="#挂钩代码做了什么？" class="headerlink" title="挂钩代码做了什么？"></a>挂钩代码做了什么？</h2><p>会检查出系统向外发出的带有”RCPT TO:”的数据包，将数据包发送给”<a href="mailto:&#98;&#x69;&#x6c;&#x6c;&#x79;&#x40;&#x6d;&#x61;&#108;&#119;&#x61;&#x72;&#101;&#x61;&#x6e;&#97;&#x6c;&#x79;&#115;&#105;&#x73;&#x62;&#111;&#x6f;&#107;&#x2e;&#99;&#x6f;&#109;">&#98;&#x69;&#x6c;&#x6c;&#x79;&#x40;&#x6d;&#x61;&#108;&#119;&#x61;&#x72;&#101;&#x61;&#x6e;&#97;&#x6c;&#x79;&#115;&#105;&#x73;&#x62;&#111;&#x6f;&#107;&#x2e;&#99;&#x6f;&#109;</a>“。</p>
 <h2 id="哪个或者哪些进程执行了这个恶意攻击，为什么？"><a href="#哪个或者哪些进程执行了这个恶意攻击，为什么？" class="headerlink" title="哪个或者哪些进程执行了这个恶意攻击，为什么？"></a>哪个或者哪些进程执行了这个恶意攻击，为什么？</h2><p>针对了MSIMN.exe，THEBAT.exe，OUTLOOK.exe，因为它们都是电子邮箱客户端程序。</p>
-<h2 id="ini文件的意义是什么？"><a href="#ini文件的意义是什么？" class="headerlink" title="ini文件的意义是什么？"></a>ini文件的意义是什么？</h2><p>包含了一个加密的恶意电子邮箱地址：”<a href="mailto:&#x62;&#x69;&#108;&#108;&#121;&#64;&#x6d;&#97;&#x6c;&#119;&#97;&#x72;&#101;&#x61;&#x6e;&#97;&#108;&#121;&#115;&#105;&#115;&#98;&#x6f;&#x6f;&#107;&#46;&#x63;&#x6f;&#109;">&#x62;&#x69;&#108;&#108;&#121;&#64;&#x6d;&#97;&#x6c;&#119;&#97;&#x72;&#101;&#x61;&#x6e;&#97;&#108;&#121;&#115;&#105;&#115;&#98;&#x6f;&#x6f;&#107;&#46;&#x63;&#x6f;&#109;</a>“。</p>
+<h2 id="ini文件的意义是什么？"><a href="#ini文件的意义是什么？" class="headerlink" title="ini文件的意义是什么？"></a>ini文件的意义是什么？</h2><p>包含了一个加密的恶意电子邮箱地址：”<a href="mailto:&#98;&#x69;&#x6c;&#x6c;&#121;&#x40;&#109;&#97;&#x6c;&#119;&#97;&#x72;&#101;&#97;&#x6e;&#x61;&#x6c;&#x79;&#x73;&#105;&#115;&#98;&#111;&#111;&#x6b;&#46;&#x63;&#x6f;&#109;">&#98;&#x69;&#x6c;&#x6c;&#121;&#x40;&#109;&#97;&#x6c;&#119;&#97;&#x72;&#101;&#97;&#x6e;&#x61;&#x6c;&#x79;&#x73;&#105;&#115;&#98;&#111;&#111;&#x6b;&#46;&#x63;&#x6f;&#109;</a>“。</p>
 <h2 id="你怎样用WireShark动态抓获这个恶意代码的行为？"><a href="#你怎样用WireShark动态抓获这个恶意代码的行为？" class="headerlink" title="你怎样用WireShark动态抓获这个恶意代码的行为？"></a>你怎样用WireShark动态抓获这个恶意代码的行为？</h2><p>监听网卡后过滤出SMTP协议相关的包即可。</p>
 <h1 id="Lab11-03"><a href="#Lab11-03" class="headerlink" title="Lab11-03"></a>Lab11-03</h1><h2 id="简要分析-2"><a href="#简要分析-2" class="headerlink" title="简要分析"></a>简要分析</h2><p>Lab11-03.exe的main函数结果如下：</p>
 <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> __cdecl <span class="title">main</span><span class="params">(<span class="type">int</span> argc, <span class="type">const</span> <span class="type">char</span> **argv, <span class="type">const</span> <span class="type">char</span> **envp)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">  CHAR FileName; <span class="comment">// [esp+0h] [ebp-104h]</span></span><br><span class="line"></span><br><span class="line">  <span class="built_in">CopyFileA</span>(ExistingFileName, NewFileName, <span class="number">0</span>);</span><br><span class="line">  <span class="built_in">sprintf</span>(&amp;FileName, aCWindowsSystem_0, aCisvcExe);</span><br><span class="line">  <span class="built_in">write_shellcode_401070</span>(&amp;FileName);</span><br><span class="line">  <span class="built_in">system</span>(aNetStartCisvc);</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -320,27 +320,27 @@
 
     </div>
 
-    <!-- WASM f32 Cosine Similarity Related Signifiers -->
+    <!-- Related Signifiers -->
     <section class="ds-related" id="ds-related" data-current-url="/2023/10/16/lab11/" aria-label="Related Signifiers">
       <div class="ds-related-head">
         <span class="ds-related-k">RELATED SIGNIFIERS // 关联能指</span>
-        <span class="ds-related-meta" id="ds-related-meta">WASM f32 COSINE · COMPUTING...</span>
+        <span class="ds-related-meta" id="ds-related-meta">FURTHER READING</span>
       </div>
       <div class="ds-related-grid" id="ds-related-grid"></div>
     </section>
 
     <nav class="ds-post-nav" aria-label="Post Navigation">
       
-        <a class="ds-nav-card" href="/2023/10/16/glibcHeapExp/">
+        <a class="ds-nav-card" href="/2023/10/16/lab10/">
           <div class="ds-nav-dir">← NEWER ENTRY</div>
-          <div class="ds-nav-title">Glibc Heap Exp</div>
+          <div class="ds-nav-title">恶意代码分析实战 Lab10</div>
         </a>
       
 
       
-        <a class="ds-nav-card" href="/2023/10/16/lab10/" style="text-align:right;">
+        <a class="ds-nav-card" href="/2023/10/16/lab12/" style="text-align:right;">
           <div class="ds-nav-dir">OLDER ENTRY →</div>
-          <div class="ds-nav-title">恶意代码分析实战 Lab10</div>
+          <div class="ds-nav-title">恶意代码分析实战 Lab12</div>
         </a>
       
     </nav>
@@ -496,7 +496,7 @@
     };
   </script>
   <script defer src="/vendor/APlayer.min.js"></script>
-  <script defer src="/js/dasein.js?v=2026v9"></script></script>
+  <script defer src="/js/dasein.js?v=2026v10"></script></script>
   
   
   <script>

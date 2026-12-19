@@ -3796,14 +3796,6 @@ html {
   color: var(--ds-muted);
   white-space: nowrap;
 }
-.ds-hit-fuzzy {
-  padding: 1px 5px;
-  border: 1px solid var(--ds-img);
-  color: var(--ds-img);
-}
-.ds-hit-tf {
-  color: var(--ds-sym);
-}
 .ds-hit-realm.realm-sec { color: var(--ds-real); }
 .ds-hit-realm.realm-psy { color: var(--ds-sym); }
 .ds-hit-realm.realm-phi { color: var(--ds-img); }
@@ -3988,8 +3980,6 @@ html {
   gap: 0.9rem;
   flex-wrap: wrap;
 }
-
-.ds-graph-telemetry { color: var(--ds-sym); }
 
 .ds-graph-btns {
   display: inline-flex;

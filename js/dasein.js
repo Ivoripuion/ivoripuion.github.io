@@ -785,7 +785,7 @@
     const myTok = ++searchToken;
     const q = raw.trim();
     if (!q) {
-      searchResults.innerHTML = `<div style="padding:1.4rem;text-align:center;font-family:var(--ds-mono);font-size:.76rem;color:var(--ds-muted);">WASM v2 (BM25 + FUZZY ~1) READY // 检索全站 ${CFG.postCount} 篇文章（支持多词与拼写容错）</div>`;
+      searchResults.innerHTML = `<div style="padding:1.4rem;text-align:center;font-family:var(--ds-mono);font-size:.76rem;color:var(--ds-muted);">检索全站 ${CFG.postCount} 篇文章（支持多词检索与模糊容错）</div>`;
       searchActiveIdx = -1;
       return;
     }
@@ -793,7 +793,7 @@
     let result;
     try {
       const r = await callWorker({ type: "search", query: q });
-      if (r && r.ok) result = { ...r, engine: "WASM v2 · BM25+FUZZY" };
+      if (r && r.ok) result = r;
       else result = await fallbackXmlSearch(q);
     } catch (e) {
       result = await fallbackXmlSearch(q);
@@ -805,20 +805,19 @@
     searchActiveIdx = top.length ? 0 : -1;
 
     if (!top.length) {
-      searchResults.innerHTML = `<div style="padding:1.6rem;text-align:center;font-family:var(--ds-mono);font-size:.78rem;color:var(--ds-muted);">NO MATCH FOR "${esc(q)}" · ${result.engine} (${result.elapsedMs}ms)</div>`;
+      searchResults.innerHTML = `<div style="padding:1.6rem;text-align:center;font-family:var(--ds-mono);font-size:.78rem;color:var(--ds-muted);">未找到与 “${esc(q)}” 相关的文章</div>`;
       return;
     }
 
     searchResults.innerHTML =
       `<div style="padding:4px 10px 8px;display:flex;justify-content:space-between;font-family:var(--ds-mono);font-size:.68rem;color:var(--ds-muted);">` +
-      `<span>FOUND ${result.total} ENTRIES (TOP ${top.length})</span>` +
-      `<span style="color:var(--ds-sym)">${result.engine} // ${result.elapsedMs}ms</span></div>` +
+      `<span>FOUND ${result.total} ENTRIES</span>` +
+      `<span>↑↓ SELECT · ENTER OPEN</span></div>` +
       top.map((h, i) => `
         <a class="ds-search-hit ${i === 0 ? "active" : ""}" href="${esc(h.url)}">
           <div class="ds-hit-head">
             <span class="ds-hit-title">${highlightText(h.title, terms)}</span>
             <span class="ds-hit-meta">
-              ${h.fuzzy ? `<span class="ds-hit-fuzzy">FUZZY ~1</span>` : (h.tf > 1 ? `<span class="ds-hit-tf">×${h.tf}</span>` : "")}
               ${h.realm ? `<span class="ds-hit-realm realm-${esc(h.cls || "sec")}">${esc(h.realm)}</span>` : ""}
               ${h.date ? `<span>${esc(h.date)}</span>` : ""}
             </span>
@@ -1117,13 +1116,8 @@
   });
 
   console.log(
-    "%c  IVORIPUION // DASEIN v6.2  %c  2KB RAW WASM v2 (7 EXPORTS) · WEBGL2 GLSL · SW v3  ",
-    "background:#ff3358;color:#050609;padding:4px 8px;font-weight:bold;border-radius:2px 0 0 2px;",
-    "background:#0d0f16;color:#2ee6d6;padding:4px 8px;border-radius:0 2px 2px 0;"
-  );
-  console.log(
-    "%c[CTF] Curious? Inspect /wasm/dasein_core.wasm and run `wasm` or `crackme` in dasein-sh (press `` ` ``).",
-    "color:#e6b35a;font-family:monospace;"
+    "%c  IVORIPUION // DASEIN  ",
+    "background:#ff3358;color:#050609;padding:4px 10px;font-weight:bold;border-radius:2px;"
   );
 
   // --------------------------------------------------------------------------
@@ -1706,16 +1700,16 @@
         box.style.display = "none";
         return;
       }
-      meta.textContent = `WASM f32 COSINE · ${r.totalCompared} VECTORS · ${r.elapsedMs}ms`;
+      meta.textContent = `FURTHER READING · 0${r.items.length}`;
       grid.innerHTML = r.items.map((item, idx) => `
         <a class="ds-rel-item realm-${esc(item.c || "sec")}" href="${esc(item.u)}">
           <div class="ds-rel-top">
             <span class="ds-rel-realm"><i class="ds-rel-dot"></i>${esc(item.r)}</span>
-            <span class="ds-rel-sim">SIM ${item.sim.toFixed(2)}</span>
+            <span class="ds-rel-sim">${esc(item.d || "")}</span>
           </div>
           <div class="ds-rel-title">${esc(item.t)}</div>
           <div class="ds-rel-foot">
-            <span>${esc(item.d || "")}</span>
+            <span>${item.g && item.g[0] ? "#" + esc(item.g[0]) : "ARCHIVE"}</span>
             <span>0${idx + 1} ↗</span>
           </div>
         </a>
@@ -1747,7 +1741,7 @@
           el.textContent = r.text;
           el.dataset.decrypted = "1";
           el.classList.add("is-decrypted");
-          el.setAttribute("title", `已由 WASM stream_xor 实时解密 (${r.elapsedMs}ms)`);
+          el.removeAttribute("title");
           SFX.tick(1580);
         }
       } catch (e) {
@@ -1781,7 +1775,6 @@
     const stage = document.getElementById("ds-graph-stage");
     const canvas = document.getElementById("ds-graph-canvas");
     const tip = document.getElementById("ds-graph-tip");
-    const telemetry = document.getElementById("ds-graph-telemetry");
     const zoomLbl = document.getElementById("ds-g-zoom");
     const btnIn = document.getElementById("ds-g-in");
     const btnOut = document.getElementById("ds-g-out");
@@ -1797,10 +1790,7 @@
 
     const glOpts = { alpha: true, antialias: true, depth: false, premultipliedAlpha: false, powerPreference: "high-performance" };
     const gl = canvas.getContext("webgl2", glOpts) || canvas.getContext("webgl", glOpts);
-    if (!gl) {
-      if (telemetry) telemetry.textContent = "WEBGL UNAVAILABLE";
-      return;
-    }
+    if (!gl) return;
 
     function compileShader(type, src) {
       const sh = gl.createShader(type);
@@ -1910,10 +1900,7 @@
        }`
     );
 
-    if (!lineProg || !starProg) {
-      if (telemetry) telemetry.textContent = "SHADER COMPILE FAILED";
-      return;
-    }
+    if (!lineProg || !starProg) return;
 
     try {
       const [wasmRes, graphRes] = await Promise.all([
@@ -1976,9 +1963,7 @@
       }
 
       // Pre-settle 90 3D WASM steps synchronously (< 4ms)
-      const tInit = performance.now();
       for (let s = 0; s < 90; s++) w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, -1);
-      let lastStepMs = (performance.now() - tInit) / 90;
 
       // --- GPU Buffer Setup (Zero-Copy posF32 VBO + Batched Lines VBO + Depth Index IBO) ---
       const RING_SEGS = 44;
@@ -2026,7 +2011,6 @@
       };
 
       const maxPtSize = Math.min(256, gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] || 64);
-      const glVer = (typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext) ? "WEBGL2" : "WEBGL1";
 
       // Precompute 3 static astrolabe ring vertex pairs (written once into tail of lineData!)
       const ringSpecs = [
@@ -2307,11 +2291,6 @@
         { el: rLabels.phi, x: WELLS.phi[0], y: WELLS.phi[1] + 92,  z: WELLS.phi[2] }
       ];
 
-      let frame = 0;
-      if (telemetry) {
-        telemetry.textContent = `${glVer} 2-DRAW · WASM 3D // ${N} STARS · ${lastStepMs.toFixed(2)}ms`;
-      }
-
       function draw() {
         requestAnimationFrame(draw);
         if (!inViewport || document.hidden) return;
@@ -2328,9 +2307,7 @@
 
         // Run WASM 3D physics ONLY while dragging or cooling down
         if (dragNodeIdx >= 0 || coolFrames > 0) {
-          const t0 = performance.now();
           w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, dragNodeIdx);
-          lastStepMs = performance.now() - t0;
           posDirty = true;
           linesDirty = true;
           if (dragNodeIdx < 0) {
@@ -2340,9 +2317,6 @@
               spd += Math.abs(velF32[i * 4]) + Math.abs(velF32[i * 4 + 1]) + Math.abs(velF32[i * 4 + 2]);
             }
             if (spd / N < 0.08) coolFrames = 0;
-          }
-          if (telemetry && (++frame % 12 === 1 || coolFrames === 0)) {
-            telemetry.textContent = `${glVer} 2-DRAW · WASM 3D // ${N} STARS · ${lastStepMs.toFixed(2)}ms`;
           }
         }
 
@@ -2476,9 +2450,7 @@
       }
 
       draw();
-    } catch (e) {
-      if (telemetry) telemetry.textContent = "GRAPH UNAVAILABLE";
-    }
+    } catch (e) {}
   }
 
   initEditorialStage();
