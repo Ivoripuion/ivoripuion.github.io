@@ -772,7 +772,9 @@
       }
       if (ok) {
         const s = Math.max(0, pos - 36);
-        hits.push({ title: item.title, url: item.url, snippet: (s > 0 ? "…" : "") + item.content.slice(s, s + 135) + "…", score });
+        const anchor = pos >= 0 ? item.content.slice(pos, pos + 32).replace(/\s+/g, " ").trim() : "";
+        const anchorPre = pos >= 0 ? item.content.slice(Math.max(0, pos - 14), pos + 14).replace(/\s+/g, " ").trim() : "";
+        hits.push({ title: item.title, url: item.url, snippet: (s > 0 ? "…" : "") + item.content.slice(s, s + 135) + "…", anchor, anchorPre, score });
       }
     }
     hits.sort((a, b) => b.score - a.score);
@@ -780,6 +782,7 @@
   }
 
   let searchToken = 0;
+  let triggerSearchJump = null;
 
   async function performSearch(raw) {
     const myTok = ++searchToken;
@@ -809,12 +812,21 @@
       return;
     }
 
+    const buildHitHref = h => {
+      const payload = JSON.stringify({
+        a: (h.anchor || "").slice(0, 34),
+        p: (h.anchorPre || "").slice(0, 32),
+        q: terms.slice(0, 4).join(" ")
+      });
+      return `${h.url}#ds-find=${encodeURIComponent(payload)}`;
+    };
+
     searchResults.innerHTML =
       `<div style="padding:4px 10px 8px;display:flex;justify-content:space-between;font-family:var(--ds-mono);font-size:.68rem;color:var(--ds-muted);">` +
       `<span>FOUND ${result.total} ENTRIES</span>` +
       `<span>↑↓ SELECT · ENTER OPEN</span></div>` +
       top.map((h, i) => `
-        <a class="ds-search-hit ${i === 0 ? "active" : ""}" href="${esc(h.url)}">
+        <a class="ds-search-hit ${i === 0 ? "active" : ""}" href="${esc(buildHitHref(h))}">
           <div class="ds-hit-head">
             <span class="ds-hit-title">${highlightText(h.title, terms)}</span>
             <span class="ds-hit-meta">
@@ -825,6 +837,21 @@
           <div class="ds-hit-snippet">${highlightText(h.snippet, terms)}</div>
         </a>
       `).join("");
+
+    // Support instant in-page snippet jump when clicking a hit on the currently open article
+    searchResults.querySelectorAll(".ds-search-hit").forEach(a => {
+      a.addEventListener("click", e => {
+        try {
+          const target = new URL(a.href, location.origin);
+          if (safeDecode(target.pathname).replace(/\/+$/, "/") === safeDecode(location.pathname).replace(/\/+$/, "/")) {
+            e.preventDefault();
+            closeModals();
+            if (typeof triggerSearchJump === "function") triggerSearchJump(target.hash);
+            else location.hash = target.hash;
+          }
+        } catch (_) {}
+      });
+    });
   }
 
   function openSearch(prefill) {
@@ -855,7 +882,17 @@
       else if (e.key === "ArrowUp") { e.preventDefault(); searchActiveIdx = (searchActiveIdx - 1 + items.length) % items.length; SFX.tick(1350); }
       else if (e.key === "Enter" && searchActiveIdx >= 0) {
         e.preventDefault();
-        window.location.href = items[searchActiveIdx].getAttribute("href");
+        const href = items[searchActiveIdx].getAttribute("href");
+        try {
+          const target = new URL(href, location.origin);
+          if (safeDecode(target.pathname).replace(/\/+$/, "/") === safeDecode(location.pathname).replace(/\/+$/, "/")) {
+            closeModals();
+            if (typeof triggerSearchJump === "function") triggerSearchJump(target.hash);
+            else location.hash = target.hash;
+            return;
+          }
+        } catch (_) {}
+        window.location.href = href;
         return;
       } else return;
       items.forEach((el, i) => el.classList.toggle("active", i === searchActiveIdx));
@@ -2453,6 +2490,182 @@
     } catch (e) {}
   }
 
+  // --------------------------------------------------------------------------
+  // 21. SEARCH SNIPPET DIRECT JUMP & CONTEXT HIGHLIGHT (#ds-find=...)
+  // --------------------------------------------------------------------------
+  function initSearchJump() {
+    const prose = document.getElementById("ds-prose");
+    if (!prose) return;
+
+    let settleTimer = null;
+
+    function clearPreviousJump() {
+      clearTimeout(settleTimer);
+      prose.querySelectorAll(".ds-jump-block").forEach(el => el.classList.remove("ds-jump-block", "ds-jump-settled"));
+      prose.querySelectorAll(".ds-jump-line").forEach(el => el.classList.remove("ds-jump-line"));
+      prose.querySelectorAll("mark.ds-jump-hit").forEach(m => {
+        const parent = m.parentNode;
+        if (!parent) return;
+        parent.replaceChild(document.createTextNode(m.textContent || ""), m);
+        parent.normalize();
+      });
+    }
+
+    function wrapFirstMatchInBlock(block, needles) {
+      const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const p = node.parentElement;
+          if (!p || p.closest("script, style, .gutter, .ds-copy-btn, mjx-container")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const textNodes = [];
+      let cur;
+      while ((cur = walker.nextNode())) textNodes.push(cur);
+
+      for (const needle of needles) {
+        const lowNeedle = needle.toLowerCase();
+        if (!lowNeedle) continue;
+        for (const tn of textNodes) {
+          const val = tn.nodeValue;
+          const idx = val.toLowerCase().indexOf(lowNeedle);
+          if (idx >= 0) {
+            const matchNode = tn.splitText(idx);
+            matchNode.splitText(needle.length);
+            const mark = document.createElement("mark");
+            mark.className = "ds-jump-hit";
+            matchNode.parentNode.insertBefore(mark, matchNode);
+            mark.appendChild(matchNode);
+            return mark;
+          }
+        }
+      }
+      return null;
+    }
+
+    function runJump(explicitHash) {
+      const hash = typeof explicitHash === "string" ? explicitHash : (location.hash || "");
+      if (!hash.startsWith("#ds-find=")) return;
+
+      let payload = null;
+      try {
+        payload = JSON.parse(safeDecode(hash.slice(9)));
+      } catch (_) {
+        return;
+      }
+      if (!payload) return;
+
+      const anchorRaw = String(payload.a || "").replace(/\s+/g, " ").trim().toLowerCase();
+      const anchorPre = String(payload.p || "").replace(/\s+/g, " ").trim().toLowerCase();
+      const terms = String(payload.q || "").toLowerCase().split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length);
+      if (!anchorRaw && !anchorPre && !terms.length) return;
+
+      clearPreviousJump();
+
+      // Candidate readable blocks inside article prose (including individual code lines, skipping gutter)
+      const blocks = Array.from(prose.querySelectorAll("p, li, blockquote, h1, h2, h3, h4, td.code .line, pre, td:not(.gutter)"))
+        .filter(el => !el.closest(".gutter") && (el.textContent || "").trim().length > 0);
+
+      const entries = blocks.map(el => {
+        const norm = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+        return { el, norm, compact: norm.replace(/\s+/g, "") };
+      });
+
+      const findDeepest = pred => {
+        const matches = entries.filter(pred);
+        if (!matches.length) return null;
+        for (let i = 0; i < matches.length; i++) {
+          const cand = matches[i].el;
+          if (!matches.some((other, j) => j !== i && cand.contains(other.el))) return cand;
+        }
+        return matches[0].el;
+      };
+
+      const matchPhrase = phrase => {
+        if (!phrase || phrase.length < 3) return null;
+        const compact = phrase.replace(/\s+/g, "");
+        return findDeepest(e => e.norm.includes(phrase) || (compact.length >= 3 && e.compact.includes(compact)));
+      };
+
+      let targetBlock = null;
+
+      // Tier 1: Exact snippet anchors (centered pre+hit first, then forward hit, then progressive slices)
+      const probes = [];
+      if (anchorPre.length >= 4) probes.push(anchorPre);
+      if (anchorRaw.length >= 4) probes.push(anchorRaw);
+      if (anchorRaw.length > 18) probes.push(anchorRaw.slice(0, 18));
+      if (anchorPre.length > 16) probes.push(anchorPre.slice(-16));
+      if (anchorRaw.length > 10) probes.push(anchorRaw.slice(0, 10));
+      for (const pr of probes) {
+        targetBlock = matchPhrase(pr);
+        if (targetBlock) break;
+      }
+
+      // Tier 2: All query terms in same leaf block
+      if (!targetBlock && terms.length > 1) {
+        targetBlock = findDeepest(e => terms.every(t => e.norm.includes(t) || e.compact.includes(t)));
+      }
+
+      // Tier 3: First leaf block containing primary (longest) query term
+      if (!targetBlock && terms.length) {
+        for (const t of terms) {
+          targetBlock = findDeepest(e => e.norm.includes(t) || e.compact.includes(t));
+          if (targetBlock) break;
+        }
+      }
+
+      if (!targetBlock) return;
+
+      // Build highlight needles: prefer query terms, plus short anchor tokens for fuzzy typo matches
+      const needles = [...terms];
+      if (anchorRaw) {
+        const firstWord = anchorRaw.split(/[\s,.;:!?，。；：！？]+/)[0];
+        if (firstWord && firstWord.length >= 2) needles.push(firstWord);
+        if (anchorRaw.length >= 4) needles.push(anchorRaw.slice(0, Math.min(12, anchorRaw.length)));
+      }
+
+      const markEl = wrapFirstMatchInBlock(targetBlock, needles);
+      const scrollEl = markEl || targetBlock;
+      const highlightBlock = targetBlock.closest("figure.highlight") || targetBlock;
+      highlightBlock.classList.add("ds-jump-block");
+      if (targetBlock.classList.contains("line")) targetBlock.classList.add("ds-jump-line");
+
+      const scrollToTarget = behavior => {
+        scrollEl.scrollIntoView({ behavior, block: "center" });
+      };
+
+      // Scroll smoothly after layout settles; re-center once on window.load if late images shifted layout
+      requestAnimationFrame(() => scrollToTarget("smooth"));
+      if (document.readyState !== "complete") {
+        let userInteracted = false;
+        const markInteracted = () => { userInteracted = true; };
+        window.addEventListener("wheel", markInteracted, { once: true, passive: true });
+        window.addEventListener("touchstart", markInteracted, { once: true, passive: true });
+        window.addEventListener("keydown", markInteracted, { once: true, passive: true });
+        window.addEventListener("load", () => {
+          if (userInteracted) return;
+          const r = scrollEl.getBoundingClientRect();
+          if (r.top < 80 || r.bottom > window.innerHeight - 60) scrollToTarget("smooth");
+        }, { once: true });
+      }
+
+      // Gently settle block halo after 4.5s while keeping crisp inline <mark> readable
+      settleTimer = setTimeout(() => highlightBlock.classList.add("ds-jump-settled"), 4500);
+
+      // Silently clean canonical URL bar
+      try {
+        if (location.hash.startsWith("#ds-find=")) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+      } catch (_) {}
+    }
+
+    triggerSearchJump = runJump;
+    runJump();
+    window.addEventListener("hashchange", () => runJump());
+  }
+
   initEditorialStage();
   initEssayCoda();
   initGazeResonance();
@@ -2460,4 +2673,5 @@
   initWasmRelated();
   initWasmRedact();
   initWasmKnowledgeGraph();
+  initSearchJump();
 })();

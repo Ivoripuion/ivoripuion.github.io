@@ -4125,6 +4125,34 @@ html {
   .ds-footer { padding: 1.25rem 116px 1.45rem 58px; }
 }
 
+/* Search Snippet Direct-Jump Highlight */
+mark.ds-jump-hit {
+  background: var(--ds-real-soft);
+  color: var(--ds-text);
+  padding: 0.05em 0.24em;
+  border-radius: 2px;
+  border-bottom: 1.5px solid var(--ds-real);
+  box-shadow: 0 0 18px -4px var(--ds-real-glow);
+}
+
+.ds-jump-block {
+  position: relative;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ds-real) 7%, transparent);
+  box-shadow: -3px 0 0 0 var(--ds-real), 0 0 28px -14px var(--ds-real-glow);
+  transition: background 1.2s ease, box-shadow 1.2s ease;
+}
+
+.ds-jump-block.ds-jump-settled {
+  background: transparent;
+  box-shadow: -2px 0 0 0 color-mix(in srgb, var(--ds-real) 32%, transparent);
+}
+
+.ds-jump-line {
+  background: color-mix(in srgb, var(--ds-real) 16%, transparent);
+  border-radius: 2px;
+}
+
 /* ==========================================================================
    9. RESPONSIVE BREAKPOINTS
    ========================================================================== */

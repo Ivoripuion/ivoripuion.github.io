@@ -213,6 +213,19 @@ function runWasmSearch(query) {
       const rawSnippet = decoder.decode(searchMem.subarray(sStart, sEnd));
       const snippet = (sStart > hayStart ? "…" : "") + rawSnippet + (sEnd < hayEnd ? "…" : "");
 
+      // Extract exact verbatim anchors around the WASM byte hit (works for exact & fuzzy hits!)
+      let anchor = "";
+      let anchorPre = "";
+      if (firstByteMatch >= 0) {
+        const aStart = clampUtf8Start(searchMem, center, hayStart);
+        const aEnd = clampUtf8End(searchMem, center + 40, hayEnd);
+        anchor = decoder.decode(searchMem.subarray(aStart, aEnd)).replace(/\s+/g, " ").trim();
+
+        const pStart = clampUtf8Start(searchMem, center - 20, hayStart);
+        const pEnd = clampUtf8End(searchMem, center + 18, hayEnd);
+        anchorPre = decoder.decode(searchMem.subarray(pStart, pEnd)).replace(/\s+/g, " ").trim();
+      }
+
       hits.push({
         title: p.t,
         url: p.u,
@@ -221,6 +234,8 @@ function runWasmSearch(query) {
         realm: p.r || "",
         cls: p.c || "sec",
         snippet,
+        anchor,
+        anchorPre,
         score: +score.toFixed(1),
         tf: totalTf,
         fuzzy: usedFuzzy

