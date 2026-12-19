@@ -33,7 +33,7 @@
   }
   </script>
   <link rel="stylesheet" href="/vendor/APlayer.min.css">
-  <link rel="stylesheet" href="/css/dasein.css?v=2026v3">
+  <link rel="stylesheet" href="/css/dasein.css?v=2026v5">
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body>
   <div class="ds-bg-grid" aria-hidden="true"></div>
@@ -43,7 +43,6 @@
   <div class="ds-grain" aria-hidden="true"></div>
   <div class="ds-scanline" aria-hidden="true"></div>
   <div id="ds-progress" aria-hidden="true"></div>
-  <div id="ds-hover-preview" aria-hidden="true"><img alt=""></div>
 
   
 <aside class="ds-rail" aria-label="Primary Navigation">
@@ -280,7 +279,7 @@
          data-realm-cls="sec"
          data-realm-label="REAL // 安全 · 技术"
          data-realm-code="REAL"
-         data-tag="#云安全"
+         data-tag="#笔记"
          data-date="2023.10.16"
          data-stats="6.6k 字 · 16 MIN"
          data-excerpt="APT分析及TTPs提取 转自 project # ，写的很不错，做个笔记（抄一下加深印象）。 攻击事件 这里专指网络空间安全领域的攻击事件，即在 未经授权情况下 对计算机系统或计算机资源进行访问、使用、更改、破坏的活动。 根据事件的烈…">
@@ -398,31 +397,6 @@
       </a>
     
       <a class="ds-ed-row  realm-sec"
-         href="/2023/10/16/afl-fuzz_main/"
-         data-cover="/cover/afl.webp"
-         data-title="afl-fuzz.c main函数简单流程"
-         data-hex="0x8982"
-         data-realm-cls="sec"
-         data-realm-label="REAL // 安全 · 技术"
-         data-realm-code="REAL"
-         data-tag="#笔记"
-         data-date="2023.10.16"
-         data-stats="3.2k 字 · 8 MIN"
-         data-excerpt="afl-fuzz.c main函数简单流程（关键步骤省略） 预处理 打印afl程序信息； 检查文件是否存在； 设置一个种子，方便后续随机量的设置； 根据命令行初始化并检查一些参数； i：输入语料文件夹，对应变量 in_dir ； o：f…">
-        <span class="ds-ed-idx">39</span>
-        <span class="ds-ed-dot" aria-hidden="true"></span>
-        <span class="ds-ed-row-main">
-          <span class="ds-ed-row-title">afl-fuzz.c main函数简单流程</span>
-          
-        </span>
-        <span class="ds-ed-row-meta">
-          <span class="ds-ed-row-date">2023.10</span>
-          <span class="ds-ed-row-arrow" aria-hidden="true">↗</span>
-        </span>
-        <span class="ds-ed-row-line" aria-hidden="true"></span>
-      </a>
-    
-      <a class="ds-ed-row  realm-sec"
          href="/2023/10/16/afl-as/"
          data-cover="/cover/afl.webp"
          data-title="afl-as粗析"
@@ -434,10 +408,35 @@
          data-date="2023.10.16"
          data-stats="3.0k 字 · 7 MIN"
          data-excerpt="afl-as.c粗析 查看 main 函数，关键的就一句： 即在汇编文件中添加插桩代码。 该函数中关键部分： 即通过汇编判断当前是不是一个分支语句或者函数，然后根据环境是x86还是x86-64添加汇编代码 trampoline_fmt_…">
-        <span class="ds-ed-idx">40</span>
+        <span class="ds-ed-idx">39</span>
         <span class="ds-ed-dot" aria-hidden="true"></span>
         <span class="ds-ed-row-main">
           <span class="ds-ed-row-title">afl-as粗析</span>
+          
+        </span>
+        <span class="ds-ed-row-meta">
+          <span class="ds-ed-row-date">2023.10</span>
+          <span class="ds-ed-row-arrow" aria-hidden="true">↗</span>
+        </span>
+        <span class="ds-ed-row-line" aria-hidden="true"></span>
+      </a>
+    
+      <a class="ds-ed-row  realm-sec"
+         href="/2023/10/16/afl-fuzz_main/"
+         data-cover="/cover/afl.webp"
+         data-title="afl-fuzz.c main函数简单流程"
+         data-hex="0x8982"
+         data-realm-cls="sec"
+         data-realm-label="REAL // 安全 · 技术"
+         data-realm-code="REAL"
+         data-tag="#笔记"
+         data-date="2023.10.16"
+         data-stats="3.2k 字 · 8 MIN"
+         data-excerpt="afl-fuzz.c main函数简单流程（关键步骤省略） 预处理 打印afl程序信息； 检查文件是否存在； 设置一个种子，方便后续随机量的设置； 根据命令行初始化并检查一些参数； i：输入语料文件夹，对应变量 in_dir ； o：f…">
+        <span class="ds-ed-idx">40</span>
+        <span class="ds-ed-dot" aria-hidden="true"></span>
+        <span class="ds-ed-row-main">
+          <span class="ds-ed-row-title">afl-fuzz.c main函数简单流程</span>
           
         </span>
         <span class="ds-ed-row-meta">
@@ -593,7 +592,7 @@
     };
   </script>
   <script defer src="/vendor/APlayer.min.js"></script>
-  <script defer src="/js/dasein.js?v=2026v4"></script>
+  <script defer src="/js/dasein.js?v=2026v5"></script>
   
   
   <script>

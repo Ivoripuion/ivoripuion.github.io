@@ -353,7 +353,7 @@
       mx = e.clientX; my = e.clientY;
       dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
       document.body.classList.add("ds-cur-on");
-      const hit = e.target && e.target.closest("a, button, .ds-card, .ds-realm-card, .ds-ed-quote, .ds-coda-inner, .redacted, .ds-holo-open, #ds-prose img, #ds-graph-canvas, input");
+      const hit = e.target && e.target.closest("a, button, .ds-card, .ds-ed-quote, .ds-coda-inner, .redacted, .ds-holo-open, #ds-prose img, #ds-graph-canvas, input");
       document.body.classList.toggle("ds-cur-hover", !!hit);
     }, { passive: true });
 
@@ -586,46 +586,8 @@
   }
 
   // --------------------------------------------------------------------------
-  // 8. Feed Filter + Bento/Index Switcher + Card Spotlight & Hover Preview
+  // 8. Card Mouse Spotlight & Scroll Reveal (/categories/, /tags/, /about/)
   // --------------------------------------------------------------------------
-  const feed = document.getElementById("ds-feed");
-  const filterTabs = document.getElementById("ds-filter-tabs");
-  const viewSwitch = document.getElementById("ds-view-switch");
-  const previewBox = document.getElementById("ds-hover-preview");
-  const previewImg = previewBox ? previewBox.querySelector("img") : null;
-
-  let currentView = localStorage.getItem("ds_view") || "bento";
-  function applyView(v) {
-    currentView = v;
-    localStorage.setItem("ds_view", v);
-    if (feed) feed.classList.toggle("mode-list", v === "list");
-    if (viewSwitch) {
-      viewSwitch.querySelectorAll(".ds-view-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-view") === v));
-    }
-    if (previewBox) previewBox.classList.remove("show");
-  }
-  if (feed) applyView(currentView);
-
-  if (filterTabs && feed) {
-    filterTabs.querySelectorAll(".ds-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        SFX.tick(1500);
-        filterTabs.querySelectorAll(".ds-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const f = tab.getAttribute("data-filter");
-        feed.querySelectorAll(".ds-card").forEach(c => {
-          c.classList.toggle("hidden", f !== "ALL" && c.getAttribute("data-domain") !== f);
-        });
-      });
-    });
-  }
-
-  if (viewSwitch) {
-    viewSwitch.querySelectorAll(".ds-view-btn").forEach(btn => {
-      btn.addEventListener("click", () => { SFX.tick(1350); applyView(btn.getAttribute("data-view")); });
-    });
-  }
-
   const cards = document.querySelectorAll(".ds-card, .ds-spotlight");
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries, obs) => {
     entries.forEach(en => {
@@ -642,19 +604,7 @@
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
       card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
-
-      if (feed && feed.classList.contains("mode-list") && card.classList.contains("ds-card") && previewBox && previewImg) {
-        const src = card.getAttribute("data-cover");
-        if (src) {
-          if (previewImg.src !== src) previewImg.src = src;
-          const px = Math.min(window.innerWidth - 286, e.clientX + 26);
-          const py = Math.max(24, Math.min(window.innerHeight - 178, e.clientY - 78));
-          previewBox.style.transform = `translate3d(${px}px,${py}px,0)`;
-          previewBox.classList.add("show");
-        }
-      }
     }, { passive: true });
-    card.addEventListener("pointerleave", () => { if (previewBox) previewBox.classList.remove("show"); });
 
     if (io && card.classList.contains("ds-card") && idx >= 1) {
       card.classList.add("ds-reveal-init");
