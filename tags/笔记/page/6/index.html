@@ -33,7 +33,7 @@
   }
   </script>
   <link rel="stylesheet" href="/vendor/APlayer.min.css">
-  <link rel="stylesheet" href="/css/dasein.css?v=2026v8">
+  <link rel="stylesheet" href="/css/dasein.css?v=2026v9">
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body>
   <div class="ds-bg-grid" aria-hidden="true"></div>
@@ -116,29 +116,29 @@
   
     
 <article class="ds-card is-featured" data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
-  <a class="ds-card-cover" href="/2023/10/16/lab11/" tabindex="-1">
-    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab11" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  <a class="ds-card-cover" href="/2023/10/16/lab10/" tabindex="-1">
+    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab10" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
   <div class="ds-card-body">
     <div class="ds-card-top">
       <div class="ds-badges">
-        <span class="ds-hex">0x2C6A</span>
+        <span class="ds-hex">0x2DFD</span>
         <span class="ds-badge sec">REAL · #笔记</span>
       </div>
       
     </div>
 
-    <a href="/2023/10/16/lab11/">
-      <h3 class="ds-card-title">恶意代码分析实战 Lab11</h3>
+    <a href="/2023/10/16/lab10/">
+      <h3 class="ds-card-title">恶意代码分析实战 Lab10</h3>
     </a>
 
     
-      <p class="ds-card-excerpt">Lab11-01 简要分析 程序的主要流程如下： get_dll_401080 函数提取TGAD资源节的内容，然后复制为msgina32.dll： set_reg_401000 函数将msgina32.dll插入到SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\GinaDLL中，当系统重启…</p>
+      <p class="ds-card-excerpt">Lab10-01 静态分析 查看程序的导入函数： 该程序创建一个服务，控制一个服务，启动一个服务。 存在获取程序命令行参数，写文件，载入库，内存管理等相关操作。 驱动的导入函数： 存在注册表的修改操作。 Lab10-01.exe首先调用OpenSCManagerA获取服务管理器句柄： 连接成功则调用CreateServiceA创建一个名为Lab10…</p>
     
 
     <div class="ds-card-meta">
       <span>2023-10-16</span>
-      <span>2.2w chars · 51m</span>
+      <span>1.9w chars · 46m</span>
     </div>
   </div>
 </article>
@@ -176,36 +176,6 @@
   
     
 <article class="ds-card " data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
-  <a class="ds-card-cover" href="/2023/10/16/lab7/" tabindex="-1">
-    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab7" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x08F9</span>
-        <span class="ds-badge sec">REAL · #笔记</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/10/16/lab7/">
-      <h3 class="ds-card-title">恶意代码分析实战 Lab7</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">Lab7-1 Q1：当计算机重启之后，这个程序如何保证它继续运行（达到持久化驻留） 创建一个Malservice的服务，并且该服务具有开机自启动的权限。 主函数简单跟一下： SERVI…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-10-16</span>
-      <span>9.1k chars · 22m</span>
-    </div>
-  </div>
-</article>
-
-  
-    
-<article class="ds-card " data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
   <a class="ds-card-cover" href="/2023/10/16/lab6/" tabindex="-1">
     <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab6" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -236,6 +206,36 @@
   
     
 <article class="ds-card " data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
+  <a class="ds-card-cover" href="/2023/10/16/lab7/" tabindex="-1">
+    <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab7" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x08F9</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/lab7/">
+      <h3 class="ds-card-title">恶意代码分析实战 Lab7</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">Lab7-1 Q1：当计算机重启之后，这个程序如何保证它继续运行（达到持久化驻留） 创建一个Malservice的服务，并且该服务具有开机自启动的权限。 主函数简单跟一下： SERVI…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>9.1k chars · 22m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp">
   <a class="ds-card-cover" href="/2023/10/16/lab9/" tabindex="-1">
     <img src="/cover/%E6%81%B6%E6%84%8F%E4%BB%A3%E7%A0%81%E5%88%86%E6%9E%90%E5%AE%9E%E6%88%98.webp" alt="恶意代码分析实战 Lab9" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
   </a>
@@ -259,6 +259,36 @@
     <div class="ds-card-meta">
       <span>2023-10-16</span>
       <span>2.1w chars · 50m</span>
+    </div>
+  </div>
+</article>
+
+  
+    
+<article class="ds-card " data-domain="REAL" data-cover="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp">
+  <a class="ds-card-cover" href="/2023/10/16/note20200611/" tabindex="-1">
+    <img src="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp" alt="note20200611" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
+  </a>
+  <div class="ds-card-body">
+    <div class="ds-card-top">
+      <div class="ds-badges">
+        <span class="ds-hex">0x75F5</span>
+        <span class="ds-badge sec">REAL · #笔记</span>
+      </div>
+      
+    </div>
+
+    <a href="/2023/10/16/note20200611/">
+      <h3 class="ds-card-title">note20200611</h3>
+    </a>
+
+    
+      <p class="ds-card-excerpt">notes about chapter 6 6.1 单项散列算法（hash） 不可逆运算。 MD5 原理 填充 填充消息使得其与448模512同余，即使本身已经满足长度也需要填充，填充…</p>
+    
+
+    <div class="ds-card-meta">
+      <span>2023-10-16</span>
+      <span>2.6k chars · 6m</span>
     </div>
   </div>
 </article>
@@ -349,36 +379,6 @@
     <div class="ds-card-meta">
       <span>2023-10-16</span>
       <span>4.7k chars · 11m</span>
-    </div>
-  </div>
-</article>
-
-  
-    
-<article class="ds-card " data-domain="REAL" data-cover="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp">
-  <a class="ds-card-cover" href="/2023/10/16/note20200611/" tabindex="-1">
-    <img src="/cover/%E5%8A%A0%E5%AF%86%E4%B8%8E%E8%A7%A3%E5%AF%86.webp" alt="note20200611" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/default_cover.jpg'">
-  </a>
-  <div class="ds-card-body">
-    <div class="ds-card-top">
-      <div class="ds-badges">
-        <span class="ds-hex">0x75F5</span>
-        <span class="ds-badge sec">REAL · #笔记</span>
-      </div>
-      
-    </div>
-
-    <a href="/2023/10/16/note20200611/">
-      <h3 class="ds-card-title">note20200611</h3>
-    </a>
-
-    
-      <p class="ds-card-excerpt">notes about chapter 6 6.1 单项散列算法（hash） 不可逆运算。 MD5 原理 填充 填充消息使得其与448模512同余，即使本身已经满足长度也需要填充，填充…</p>
-    
-
-    <div class="ds-card-meta">
-      <span>2023-10-16</span>
-      <span>2.6k chars · 6m</span>
     </div>
   </div>
 </article>
@@ -557,7 +557,7 @@
     };
   </script>
   <script defer src="/vendor/APlayer.min.js"></script>
-  <script defer src="/js/dasein.js?v=2026v8"></script></script>
+  <script defer src="/js/dasein.js?v=2026v9"></script></script>
   
   
   <script>

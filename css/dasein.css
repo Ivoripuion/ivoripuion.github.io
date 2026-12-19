@@ -4103,6 +4103,31 @@ html {
   color: var(--ds-muted);
 }
 
+.ds-graph-rlabel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  font-family: var(--ds-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ds-muted);
+  opacity: 0.52;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transition: color .2s ease, opacity .2s ease;
+}
+
+.ds-graph-rlabel.active {
+  opacity: 1;
+}
+#ds-rl-sec.active { color: var(--ds-real); }
+#ds-rl-psy.active { color: var(--ds-sym); }
+#ds-rl-phi.active { color: var(--ds-img); }
+
 @media screen and (max-width: 768px) {
   .ds-related-grid { grid-template-columns: 1fr; }
   .ds-rel-item { border-right: none; border-bottom: 1px solid var(--ds-border); }

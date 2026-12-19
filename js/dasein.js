@@ -396,7 +396,7 @@
 
     (function draw() {
       requestAnimationFrame(draw);
-      if (!fxEnabled || document.hidden) { ctx.clearRect(0, 0, w, h); return; }
+      if (!fxEnabled || document.hidden || window.__DS_GRAPH_VISIBLE__) { ctx.clearRect(0, 0, w, h); return; }
       ctx.clearRect(0, 0, w, h);
       const dark = document.documentElement.getAttribute("data-theme") !== "light";
       const r0 = document.documentElement.getAttribute("data-ring0") === "1";
@@ -1774,7 +1774,8 @@
   }
 
   // --------------------------------------------------------------------------
-  // 20. WASM 3D f32 ZERO-COPY FORCE-DIRECTED 149-STAR KNOWLEDGE GALAXY (/categories/)
+  // 20. NATIVE WEBGL2 ZERO-COPY 2-DRAW-CALL 3D KNOWLEDGE GALAXY (/categories/)
+  //     WASM f32 pos buffer -> GPU VBO (16B stride) · 0 GC/frame · Viewport-Gated
   // --------------------------------------------------------------------------
   async function initWasmKnowledgeGraph() {
     const stage = document.getElementById("ds-graph-stage");
@@ -1787,7 +1788,132 @@
     const btnSpin = document.getElementById("ds-g-spin");
     const btnReset = document.getElementById("ds-g-reset");
     const legendBtns = Array.from(document.querySelectorAll("[data-focus-realm]"));
+    const rLabels = {
+      sec: document.getElementById("ds-rl-sec"),
+      psy: document.getElementById("ds-rl-psy"),
+      phi: document.getElementById("ds-rl-phi")
+    };
     if (!stage || !canvas || typeof WebAssembly === "undefined") return;
+
+    const glOpts = { alpha: true, antialias: true, depth: false, premultipliedAlpha: false, powerPreference: "high-performance" };
+    const gl = canvas.getContext("webgl2", glOpts) || canvas.getContext("webgl", glOpts);
+    if (!gl) {
+      if (telemetry) telemetry.textContent = "WEBGL UNAVAILABLE";
+      return;
+    }
+
+    function compileShader(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+      return sh;
+    }
+
+    function linkProgram(vsSrc, fsSrc) {
+      const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return null;
+      const p = gl.createProgram();
+      gl.attachShader(p, vs);
+      gl.attachShader(p, fs);
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+      return p;
+    }
+
+    // --- Shader Program 1: Batched 3D Lines (All 130 Semantic Edges + 3 Astrolabe Rings = 1 Draw Call) ---
+    const lineProg = linkProgram(
+      `precision mediump float;
+       attribute vec3 a_pos;
+       attribute vec4 a_col;
+       uniform vec2 u_res;
+       uniform vec4 u_rot;
+       uniform float u_fov;
+       uniform vec2 u_pan;
+       varying vec4 v_col;
+       void main() {
+         float x1 = a_pos.x * u_rot.x - a_pos.z * u_rot.y;
+         float z1 = a_pos.x * u_rot.y + a_pos.z * u_rot.x;
+         float y2 = a_pos.y * u_rot.z - z1 * u_rot.w;
+         float z2 = a_pos.y * u_rot.w + z1 * u_rot.z;
+         float depth = max(80.0, 640.0 + z2);
+         float s = u_fov / depth;
+         vec2 px = vec2(u_res.x * 0.5 + (x1 + u_pan.x) * s, u_res.y * 0.5 + (y2 + u_pan.y) * s);
+         gl_Position = vec4((px.x / u_res.x) * 2.0 - 1.0, 1.0 - (px.y / u_res.y) * 2.0, 0.0, 1.0);
+         float df = clamp(1.0 - z2 / 520.0, 0.25, 1.0);
+         v_col = vec4(a_col.rgb, a_col.a * df);
+       }`,
+      `precision mediump float;
+       varying vec4 v_col;
+       void main() { gl_FragColor = v_col; }`
+    );
+
+    // --- Shader Program 2: Zero-Copy WASM 3D Star Sprites (All 149 Stars = 1 Draw Call, GPU Optical Flare) ---
+    const starProg = linkProgram(
+      `precision mediump float;
+       attribute vec3 a_pos;
+       attribute vec3 a_col;
+       attribute vec3 a_meta;
+       uniform vec2 u_res;
+       uniform vec4 u_rot;
+       uniform float u_fov;
+       uniform vec2 u_pan;
+       uniform float u_dpr;
+       uniform float u_maxPt;
+       varying vec3 v_col;
+       varying float v_alpha;
+       varying float v_state;
+       varying float v_core;
+       void main() {
+         float x1 = a_pos.x * u_rot.x - a_pos.z * u_rot.y;
+         float z1 = a_pos.x * u_rot.y + a_pos.z * u_rot.x;
+         float y2 = a_pos.y * u_rot.z - z1 * u_rot.w;
+         float z2 = a_pos.y * u_rot.w + z1 * u_rot.z;
+         float depth = max(80.0, 640.0 + z2);
+         float s = u_fov / depth;
+         vec2 px = vec2(u_res.x * 0.5 + (x1 + u_pan.x) * s, u_res.y * 0.5 + (y2 + u_pan.y) * s);
+         gl_Position = vec4((px.x / u_res.x) * 2.0 - 1.0, 1.0 - (px.y / u_res.y) * 2.0, 0.0, 1.0);
+         float isHov = step(1.5, a_meta.z);
+         float padMul = mix(4.2, 6.6, isHov);
+         gl_PointSize = clamp(a_meta.x * s * u_dpr * padMul, 5.0, u_maxPt);
+         float df = clamp(1.06 - z2 / 460.0, 0.30, 1.0);
+         v_col = a_col;
+         v_alpha = a_meta.y * mix(df, 1.0, step(0.5, a_meta.z));
+         v_state = a_meta.z;
+         v_core = mix(0.24, 0.155, isHov);
+       }`,
+      `precision mediump float;
+       varying vec3 v_col;
+       varying float v_alpha;
+       varying float v_state;
+       varying float v_core;
+       void main() {
+         vec2 uv = gl_PointCoord * 2.0 - 1.0;
+         float d = length(uv);
+         if (d > 1.0) discard;
+         float isHov = step(1.5, v_state);
+         float isNbr = step(0.5, v_state);
+         float aura = exp(-d * d * mix(8.2, 5.0, isHov)) * mix(0.28, mix(0.38, 0.54, isHov), isNbr);
+         float core = smoothstep(v_core + 0.055, v_core - 0.04, d);
+         float spark = smoothstep(v_core * 0.56, 0.0, d) * mix(0.42, 0.92, isHov);
+         float reticle = 0.0;
+         if (isHov > 0.5) {
+           float ring = smoothstep(0.034, 0.0, abs(d - 0.43)) * 0.88;
+           float cH = smoothstep(0.022, 0.0, abs(uv.y)) * smoothstep(0.95, 0.22, abs(uv.x)) * 0.52;
+           float cV = smoothstep(0.022, 0.0, abs(uv.x)) * smoothstep(0.95, 0.22, abs(uv.y)) * 0.52;
+           reticle = max(ring, max(cH, cV));
+         }
+         vec3 rgb = mix(v_col, vec3(1.0), spark * 0.85);
+         float a = clamp(max(max(core, aura), reticle), 0.0, 1.0) * v_alpha;
+         gl_FragColor = vec4(rgb, a);
+       }`
+    );
+
+    if (!lineProg || !starProg) {
+      if (telemetry) telemetry.textContent = "SHADER COMPILE FAILED";
+      return;
+    }
 
     try {
       const [wasmRes, graphRes] = await Promise.all([
@@ -1804,7 +1930,7 @@
       const N = nodes.length;
       if (!N) return;
 
-      // Zero-copy 3D linear memory layout inside WASM (16-byte stride per node: [x, y, z, pad])
+      // Zero-copy 3D linear memory layout inside WASM (16-byte stride: [x, y, z, pad])
       const strideBytes = Math.ceil((N * 16) / 32) * 32;
       const posPtr = 8192;
       const velPtr = posPtr + strideBytes;
@@ -1825,7 +1951,6 @@
         adj[v].add(u);
       }
 
-      // 3D Borromean Fibonacci Spheres centered around (0, 0, 0)
       const WELLS = {
         sec: [0, -82, 24],
         psy: [-142, 64, -28],
@@ -1844,46 +1969,85 @@
         const rad = Math.sqrt(Math.max(0, 1 - y * y));
         const theta = k * 2.399963;
         const R = c === "sec" ? 94 : 72;
-        const ax = well[0] + Math.cos(theta) * rad * R;
-        const ay = well[1] + y * R * 0.78;
-        const az = well[2] + Math.sin(theta) * rad * R;
-        ancF32[i * 4] = posF32[i * 4] = ax;
-        ancF32[i * 4 + 1] = posF32[i * 4 + 1] = ay;
-        ancF32[i * 4 + 2] = posF32[i * 4 + 2] = az;
+        ancF32[i * 4] = posF32[i * 4] = well[0] + Math.cos(theta) * rad * R;
+        ancF32[i * 4 + 1] = posF32[i * 4 + 1] = well[1] + y * R * 0.78;
+        ancF32[i * 4 + 2] = posF32[i * 4 + 2] = well[2] + Math.sin(theta) * rad * R;
         velF32[i * 4] = velF32[i * 4 + 1] = velF32[i * 4 + 2] = 0;
       }
 
-      // Pre-settle 90 3D WASM steps synchronously (< 4ms) so constellation blooms calmly with 0 jitter
-      let lastStepMs = 0;
+      // Pre-settle 90 3D WASM steps synchronously (< 4ms)
       const tInit = performance.now();
-      for (let s = 0; s < 90; s++) {
-        w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, -1);
-      }
-      lastStepMs = (performance.now() - tInit) / 90;
+      for (let s = 0; s < 90; s++) w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, -1);
+      let lastStepMs = (performance.now() - tInit) / 90;
 
-      const ctx = canvas.getContext("2d");
+      // --- GPU Buffer Setup (Zero-Copy posF32 VBO + Batched Lines VBO + Depth Index IBO) ---
+      const RING_SEGS = 44;
+      const totalLineVerts = (edges.length + 3 * RING_SEGS) * 2;
+      const lineData = new Float32Array(totalLineVerts * 7); // [x,y,z, r,g,b,a]
+      const starMetaData = new Float32Array(N * 6);          // [r,g,b, radius, alpha, state]
+      const idxData = new Uint16Array(N);
+
+      const lineBuf = gl.createBuffer();
+      const posBuf = gl.createBuffer();
+      const starMetaBuf = gl.createBuffer();
+      const idxBuf = gl.createBuffer();
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, posF32, gl.DYNAMIC_DRAW);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, starMetaBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, starMetaData.byteLength, gl.DYNAMIC_DRAW);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, lineData.byteLength, gl.DYNAMIC_DRAW);
+
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idxData.byteLength, gl.DYNAMIC_DRAW);
+
+      // Cache uniform & attribute locations once (0 lookups per frame)
+      const L = {
+        pos: gl.getAttribLocation(lineProg, "a_pos"),
+        col: gl.getAttribLocation(lineProg, "a_col"),
+        res: gl.getUniformLocation(lineProg, "u_res"),
+        rot: gl.getUniformLocation(lineProg, "u_rot"),
+        fov: gl.getUniformLocation(lineProg, "u_fov"),
+        pan: gl.getUniformLocation(lineProg, "u_pan")
+      };
+      const S = {
+        pos: gl.getAttribLocation(starProg, "a_pos"),
+        col: gl.getAttribLocation(starProg, "a_col"),
+        meta: gl.getAttribLocation(starProg, "a_meta"),
+        res: gl.getUniformLocation(starProg, "u_res"),
+        rot: gl.getUniformLocation(starProg, "u_rot"),
+        fov: gl.getUniformLocation(starProg, "u_fov"),
+        pan: gl.getUniformLocation(starProg, "u_pan"),
+        dpr: gl.getUniformLocation(starProg, "u_dpr"),
+        maxPt: gl.getUniformLocation(starProg, "u_maxPt")
+      };
+
+      const maxPtSize = Math.min(256, gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] || 64);
+      const glVer = (typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext) ? "WEBGL2" : "WEBGL1";
+
+      // Precompute 3 static astrolabe ring vertex pairs (written once into tail of lineData!)
+      const ringSpecs = [
+        [WELLS.sec[0], WELLS.sec[1], WELLS.sec[2], 102, 0.45, 0.18],
+        [WELLS.psy[0], WELLS.psy[1], WELLS.psy[2], 78, -0.5, 0.35],
+        [WELLS.phi[0], WELLS.phi[1], WELLS.phi[2], 78, 0.5, -0.35]
+      ];
+      const ringBaseVert = edges.length * 2;
+
       let W = 900, H = 520, dpr = Math.min(window.devicePixelRatio || 1, 2);
-
       function resize() {
         const rect = stage.getBoundingClientRect();
         W = Math.max(320, Math.round(rect.width));
         H = Math.max(400, Math.round(rect.height));
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        gl.viewport(0, 0, canvas.width, canvas.height);
       }
       resize();
       window.addEventListener("resize", resize, { passive: true });
 
-      // 3D Orbit Camera State (smooth LERP targets + inertia)
-      let yaw = -0.22, pitch = 0.16;
-      let targetYaw = yaw, targetPitch = pitch;
-      let zoom = 1.0, targetZoom = 1.0;
-      let camPanX = 0, camPanY = 0, targetPanX = 0, targetPanY = 0;
-      let autoSpin = true;
-      let focusRealm = "";
-
-      // Per-star smooth hover magnification state (liquid scale 1.0 -> 2.6x!)
       const baseRadii = nodes.map(n => Math.max(2.9, Math.min(6.6, 2.5 + Math.log10(Math.max(200, n.w || 600)) * 1.05)));
       const starScale = new Float32Array(N).fill(1.0);
       const projX = new Float32Array(N);
@@ -1892,23 +2056,82 @@
       const projS = new Float32Array(N);
       const order = Array.from({ length: N }, (_, i) => i);
 
+      let yaw = -0.22, pitch = 0.16;
+      let targetYaw = yaw, targetPitch = pitch;
+      let zoom = 1.0, targetZoom = 1.0;
+      let camPanX = 0, camPanY = 0, targetPanX = 0, targetPanY = 0;
+      let autoSpin = true;
+      let focusRealm = "";
       let hoverIdx = -1;
+      let lastTipIdx = -2;
       let dragNodeIdx = -1;
       let isOrbiting = false;
       let dragMoved = false;
       let lastPx = 0, lastPy = 0;
-      let coolFrames = 0; // Physics already settled; wakes immediately on star drag!
+      let coolFrames = 0;
+      let inViewport = true;
+      let linesDirty = true;
+      let metaDirty = true;
+      let posDirty = false;
+      let curThemeSig = "";
 
-      const CAM_DIST = 640;
+      // Viewport Gate: 0% CPU & 0% GPU when scrolled off-screen; pause background 2D #ds-field while visible!
+      window.__DS_GRAPH_VISIBLE__ = true;
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(entries => {
+          inViewport = entries[0].isIntersecting;
+          window.__DS_GRAPH_VISIBLE__ = inViewport;
+        }, { threshold: 0.02 }).observe(stage);
+      }
 
-      function project3D(wx, wy, wz, cy, sy, cp, sp, fov) {
-        const x1 = wx * cy - wz * sy;
-        const z1 = wx * sy + wz * cy;
-        const y2 = wy * cp - z1 * sp;
-        const z2 = wy * sp + z1 * cp;
-        const depth = Math.max(80, CAM_DIST + z2);
-        const s = fov / depth;
-        return [W * 0.5 + (x1 + camPanX) * s, H * 0.5 + (y2 + camPanY) * s, z2, s];
+      const PAL_DARK = { sec: [1.0, 0.20, 0.345], psy: [0.18, 0.902, 0.839], phi: [0.902, 0.702, 0.353], edge: [1.0, 1.0, 1.0, 0.11], ring: [1.0, 1.0, 1.0, 0.085] };
+      const PAL_R0   = { sec: [0.0, 1.0, 0.616],  psy: [1.0, 0.18, 0.388],   phi: [0.902, 0.702, 0.353], edge: [1.0, 1.0, 1.0, 0.11], ring: [1.0, 1.0, 1.0, 0.085] };
+      const PAL_LITE = { sec: [0.651, 0.106, 0.161], psy: [0.078, 0.357, 0.388], phi: [0.541, 0.361, 0.078], edge: [0.086, 0.078, 0.071, 0.14], ring: [0.086, 0.078, 0.071, 0.10] };
+
+      function getPal() {
+        if (document.documentElement.getAttribute("data-theme") === "light") return PAL_LITE;
+        if (document.documentElement.getAttribute("data-ring0") === "1") return PAL_R0;
+        return PAL_DARK;
+      }
+
+      function writeLineVertex(vIdx, x, y, z, r, g, b, a) {
+        const o = vIdx * 7;
+        lineData[o] = x; lineData[o + 1] = y; lineData[o + 2] = z;
+        lineData[o + 3] = r; lineData[o + 4] = g; lineData[o + 5] = b; lineData[o + 6] = a;
+      }
+
+      function rebuildLines(pal) {
+        const hasHover = hoverIdx >= 0;
+        const hovCol = hasHover ? (pal[nodes[hoverIdx].c] || pal.sec) : pal.sec;
+        for (let e = 0; e < edges.length; e++) {
+          const u = edges[e][0], v = edges[e][1];
+          const active = hasHover && (u === hoverIdx || v === hoverIdx);
+          const rDim = focusRealm && nodes[u].c !== focusRealm && nodes[v].c !== focusRealm;
+          const r = active ? hovCol[0] : pal.edge[0];
+          const g = active ? hovCol[1] : pal.edge[1];
+          const b = active ? hovCol[2] : pal.edge[2];
+          const a = active ? 0.88 : (hasHover || rDim ? 0.035 : pal.edge[3]);
+          writeLineVertex(e * 2,     posF32[u * 4], posF32[u * 4 + 1], posF32[u * 4 + 2], r, g, b, a);
+          writeLineVertex(e * 2 + 1, posF32[v * 4], posF32[v * 4 + 1], posF32[v * 4 + 2], r, g, b, a);
+        }
+        // Astrolabe equatorial rings
+        let vi = ringBaseVert;
+        const rc = pal.ring;
+        for (let ri = 0; ri < ringSpecs.length; ri++) {
+          const [cx0, cy0, cz0, rad, tX, tZ] = ringSpecs[ri];
+          const stX = Math.sin(tX), ctX = Math.cos(tX), stZ = Math.sin(tZ), ctZ = Math.cos(tZ);
+          for (let k = 0; k < RING_SEGS; k++) {
+            const a0 = (k / RING_SEGS) * Math.PI * 2;
+            const a1 = ((k + 0.55) / RING_SEGS) * Math.PI * 2; // dashed astrolabe look!
+            const lx0 = Math.cos(a0) * rad, ly0 = Math.sin(a0) * rad * stX, lz0 = Math.sin(a0) * rad * ctX;
+            const lx1 = Math.cos(a1) * rad, ly1 = Math.sin(a1) * rad * stX, lz1 = Math.sin(a1) * rad * ctX;
+            writeLineVertex(vi++, cx0 + lx0 * ctZ - ly0 * stZ, cy0 + lx0 * stZ + ly0 * ctZ, cz0 + lz0, rc[0], rc[1], rc[2], rc[3]);
+            writeLineVertex(vi++, cx0 + lx1 * ctZ - ly1 * stZ, cy0 + lx1 * stZ + ly1 * ctZ, cz0 + lz1, rc[0], rc[1], rc[2], rc[3]);
+          }
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, lineData);
+        linesDirty = false;
       }
 
       function updateZoomUI() {
@@ -1920,9 +2143,15 @@
         updateZoomUI();
       }
 
+      function syncRealmLabelClasses() {
+        Object.keys(rLabels).forEach(k => rLabels[k]?.classList.toggle("active", focusRealm === k));
+      }
+
       function focusOnRealm(realmKey) {
         focusRealm = focusRealm === realmKey ? "" : realmKey;
         legendBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-focus-realm") === focusRealm));
+        syncRealmLabelClasses();
+        linesDirty = true; metaDirty = true;
         SFX.tick(1480);
         if (!focusRealm) {
           targetPanX = 0; targetPanY = 0; setZoom(1.0);
@@ -1945,42 +2174,51 @@
         SFX.tick(1360);
         focusRealm = "";
         legendBtns.forEach(b => b.classList.remove("active"));
+        syncRealmLabelClasses();
         targetYaw = -0.22; targetPitch = 0.16; targetPanX = 0; targetPanY = 0;
         setZoom(1.0);
         autoSpin = true;
         btnSpin?.classList.add("active");
+        linesDirty = true; metaDirty = true;
       });
 
+      // Only zoom on Ctrl/Meta+wheel so normal vertical page scroll is NEVER hijacked!
       canvas.addEventListener("wheel", e => {
+        if (!e.ctrlKey && !e.metaKey) return;
         e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.12 : 0.89;
-        setZoom(targetZoom * factor);
+        setZoom(targetZoom * (e.deltaY < 0 ? 1.14 : 0.88));
       }, { passive: false });
 
-      function localXY(e) {
-        const r = canvas.getBoundingClientRect();
-        return [e.clientX - r.left, e.clientY - r.top];
-      }
-
       function hitTest(x, y) {
-        let best = -1, bestD2 = 280;
-        // Front-most stars win when overlapping in screen space!
+        let best = -1, bestD2 = 320;
         for (let idx = N - 1; idx >= 0; idx--) {
           const i = order[idx];
           const dx = projX[i] - x;
           const dy = projY[i] - y;
           const d2 = dx * dx + dy * dy;
           const pickR = Math.max(13, baseRadii[i] * projS[i] * starScale[i] + 7);
-          if (d2 < pickR * pickR && d2 < bestD2) {
-            bestD2 = d2;
-            best = i;
-          }
+          if (d2 < pickR * pickR && d2 < bestD2) { bestD2 = d2; best = i; }
         }
         return best;
       }
 
+      function endPointer(e, allowNav) {
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (dragNodeIdx >= 0) {
+          const idx = dragNodeIdx;
+          dragNodeIdx = -1;
+          coolFrames = 95;
+          if (allowNav && !dragMoved && nodes[idx]?.u) {
+            SFX.tick(1680);
+            window.location.href = nodes[idx].u;
+          }
+        }
+        isOrbiting = false;
+      }
+
       canvas.addEventListener("pointerdown", e => {
-        const [x, y] = localXY(e);
+        const r = canvas.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
         lastPx = x; lastPy = y;
         dragMoved = false;
         const hit = hitTest(x, y);
@@ -1995,105 +2233,92 @@
       });
 
       canvas.addEventListener("pointermove", e => {
-        const [x, y] = localXY(e);
-        const dx = x - lastPx;
-        const dy = y - lastPy;
+        const r = canvas.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const dx = x - lastPx, dy = y - lastPy;
         lastPx = x; lastPy = y;
         if (Math.abs(dx) + Math.abs(dy) > 1.5) dragMoved = true;
 
         if (dragNodeIdx >= 0) {
-          // Unproject screen drag delta into 3D world space at this star's depth!
           const s = Math.max(0.35, projS[dragNodeIdx]);
-          const wxDelta = dx / s;
-          const wyDelta = dy / s;
-          const cy = Math.cos(-yaw), sy = Math.sin(-yaw);
-          const cp = Math.cos(-pitch), sp = Math.sin(-pitch);
-          // Inverse pitch then inverse yaw
-          const y1 = wyDelta * cp;
-          const z1 = wyDelta * sp;
-          const dwx = wxDelta * cy - z1 * sy;
-          const dwz = wxDelta * sy + z1 * cy;
+          const wxD = dx / s, wyD = dy / s;
+          const cyI = Math.cos(yaw), syI = Math.sin(yaw);
+          const cpI = Math.cos(pitch), spI = Math.sin(pitch);
+          // Exact transpose of camera rotation matrix R^T * [wxD, wyD, 0]
+          const y1 = wyD * cpI;
+          const z1 = wyD * spI;
+          const dwx = wxD * cyI + z1 * syI;
+          const dwz = -wxD * syI + z1 * cyI;
           posF32[dragNodeIdx * 4] += dwx;
           posF32[dragNodeIdx * 4 + 1] += y1;
           posF32[dragNodeIdx * 4 + 2] += dwz;
           velF32[dragNodeIdx * 4] = velF32[dragNodeIdx * 4 + 1] = velF32[dragNodeIdx * 4 + 2] = 0;
           coolFrames = 110;
+          posDirty = true; linesDirty = true;
         } else if (isOrbiting) {
           targetYaw += dx * 0.0075;
           targetPitch = Math.max(-1.12, Math.min(1.12, targetPitch + dy * 0.0068));
         }
 
         const hit = dragNodeIdx >= 0 ? dragNodeIdx : (isOrbiting ? -1 : hitTest(x, y));
-        hoverIdx = hit;
+        if (hit !== hoverIdx) {
+          hoverIdx = hit;
+          linesDirty = true;
+          metaDirty = true;
+        }
         canvas.style.cursor = (dragNodeIdx >= 0 || isOrbiting) ? "grabbing" : (hit >= 0 ? "pointer" : "grab");
 
         if (tip) {
           if (hit >= 0) {
-            const nd = nodes[hit];
-            tip.innerHTML = `<span class="gt-r realm-${esc(nd.c)}">${esc(nd.r)} · ${esc(nd.d || "")}</span><strong>${esc(nd.t)}</strong>${nd.g && nd.g.length ? `<span class="gt-tags">#${nd.g.slice(0, 3).map(esc).join("  #")}</span>` : ""}`;
+            if (hit !== lastTipIdx) {
+              lastTipIdx = hit;
+              const nd = nodes[hit];
+              tip.innerHTML = `<span class="gt-r realm-${esc(nd.c)}">${esc(nd.r)} · ${esc(nd.d || "")}</span><strong>${esc(nd.t)}</strong>${nd.g && nd.g.length ? `<span class="gt-tags">#${nd.g.slice(0, 3).map(esc).join("  #")}</span>` : ""}`;
+            }
             const tx = projX[hit] + 20 > W - 245 ? Math.max(12, projX[hit] - 252) : Math.max(12, projX[hit] + 20);
             const ty = Math.max(12, Math.min(H - 102, projY[hit] - 24));
             tip.style.left = tx + "px";
             tip.style.top = ty + "px";
             tip.classList.add("show");
-          } else {
+          } else if (lastTipIdx !== -1) {
+            lastTipIdx = -1;
             tip.classList.remove("show");
           }
         }
       });
 
-      canvas.addEventListener("pointerup", e => {
-        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
-        if (dragNodeIdx >= 0) {
-          const idx = dragNodeIdx;
-          dragNodeIdx = -1;
-          coolFrames = 95;
-          if (!dragMoved && nodes[idx]?.u) {
-            SFX.tick(1680);
-            window.location.href = nodes[idx].u;
-          }
-        }
-        isOrbiting = false;
-      });
-
+      canvas.addEventListener("pointerup", e => endPointer(e, true));
+      canvas.addEventListener("pointercancel", e => endPointer(e, false));
       canvas.addEventListener("pointerleave", () => {
         if (dragNodeIdx < 0 && !isOrbiting) {
-          hoverIdx = -1;
+          if (hoverIdx !== -1) { hoverIdx = -1; linesDirty = true; metaDirty = true; }
+          lastTipIdx = -1;
           tip?.classList.remove("show");
         }
       });
 
-      // Draw a faint 3D tilted equatorial ring around a realm sphere
-      function drawOrbitRing3D(cx0, cy0, cz0, rad, tiltX, tiltZ, cy, sy, cp, sp, fov, col) {
-        ctx.beginPath();
-        const segs = 40;
-        for (let k = 0; k <= segs; k++) {
-          const a = (k / segs) * Math.PI * 2;
-          const lx = Math.cos(a) * rad;
-          const ly = Math.sin(a) * rad * Math.sin(tiltX);
-          const lz = Math.sin(a) * rad * Math.cos(tiltX);
-          const rx0 = lx * Math.cos(tiltZ) - ly * Math.sin(tiltZ);
-          const ry0 = lx * Math.sin(tiltZ) + ly * Math.cos(tiltZ);
-          const [sx, sy2] = project3D(cx0 + rx0, cy0 + ry0, cz0 + lz, cy, sy, cp, sp, fov);
-          if (k === 0) ctx.moveTo(sx, sy2);
-          else ctx.lineTo(sx, sy2);
-        }
-        ctx.strokeStyle = col;
-        ctx.stroke();
-      }
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0);
+
+      const labelAnchors = [
+        { el: rLabels.sec, x: WELLS.sec[0], y: WELLS.sec[1] - 110, z: WELLS.sec[2] },
+        { el: rLabels.psy, x: WELLS.psy[0], y: WELLS.psy[1] + 92,  z: WELLS.psy[2] },
+        { el: rLabels.phi, x: WELLS.phi[0], y: WELLS.phi[1] + 92,  z: WELLS.phi[2] }
+      ];
 
       let frame = 0;
       if (telemetry) {
-        telemetry.textContent = `WASM 3D f32 // ${N} STARS · ${edges.length} LINKS · ${lastStepMs.toFixed(2)}ms/STEP`;
+        telemetry.textContent = `${glVer} 2-DRAW · WASM 3D // ${N} STARS · ${lastStepMs.toFixed(2)}ms`;
       }
 
       function draw() {
         requestAnimationFrame(draw);
-        if (document.hidden) return;
+        if (!inViewport || document.hidden) return;
 
-        // Smooth auto-orbit when idle (pauses gently while hovering or dragging!)
+        // Smooth camera orbit + zoom easing
         if (autoSpin && !isOrbiting && dragNodeIdx < 0 && hoverIdx < 0) {
-          targetYaw += 0.0022;
+          targetYaw += 0.0020;
         }
         yaw += (targetYaw - yaw) * 0.10;
         pitch += (targetPitch - pitch) * 0.10;
@@ -2101,11 +2326,13 @@
         camPanX += (targetPanX - camPanX) * 0.10;
         camPanY += (targetPanY - camPanY) * 0.10;
 
-        // Run WASM 3D physics ONLY while actively dragging or cooling down (0 jitter at rest!)
+        // Run WASM 3D physics ONLY while dragging or cooling down
         if (dragNodeIdx >= 0 || coolFrames > 0) {
           const t0 = performance.now();
           w.step_graph(N, posPtr, velPtr, ancPtr, edgPtr, edges.length, dragNodeIdx);
           lastStepMs = performance.now() - t0;
+          posDirty = true;
+          linesDirty = true;
           if (dragNodeIdx < 0) {
             coolFrames--;
             let spd = 0;
@@ -2115,149 +2342,137 @@
             if (spd / N < 0.08) coolFrames = 0;
           }
           if (telemetry && (++frame % 12 === 1 || coolFrames === 0)) {
-            telemetry.textContent = `WASM 3D f32 // ${N} STARS · ${edges.length} LINKS · ${lastStepMs.toFixed(2)}ms/STEP`;
+            telemetry.textContent = `${glVer} 2-DRAW · WASM 3D // ${N} STARS · ${lastStepMs.toFixed(2)}ms`;
           }
         }
+
+        const themeSig = (document.documentElement.getAttribute("data-theme") || "dark") + (document.documentElement.getAttribute("data-ring0") || "0");
+        if (themeSig !== curThemeSig) {
+          curThemeSig = themeSig;
+          linesDirty = true;
+          metaDirty = true;
+        }
+        const pal = getPal();
 
         const cy = Math.cos(yaw), sy = Math.sin(yaw);
         const cp = Math.cos(pitch), sp = Math.sin(pitch);
         const fov = Math.min(W, H) * 1.18 * zoom;
+        const halfW = W * 0.5, halfH = H * 0.5;
 
-        // Project all 149 stars into 3D perspective & animate per-star hover magnification
-        for (let i = 0; i < N; i++) {
-          const [px, py, pz, ps] = project3D(posF32[i * 4], posF32[i * 4 + 1], posF32[i * 4 + 2], cy, sy, cp, sp, fov);
-          projX[i] = px;
-          projY[i] = py;
-          projZ[i] = pz;
-          projS[i] = ps;
-
-          const isHov = i === hoverIdx;
-          const isNbr = hoverIdx >= 0 && adj[hoverIdx].has(i);
-          const wantScale = isHov ? 2.55 : (isNbr ? 1.48 : 1.0);
-          starScale[i] += (wantScale - starScale[i]) * 0.18;
-        }
-
-        // Back-to-front painter's sort (largest z_cam = farthest away)
-        order.sort((a, b) => projZ[b] - projZ[a]);
-
-        const isLight = document.documentElement.getAttribute("data-theme") === "light";
-        const colors = isLight
-          ? { sec: "#a61b29", psy: "#145b63", phi: "#8a5c14", edge: "rgba(22,20,18,0.11)", halo: "rgba(22,20,18,0.11)", lbl: "rgba(22,20,18,0.42)", core: "#ffffff" }
-          : { sec: "#ff3358", psy: "#2ee6d6", phi: "#e6b35a", edge: "rgba(255,255,255,0.09)", halo: "rgba(255,255,255,0.08)", lbl: "rgba(237,233,224,0.34)", core: "#ffffff" };
-
-        ctx.clearRect(0, 0, W, H);
-
-        // 1. Faint 3D Astrolabe Equatorial Rings around each Borromean Sphere
-        ctx.save();
-        ctx.setLineDash([3, 6]);
-        ctx.lineWidth = 0.75;
-        drawOrbitRing3D(WELLS.sec[0], WELLS.sec[1], WELLS.sec[2], 102, 0.45, 0.18, cy, sy, cp, sp, fov, colors.halo);
-        drawOrbitRing3D(WELLS.psy[0], WELLS.psy[1], WELLS.psy[2], 78, -0.5, 0.35, cy, sy, cp, sp, fov, colors.halo);
-        drawOrbitRing3D(WELLS.phi[0], WELLS.phi[1], WELLS.phi[2], 78, 0.5, -0.35, cy, sy, cp, sp, fov, colors.halo);
-        ctx.restore();
-
-        // 2. 3D Semantic Edges
+        // Zero-GC inline 3D projection for hitTest & painter's index sort + star scale LERP
         const hasHover = hoverIdx >= 0;
-        for (let e = 0; e < edges.length; e++) {
-          const u = edges[e][0], v = edges[e][1];
-          const active = hasHover && (u === hoverIdx || v === hoverIdx);
-          const realmDim = focusRealm && nodes[u].c !== focusRealm && nodes[v].c !== focusRealm;
-          const avgZ = (projZ[u] + projZ[v]) * 0.5;
-          const depthAlpha = Math.max(0.22, Math.min(1, 1 - avgZ / 520));
-          ctx.beginPath();
-          ctx.moveTo(projX[u], projY[u]);
-          ctx.lineTo(projX[v], projY[v]);
-          ctx.strokeStyle = active ? (colors[nodes[hoverIdx].c] || colors.sec) : colors.edge;
-          ctx.globalAlpha = active ? 0.85 : (hasHover || realmDim ? 0.12 : depthAlpha * 0.85);
-          ctx.lineWidth = active ? 1.35 : 0.7;
-          ctx.stroke();
-        }
-
-        // 3. 3D Depth-Sorted Stars with Smooth Hover Magnification & Diffraction Flare
-        for (let k = 0; k < N; k++) {
-          const i = order[k];
-          const x = projX[i], y = projY[i], z = projZ[i], ps = projS[i];
-          if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
+        let scaleAnimating = false;
+        for (let i = 0; i < N; i++) {
+          const wx = posF32[i * 4], wy = posF32[i * 4 + 1], wz = posF32[i * 4 + 2];
+          const x1 = wx * cy - wz * sy;
+          const z1 = wx * sy + wz * cy;
+          const y2 = wy * cp - z1 * sp;
+          const z2 = wy * sp + z1 * cp;
+          const s = fov / Math.max(80, 640 + z2);
+          projX[i] = halfW + (x1 + camPanX) * s;
+          projY[i] = halfH + (y2 + camPanY) * s;
+          projZ[i] = z2;
+          projS[i] = s;
 
           const isHov = i === hoverIdx;
           const isNbr = hasHover && adj[hoverIdx].has(i);
-          const realmDim = focusRealm && nodes[i].c !== focusRealm;
-          const col = colors[nodes[i].c] || colors.sec;
-          const depthFactor = Math.max(0.32, Math.min(1.0, 1.05 - z / 460));
-          const r = Math.max(1.8, baseRadii[i] * ps * starScale[i]);
-
-          let alpha = depthFactor * 0.92;
-          if (hasHover) alpha = (isHov || isNbr) ? 1.0 : 0.16;
-          else if (realmDim) alpha = 0.15;
-
-          ctx.globalAlpha = alpha;
-
-          // Subtle luminous aura for foreground or magnified stars
-          if (isHov || isNbr || depthFactor > 0.72) {
-            const gR = r * (isHov ? 3.2 : 2.1);
-            const grad = ctx.createRadialGradient(x, y, r * 0.2, x, y, gR);
-            grad.addColorStop(0, col);
-            grad.addColorStop(1, "transparent");
-            ctx.fillStyle = grad;
-            ctx.globalAlpha = isHov ? 0.45 : (isNbr ? 0.26 : alpha * 0.22);
-            ctx.beginPath();
-            ctx.arc(x, y, gR, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.globalAlpha = alpha;
-          }
-
-          // Star core body
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fillStyle = col;
-          ctx.fill();
-
-          // Bright center pinhole spark on close / hovered stars
-          if (r > 3.6) {
-            ctx.beginPath();
-            ctx.arc(x, y, r * 0.36, 0, Math.PI * 2);
-            ctx.fillStyle = colors.core;
-            ctx.globalAlpha = alpha * (isHov ? 0.92 : 0.45);
-            ctx.fill();
-          }
-
-          // Precision reticle ring + 4-point diffraction flare on hovered magnified star
-          if (isHov) {
-            ctx.globalAlpha = 0.85;
-            ctx.strokeStyle = col;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.arc(x, y, r + 6, 0, Math.PI * 2);
-            ctx.stroke();
-
-            const fl = r + 13;
-            ctx.globalAlpha = 0.45;
-            ctx.beginPath();
-            ctx.moveTo(x - fl, y); ctx.lineTo(x + fl, y);
-            ctx.moveTo(x, y - fl); ctx.lineTo(x, y + fl);
-            ctx.stroke();
+          const want = isHov ? 2.55 : (isNbr ? 1.48 : 1.0);
+          const diff = want - starScale[i];
+          if (Math.abs(diff) > 0.004) {
+            starScale[i] += diff * 0.18;
+            scaleAnimating = true;
+          } else {
+            starScale[i] = want;
           }
         }
 
-        // 4. 3D Projected Realm Axis Labels (floating in 3D space above each sphere, cleanly clamped inside canvas)
-        ctx.save();
-        ctx.globalAlpha = 1;
-        ctx.font = '600 10px "JetBrains Mono", monospace';
-        ctx.textAlign = "center";
-        const realmLabels = [
-          { key: "sec", txt: "01 · REAL // 实在界", pos: [WELLS.sec[0], WELLS.sec[1] - 110, WELLS.sec[2]] },
-          { key: "psy", txt: "02 · SYMBOLIC // 象征界", pos: [WELLS.psy[0], WELLS.psy[1] + 92, WELLS.psy[2]] },
-          { key: "phi", txt: "03 · IMAGINARY // 想象界", pos: [WELLS.phi[0], WELLS.phi[1] + 92, WELLS.phi[2]] }
-        ];
-        for (const rl of realmLabels) {
-          const [lx, ly] = project3D(rl.pos[0], rl.pos[1], rl.pos[2], cy, sy, cp, sp, fov);
-          const cxL = Math.max(92, Math.min(W - 92, lx));
-          const cyL = Math.max(18, Math.min(H - 12, ly));
-          ctx.fillStyle = focusRealm === rl.key ? colors[rl.key] : colors.lbl;
-          ctx.fillText(rl.txt, cxL, cyL);
+        // Depth-sort 149 Uint16 indices back-to-front (298 bytes!)
+        order.sort((a, b) => projZ[b] - projZ[a]);
+        for (let k = 0; k < N; k++) idxData[k] = order[k];
+
+        // Upload changed GPU buffers only (Zero-Copy WASM posF32 -> GPU VBO!)
+        if (posDirty) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, posF32);
+          posDirty = false;
         }
-        ctx.restore();
-        ctx.globalAlpha = 1;
+        if (linesDirty) rebuildLines(pal);
+
+        if (metaDirty || scaleAnimating) {
+          for (let i = 0; i < N; i++) {
+            const isHov = i === hoverIdx;
+            const isNbr = hasHover && adj[hoverIdx].has(i);
+            const rDim = focusRealm && nodes[i].c !== focusRealm;
+            const col = pal[nodes[i].c] || pal.sec;
+            const o = i * 6;
+            starMetaData[o] = col[0];
+            starMetaData[o + 1] = col[1];
+            starMetaData[o + 2] = col[2];
+            starMetaData[o + 3] = baseRadii[i] * starScale[i];
+            starMetaData[o + 4] = hasHover ? (isHov || isNbr ? 1.0 : 0.15) : (rDim ? 0.14 : 0.94);
+            starMetaData[o + 5] = isHov ? 2.0 : (isNbr ? 1.0 : 0.0);
+          }
+          gl.bindBuffer(gl.ARRAY_BUFFER, starMetaBuf);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, starMetaData);
+          metaDirty = false;
+        }
+
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        // === GPU DRAW CALL #1: All 130 3D Edges + 3 Astrolabe Rings ===
+        gl.useProgram(lineProg);
+        gl.uniform2f(L.res, W, H);
+        gl.uniform4f(L.rot, cy, sy, cp, sp);
+        gl.uniform1f(L.fov, fov);
+        gl.uniform2f(L.pan, camPanX, camPanY);
+        gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
+        gl.enableVertexAttribArray(L.pos);
+        gl.vertexAttribPointer(L.pos, 3, gl.FLOAT, false, 28, 0);
+        gl.enableVertexAttribArray(L.col);
+        gl.vertexAttribPointer(L.col, 4, gl.FLOAT, false, 28, 12);
+        gl.drawArrays(gl.LINES, 0, totalLineVerts);
+        gl.disableVertexAttribArray(L.pos);
+        gl.disableVertexAttribArray(L.col);
+
+        // === GPU DRAW CALL #2: All 149 Zero-Copy WASM Stars (Depth-Sorted Point Sprites) ===
+        gl.useProgram(starProg);
+        gl.uniform2f(S.res, W, H);
+        gl.uniform4f(S.rot, cy, sy, cp, sp);
+        gl.uniform1f(S.fov, fov);
+        gl.uniform2f(S.pan, camPanX, camPanY);
+        gl.uniform1f(S.dpr, dpr);
+        gl.uniform1f(S.maxPt, maxPtSize);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.enableVertexAttribArray(S.pos);
+        gl.vertexAttribPointer(S.pos, 3, gl.FLOAT, false, 16, 0); // 16B WASM stride!
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, starMetaBuf);
+        gl.enableVertexAttribArray(S.col);
+        gl.vertexAttribPointer(S.col, 3, gl.FLOAT, false, 24, 0);
+        gl.enableVertexAttribArray(S.meta);
+        gl.vertexAttribPointer(S.meta, 3, gl.FLOAT, false, 24, 12);
+
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+        gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER, 0, idxData);
+        gl.drawElements(gl.POINTS, N, gl.UNSIGNED_SHORT, 0);
+        gl.disableVertexAttribArray(S.pos);
+        gl.disableVertexAttribArray(S.col);
+        gl.disableVertexAttribArray(S.meta);
+
+        // Position 3 GPU-composited HTML realm labels (0 Canvas text overhead)
+        for (let r = 0; r < 3; r++) {
+          const la = labelAnchors[r];
+          if (!la.el) continue;
+          const x1 = la.x * cy - la.z * sy;
+          const z1 = la.x * sy + la.z * cy;
+          const y2 = la.y * cp - z1 * sp;
+          const z2 = la.y * sp + z1 * cp;
+          const s = fov / Math.max(80, 640 + z2);
+          const lx = Math.max(88, Math.min(W - 88, halfW + (x1 + camPanX) * s));
+          const ly = Math.max(14, Math.min(H - 20, halfH + (y2 + camPanY) * s));
+          la.el.style.transform = `translate3d(${lx.toFixed(1)}px,${ly.toFixed(1)}px,0) translate(-50%,-50%)`;
+        }
       }
 
       draw();
