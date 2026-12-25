@@ -33,7 +33,7 @@
   }
   </script>
   <link rel="stylesheet" href="/vendor/APlayer.min.css">
-  <link rel="stylesheet" href="/css/dasein.css?v=2026v13">
+  <link rel="stylesheet" href="/css/dasein.css?v=2026v14">
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body>
   <div class="ds-bg-grid" aria-hidden="true"></div>
@@ -322,31 +322,6 @@
       </a>
     
       <a class="ds-ed-row  realm-sec"
-         href="/2023/10/16/CVE-2020-0601%E5%88%86%E6%9E%90/"
-         data-cover="/cover/CVE.png"
-         data-title="CVE-20200601分析"
-         data-hex="0x348D"
-         data-realm-cls="sec"
-         data-realm-label="REAL // 安全 · 技术"
-         data-realm-code="REAL"
-         data-tag="#漏洞分析"
-         data-date="2023.10.16"
-         data-stats="7.5k 字 · 18 MIN"
-         data-excerpt="CVE-20200601分析 最近在处理任务中经常看到利用此漏洞的情景，着重研究下。 介绍 CVE对该漏洞的简述： Windows CryptoAPI（Crypt32.dll）验证ECC证书的方法中存在一个欺骗性漏洞，攻击者可以使用伪造…">
-        <span class="ds-ed-idx">36</span>
-        <span class="ds-ed-dot" aria-hidden="true"></span>
-        <span class="ds-ed-row-main">
-          <span class="ds-ed-row-title">CVE-20200601分析</span>
-          
-        </span>
-        <span class="ds-ed-row-meta">
-          <span class="ds-ed-row-date">2023.10</span>
-          <span class="ds-ed-row-arrow" aria-hidden="true">↗</span>
-        </span>
-        <span class="ds-ed-row-line" aria-hidden="true"></span>
-      </a>
-    
-      <a class="ds-ed-row  realm-sec"
          href="/2023/10/16/CVE-2017-11882%E5%88%86%E6%9E%90/"
          data-cover="/cover/CVE.png"
          data-title="CVE-2017-11882分析"
@@ -358,10 +333,35 @@
          data-date="2023.10.16"
          data-stats="3.4w 字 · 80 MIN"
          data-excerpt="CVE-2017-11882分析 漏洞简述 漏洞成因：该漏洞出现在office的模块EQNEDT32.EXE中, 该模块为windows的公式编辑器, 使用OLE技术(对象链接与嵌入)将公式嵌入在office文档内。当公式编辑器EQNE…">
-        <span class="ds-ed-idx">37</span>
+        <span class="ds-ed-idx">36</span>
         <span class="ds-ed-dot" aria-hidden="true"></span>
         <span class="ds-ed-row-main">
           <span class="ds-ed-row-title">CVE-2017-11882分析</span>
+          
+        </span>
+        <span class="ds-ed-row-meta">
+          <span class="ds-ed-row-date">2023.10</span>
+          <span class="ds-ed-row-arrow" aria-hidden="true">↗</span>
+        </span>
+        <span class="ds-ed-row-line" aria-hidden="true"></span>
+      </a>
+    
+      <a class="ds-ed-row  realm-sec"
+         href="/2023/10/16/CVE-2020-0601%E5%88%86%E6%9E%90/"
+         data-cover="/cover/CVE.png"
+         data-title="CVE-20200601分析"
+         data-hex="0x348D"
+         data-realm-cls="sec"
+         data-realm-label="REAL // 安全 · 技术"
+         data-realm-code="REAL"
+         data-tag="#漏洞分析"
+         data-date="2023.10.16"
+         data-stats="7.5k 字 · 18 MIN"
+         data-excerpt="CVE-20200601分析 最近在处理任务中经常看到利用此漏洞的情景，着重研究下。 介绍 CVE对该漏洞的简述： Windows CryptoAPI（Crypt32.dll）验证ECC证书的方法中存在一个欺骗性漏洞，攻击者可以使用伪造…">
+        <span class="ds-ed-idx">37</span>
+        <span class="ds-ed-dot" aria-hidden="true"></span>
+        <span class="ds-ed-row-main">
+          <span class="ds-ed-row-title">CVE-20200601分析</span>
           
         </span>
         <span class="ds-ed-row-meta">
@@ -422,21 +422,21 @@
       </a>
     
       <a class="ds-ed-row  realm-sec"
-         href="/2023/10/16/afl_main2/"
+         href="/2023/10/16/afl-fuzz_main/"
          data-cover="/cover/afl.webp"
-         data-title="afl-fuzz.c细节分析之perform_dry_run函数分析"
-         data-hex="0x2394"
+         data-title="afl-fuzz.c main函数简单流程"
+         data-hex="0x8982"
          data-realm-cls="sec"
          data-realm-label="REAL // 安全 · 技术"
          data-realm-code="REAL"
          data-tag="#笔记"
          data-date="2023.10.16"
-         data-stats="1.2w 字 · 28 MIN"
-         data-excerpt="afl-fuzz.c细节分析之perform_dry_run函数分析 取队列，并设置 cal_failures 为0： 读取环境变量 AFL_SKIP_CRASHES 为 skip_crashes ： 然后是进入队列的循环： 循环内容如…">
+         data-stats="3.2k 字 · 8 MIN"
+         data-excerpt="afl-fuzz.c main函数简单流程（关键步骤省略） 预处理 打印afl程序信息； 检查文件是否存在； 设置一个种子，方便后续随机量的设置； 根据命令行初始化并检查一些参数； i：输入语料文件夹，对应变量 in_dir ； o：f…">
         <span class="ds-ed-idx">40</span>
         <span class="ds-ed-dot" aria-hidden="true"></span>
         <span class="ds-ed-row-main">
-          <span class="ds-ed-row-title">afl-fuzz.c细节分析之perform_dry_run函数分析</span>
+          <span class="ds-ed-row-title">afl-fuzz.c main函数简单流程</span>
           
         </span>
         <span class="ds-ed-row-meta">
@@ -559,9 +559,18 @@
             <circle class="gaze-iris-fibers" cx="60" cy="60" r="14.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4.2" stroke-dasharray="1.2 2.4" />
             <circle cx="60" cy="60" r="18.6" fill="none" stroke="var(--ds-sym)" stroke-width="0.75" opacity="0.6" />
             <circle class="gaze-pupil" id="ds-gaze-pupil" cx="60" cy="60" r="8.6" fill="#040508" />
-            <circle cx="60" cy="60" r="10.2" fill="none" stroke="var(--ds-real)" stroke-width="0.65" opacity="0.75" />
-            <circle cx="56" cy="56" r="2.5" fill="rgba(255,255,255,0.9)" />
-            <circle cx="65" cy="64" r="1.2" fill="var(--ds-sym)" opacity="0.9" />
+            <circle class="gaze-pupil-ring" cx="60" cy="60" r="10.2" fill="none" stroke="var(--ds-real)" stroke-width="0.65" opacity="0.75" />
+            <!-- RING-0 Exclusive: The Real Vertical Slit Pupil + Oscilloscope Lock-On Reticle -->
+            <g class="gaze-r0-slit" aria-hidden="true">
+              <path class="gaze-slit-glow" d="M 60 41.2 Q 63.8 60 60 78.8 Q 56.2 60 60 41.2 Z" />
+              <path class="gaze-slit-core" d="M 60 42.6 Q 62.4 60 60 77.4 Q 57.6 60 60 42.6 Z" />
+              <line class="gaze-slit-axis" x1="60" y1="39.5" x2="60" y2="80.5" />
+              <path class="gaze-r0-reticle" d="M 45.5 50 L 45.5 45.5 L 50 45.5 M 70 45.5 L 74.5 45.5 L 74.5 50 M 74.5 70 L 74.5 74.5 L 70 74.5 M 50 74.5 L 45.5 74.5 L 45.5 70" />
+              <line class="gaze-r0-cross" x1="42" y1="60" x2="54.5" y2="60" />
+              <line class="gaze-r0-cross" x1="65.5" y1="60" x2="78" y2="60" />
+            </g>
+            <circle class="gaze-spec-1" cx="56" cy="56" r="2.5" fill="rgba(255,255,255,0.9)" />
+            <circle class="gaze-spec-2" cx="65" cy="64" r="1.2" fill="var(--ds-sym)" opacity="0.9" />
           </g>
 
           <!-- Animated Upper & Lower Eyelids (Blink / Squint / Sleep) -->

